@@ -101,7 +101,7 @@ export default async function ProjectPage({ params }: PageProps) {
               <div className="mt-2">
                 <p className="text-sm font-semibold text-on-surface">Student Developer &amp; Analyst</p>
                 <p className="text-[11px] font-mono text-on-surface-variant mt-0.5">
-                  Relational Database Analysis
+                  {project.category || "Machine Learning & Classification"}
                 </p>
               </div>
             </div>
@@ -115,7 +115,7 @@ export default async function ProjectPage({ params }: PageProps) {
                   {project.completedDate}
                 </p>
                 <p className="text-[11px] font-mono text-on-surface-variant mt-0.5">
-                  Verified Query Results
+                  {project.status === "in-progress" ? "Work In Progress" : "Verified Project Results"}
                 </p>
               </div>
             </div>

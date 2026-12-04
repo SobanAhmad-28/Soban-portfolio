@@ -63,9 +63,18 @@ export default function Contact() {
     // If no personal Web3Forms access key is configured, do not submit to the API.
     // Instead, provide a clear Gmail compose and direct-email fallback.
     if (!accessKey) {
+      // No direct-send key configured: open Gmail compose with the message pre-filled.
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+        personalInfo.email
+      )}&su=${encodeURIComponent(
+        `Inquiry from ${name}`
+      )}&body=${encodeURIComponent(
+        `Hi ${personalInfo.firstName},\n\n${body}\n\nBest regards,\n${name} (${email})`
+      )}`;
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
       setStatus("fallback");
       setErrorMessage(
-        "Direct API sending is not configured. Please use instant Gmail compose or your default email client below."
+        "Gmail compose has opened with your message pre-filled — press Send there. You can also use your mail app or copy the note below."
       );
       return;
     }
