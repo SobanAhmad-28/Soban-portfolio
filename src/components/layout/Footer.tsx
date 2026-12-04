@@ -9,7 +9,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-surface border-t border-outline-variant/30 w-full mt-16 md:mt-24">
-      <div className="flex flex-col md:flex-row justify-between items-center gap-4 w-full max-w-[1200px] mx-auto px-4 sm:px-6 py-10">
+      <div className="flex flex-col md:flex-row justify-between items-center gap-4 w-full max-w-[1120px] mx-auto px-4 sm:px-6 py-10">
         {/* Copyright & Typeset */}
         <div className="text-xs font-mono text-on-surface-variant text-center md:text-left">
           © {currentYear} {personalInfo.firstName} {personalInfo.lastName}. Typeset in Newsreader &amp; Inter.

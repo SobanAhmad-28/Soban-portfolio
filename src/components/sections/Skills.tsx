@@ -40,13 +40,13 @@ export default function Skills() {
       ...s,
       type: "practising" as const,
       statusLabel: "Hands-on Practice",
-      subtext: "Applied in data cleaning & analysis project workflows.",
+      subtext: "Used in real projects.",
     })),
     ...skillsData.learning.map((s) => ({
       ...s,
       type: "learning" as const,
       statusLabel: "Currently Learning",
-      subtext: "Studying concepts and building foundational understanding.",
+      subtext: "Currently studying.",
     })),
   ];
 

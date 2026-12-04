@@ -45,11 +45,11 @@ export default function Projects() {
       </div>
 
       {/* Projects Stack */}
-      <div className="space-y-8">
+      <div className="space-y-6">
         {projects.map((project) => (
           <article
             key={project.slug}
-            className="bg-surface-container-lowest/90 backdrop-blur-sm border border-outline-variant/60 hover:border-primary/50 transition-all duration-300 rounded-2xl p-6 sm:p-8 md:p-10 shadow-xs hover:shadow-lg relative group hover:-translate-y-0.5"
+            className="bg-surface-container-lowest/90 backdrop-blur-sm border border-outline-variant/60 hover:border-primary/50 transition-all duration-300 rounded-2xl p-6 sm:p-7 md:p-8 shadow-xs hover:shadow-lg relative group hover:-translate-y-0.5"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left Column: Context, Methodology & Actions (7 cols) */}
@@ -71,7 +71,7 @@ export default function Projects() {
                   )}
                 </div>
 
-                <h3 className="font-editorial text-2xl sm:text-3xl md:text-4xl text-on-surface group-hover:text-primary transition-colors mb-3 font-normal leading-snug">
+                <h3 className="font-editorial text-2xl sm:text-3xl text-on-surface group-hover:text-primary transition-colors mb-3 font-normal leading-snug">
                   {project.title}
                 </h3>
 

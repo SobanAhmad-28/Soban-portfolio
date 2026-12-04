@@ -68,7 +68,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
   return (
     <div className="pt-24 pb-20">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
         {/* SUB-NAV / BREADCRUMB BAR */}
         <div className="mb-8 flex items-center justify-between border-b border-outline-variant/30 pb-4">
           <Link

@@ -73,7 +73,7 @@ export default function Navbar() {
           : "bg-surface/75 backdrop-blur-xs border-b border-outline-variant/30"
       )}
     >
-      <div className="mx-auto flex max-w-[1200px] items-center justify-between px-4 sm:px-6 h-16">
+      <div className="mx-auto flex max-w-[1120px] items-center justify-between px-4 sm:px-6 h-16">
         {/* Moniker / Brand Logo */}
         <Link href="/#hero" className="flex flex-col text-left group">
           <span className="text-sm sm:text-base font-semibold tracking-tight text-on-surface group-hover:text-primary transition-colors">

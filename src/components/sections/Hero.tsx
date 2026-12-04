@@ -7,17 +7,16 @@ import { personalInfo } from "@/data/personal";
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative pt-24 pb-16 md:pt-32 md:pb-24 border-b border-outline-variant/40 overflow-hidden">
+    <section id="hero" className="relative pt-20 pb-12 md:pt-24 md:pb-16 border-b border-outline-variant/40 overflow-hidden">
       {/* Editorial Ambient Background Glow, Dot Grid & Antigravity Particle Field */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
         <div className="absolute top-10 left-1/4 w-[500px] h-[400px] bg-gradient-to-tr from-primary/15 via-indigo-500/10 to-teal-400/5 blur-3xl rounded-full opacity-70" />
-        <div className="absolute top-40 right-10 w-[450px] h-[350px] bg-gradient-to-bl from-blue-500/10 via-purple-500/5 to-transparent blur-3xl rounded-full opacity-60" />
-        <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-35 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_35%,#000_75%,transparent_100%)]" />
-        <AntigravityCanvas />
+        <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-20 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_35%,#000_75%,transparent_100%)]" />
+        <div className="hidden md:block"><AntigravityCanvas /></div>
       </div>
 
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-14">
+      <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-10">
           {/* Left Column: Headline, Bio & CTAs */}
           <div className="lg:col-span-7">
             {/* Status Indicator Pill */}
@@ -44,12 +43,12 @@ export default function Hero() {
               <img
                 src={personalInfo.avatarPath}
                 alt={`${personalInfo.firstName} ${personalInfo.lastName}`}
-                className="h-24 w-24 rounded-full object-cover object-top border-2 border-outline-variant/60 shadow-xs mb-4"
+                className="h-16 w-16 rounded-full object-cover object-top border-2 border-outline-variant/60 shadow-xs mb-4"
               />
             )}
 
             {/* Main Title */}
-            <h1 className="font-editorial text-on-surface tracking-tight text-5xl sm:text-6xl md:text-7xl font-normal leading-[1.06] mb-3">
+            <h1 className="font-editorial text-on-surface tracking-tight text-4xl sm:text-5xl md:text-6xl font-normal leading-[1.06] mb-3">
               {personalInfo.firstName} {personalInfo.lastName}
             </h1>
 

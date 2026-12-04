@@ -18,12 +18,12 @@ export default function SectionWrapper({
     <section
       id={id}
       className={cn(
-        "py-16 md:py-20",
+        "py-12 md:py-16",
         hasBorder && "border-b border-outline-variant/30",
         className
       )}
     >
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
         <ScrollReveal>{children}</ScrollReveal>
       </div>
     </section>
