@@ -10,31 +10,31 @@ export default function Hero() {
       <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
-            <p className="text-sm font-medium text-primary mb-3">Hi, I&apos;m</p>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-on-surface leading-[1.1] mb-4">
+            <p className="text-sm font-medium text-primary mb-3 animate-fade-up">Hi, I&apos;m</p>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-on-surface leading-[1.1] mb-4 animate-fade-up" style={{ animationDelay: "100ms" }}>
               {personalInfo.firstName} {personalInfo.lastName}
             </h1>
-            <p className="text-lg md:text-xl text-on-surface-variant font-medium mb-4">
+            <p className="text-lg md:text-xl text-on-surface-variant font-medium mb-4 animate-fade-up" style={{ animationDelay: "200ms" }}>
               AI/ML &amp; Data Science Student
             </p>
-            <p className="text-base text-on-surface-variant max-w-xl mb-8 leading-relaxed">
+            <p className="text-base text-on-surface-variant max-w-xl mb-8 leading-relaxed animate-fade-up" style={{ animationDelay: "300ms" }}>
               Computer Science Engineering student at Bhabha University, Bhopal.
               I have completed decision tree, random forest and ensemble methods,
               and I am now learning gradient boosting. Currently a Machine
               Learning Intern at Saiket.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 mb-8">
+            <div className="flex flex-wrap items-center gap-3 mb-8 animate-fade-up" style={{ animationDelay: "400ms" }}>
               <a
                 href="#contact"
-                className="bg-primary text-surface-container-lowest hover:bg-accent-hover transition-all px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2 shadow-xs hover:shadow-md"
+                className="bg-primary text-surface-container-lowest hover:bg-accent-hover transition-all duration-200 px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2 shadow-xs hover:shadow-md active:scale-[0.98]"
               >
                 <Mail className="h-4 w-4" />
                 <span>Contact</span>
               </a>
               <a
                 href="#projects"
-                className="bg-surface-container-lowest border border-outline-variant hover:border-primary text-on-surface hover:text-primary px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2"
+                className="bg-surface-container-lowest border border-outline-variant hover:border-primary text-on-surface hover:text-primary px-5 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2 active:scale-[0.98]"
               >
                 <span>View Projects</span>
                 <ArrowDown className="h-4 w-4" />
@@ -63,7 +63,7 @@ export default function Hero() {
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-on-surface-variant">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-on-surface-variant animate-fade-up" style={{ animationDelay: "500ms" }}>
               <span className="flex items-center gap-1.5">
                 <MapPin className="h-4 w-4 text-primary" />
                 {personalInfo.location}
@@ -75,7 +75,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="mx-auto w-full max-w-sm">
+          <div className="mx-auto w-full max-w-sm animate-fade-up" style={{ animationDelay: "300ms" }}>
             {personalInfo.avatarPath ? (
               <div className="rounded-t-full rounded-b-3xl overflow-hidden border border-outline-variant/60 shadow-lg">
                 <img

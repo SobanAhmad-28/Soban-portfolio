@@ -48,7 +48,7 @@ export default function Footer() {
         {/* Back to Top */}
         <div>
           <Link
-            href="/#hero"
+            href="/#home"
             className="text-xs font-mono text-outline hover:text-primary flex items-center gap-1 transition-colors"
           >
             <span>Top</span>

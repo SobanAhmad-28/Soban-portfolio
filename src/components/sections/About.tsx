@@ -13,6 +13,7 @@ export default function About() {
       <div className="text-center mb-10">
         <h2 className="text-2xl sm:text-3xl font-bold text-on-surface mb-2">About</h2>
         <p className="text-sm text-on-surface-variant">My Introduction</p>
+        <div className="mx-auto mt-3 h-0.5 w-10 bg-primary rounded-full" />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">

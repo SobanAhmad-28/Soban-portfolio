@@ -10,16 +10,17 @@ export default function Projects() {
       <div className="text-center mb-10">
         <h2 className="text-2xl sm:text-3xl font-bold text-on-surface mb-2">Portfolio</h2>
         <p className="text-sm text-on-surface-variant">My Projects</p>
+        <div className="mx-auto mt-3 h-0.5 w-10 bg-primary rounded-full" />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((project) => (
           <article
             key={project.slug}
-            className="bg-surface-container-lowest border border-outline-variant/60 hover:border-primary/50 rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 group hover:-translate-y-0.5 flex flex-col"
+            className="bg-surface-container-lowest border border-outline-variant/60 hover:border-primary/50 rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-all duration-200 group hover:-translate-y-1 flex flex-col"
           >
-            <div className="h-36 bg-gradient-to-br from-primary/30 via-surface-container to-surface-container-low flex items-center justify-center">
-              <span className="text-4xl font-bold text-primary/80">
+            <div className="h-36 bg-gradient-to-br from-primary/30 via-surface-container to-surface-container-low flex items-center justify-center overflow-hidden">
+              <span className="text-4xl font-bold text-primary/80 transition-transform duration-500 group-hover:scale-110">
                 {project.title.split(" ").map((w) => w[0]).slice(0, 2).join("")}
               </span>
             </div>
@@ -62,7 +63,7 @@ export default function Projects() {
                   className="text-sm font-medium text-primary hover:text-accent-hover flex items-center gap-1.5"
                 >
                   View Case Study
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
                 {project.githubUrl ? (
                   <a

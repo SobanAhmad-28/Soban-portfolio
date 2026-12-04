@@ -31,6 +31,7 @@ export default function Education() {
       <div className="text-center mb-10">
         <h2 className="text-2xl sm:text-3xl font-bold text-on-surface mb-2">Education</h2>
         <p className="text-sm text-on-surface-variant">My journey in academics</p>
+        <div className="mx-auto mt-3 h-0.5 w-10 bg-primary rounded-full" />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">

@@ -12,6 +12,7 @@ export default function Journey() {
       <div className="text-center mb-10">
         <h2 className="text-2xl sm:text-3xl font-bold text-on-surface mb-2">Experience</h2>
         <p className="text-sm text-on-surface-variant">My professional journey</p>
+        <div className="mx-auto mt-3 h-0.5 w-10 bg-primary rounded-full" />
       </div>
 
       <div className="relative border-l-2 border-primary/30 ml-4 md:ml-8 pl-8 md:pl-10 space-y-8 max-w-3xl mx-auto">

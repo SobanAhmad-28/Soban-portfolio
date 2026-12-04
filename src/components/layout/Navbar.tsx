@@ -21,9 +21,14 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(total > 0 ? window.scrollY / total : 0);
+    };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -61,6 +66,10 @@ export default function Navbar() {
           : "bg-surface/75 backdrop-blur-xs border-b border-outline-variant/30"
       )}
     >
+      <div
+        className="absolute bottom-0 left-0 h-0.5 bg-primary w-full"
+        style={{ transform: `scaleX(${scrollProgress})`, transformOrigin: "left" }}
+      />
       <div className="mx-auto flex max-w-[1120px] items-center justify-between px-4 sm:px-6 h-16">
         <Link href="/#home" className="text-base font-semibold tracking-tight text-on-surface hover:text-primary transition-colors">
           Soban<span className="text-primary">.</span>
