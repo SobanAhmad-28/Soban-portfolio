@@ -11,7 +11,7 @@ export default function Hero() {
       {/* Editorial Ambient Background Glow, Dot Grid & Antigravity Particle Field */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
         <div className="absolute top-10 left-1/4 w-[500px] h-[400px] bg-gradient-to-tr from-primary/15 via-indigo-500/10 to-teal-400/5 blur-3xl rounded-full opacity-70" />
-        <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-20 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_35%,#000_75%,transparent_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(#2e2e3d_1px,transparent_1px)] [background-size:24px_24px] opacity-20 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_35%,#000_75%,transparent_100%)]" />
         <div className="hidden md:block"><AntigravityCanvas /></div>
       </div>
 

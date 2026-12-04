@@ -5,19 +5,19 @@
    ============================================================ */
 
 :root {
-  --surface: #f8f9ff;
-  --surface-container-lowest: #ffffff;
-  --surface-container-low: #eff4ff;
-  --surface-container: #e5eeff;
-  --on-surface: #0b1c30;
-  --on-surface-variant: #464555;
-  --outline: #777587;
-  --outline-variant: #e2e8f0;
-  --outline-strong: #cbd5e1;
-  --primary: #3525cd;
-  --primary-container: #4f46e5;
-  --primary-light: #eef2ff;
-  --accent-hover: #2616a8;
+  --surface: #0a0a0e;
+  --surface-container-lowest: #12121a;
+  --surface-container-low: #1a1a26;
+  --surface-container: #22222f;
+  --on-surface: #f2f2f7;
+  --on-surface-variant: #b9b9c7;
+  --outline: #8a8a9a;
+  --outline-variant: #2c2c3a;
+  --outline-strong: #44445a;
+  --primary: #9d8cff;
+  --primary-container: #6c5ce7;
+  --primary-light: #1f1b45;
+  --accent-hover: #b3a6ff;
 }
 
 @theme inline {
