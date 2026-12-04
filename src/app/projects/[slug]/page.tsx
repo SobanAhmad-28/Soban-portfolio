@@ -40,20 +40,29 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: project.title,
       description: project.shortDescription,
       type: "article",
-      images: [
-        {
-          url: "/og-image.jpg",
-          width: 1200,
-          height: 630,
-          alt: project.title,
-        },
-      ],
+      images: project.thumbnailPath
+        ? [
+            {
+              url: project.thumbnailPath,
+              width: 1920,
+              height: 1280,
+              alt: project.title,
+            },
+          ]
+        : [
+            {
+              url: "/og-image.jpg",
+              width: 1200,
+              height: 630,
+              alt: project.title,
+            },
+          ],
     },
     twitter: {
       card: "summary_large_image",
       title: project.title,
       description: project.shortDescription,
-      images: ["/og-image.jpg"],
+      images: [project.thumbnailPath ?? "/og-image.jpg"],
     },
   };
 }
@@ -104,6 +113,16 @@ export default async function ProjectPage({ params }: PageProps) {
             <p className="text-base sm:text-lg text-on-surface-variant leading-relaxed max-w-3xl mb-8">
               {project.shortDescription}
             </p>
+
+            {project.thumbnailPath ? (
+              <div className="mb-8 overflow-hidden rounded-2xl border border-outline-variant/60">
+                <img
+                  src={project.thumbnailPath}
+                  alt={project.title}
+                  className="w-full h-64 sm:h-80 object-cover"
+                />
+              </div>
+            ) : null}
           </div>
 
           {/* RECRUITER SPEC / METADATA MATRIX */}
