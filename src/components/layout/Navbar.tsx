@@ -75,7 +75,7 @@ export default function Navbar() {
           Soban<span className="text-primary">.</span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-6">
+        <nav className="hidden md:flex items-center gap-3 lg:gap-6">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
             return (
@@ -83,7 +83,7 @@ export default function Navbar() {
                 key={link.id}
                 href={link.href}
                 className={cn(
-                  "text-sm transition-colors pb-1 border-b-2",
+                  "text-xs lg:text-sm transition-colors pb-1 border-b-2",
                   isActive
                     ? "text-primary font-semibold border-primary"
                     : "text-on-surface-variant hover:text-on-surface border-transparent"
@@ -133,7 +133,7 @@ export default function Navbar() {
 
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="lg:hidden p-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors"
+          className="md:hidden p-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors"
           aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMobileMenuOpen}
         >
@@ -142,7 +142,7 @@ export default function Navbar() {
       </div>
 
       {isMobileMenuOpen && (
-        <div className="lg:hidden border-t border-outline-variant/40 bg-surface px-4 py-4">
+        <div className="md:hidden border-t border-outline-variant/40 bg-surface px-4 py-4">
           <nav className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <Link
