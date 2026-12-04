@@ -15,13 +15,15 @@ export default function Hero() {
               {personalInfo.firstName} {personalInfo.lastName}
             </h1>
             <p className="text-lg md:text-xl text-on-surface-variant font-medium mb-4 animate-fade-up" style={{ animationDelay: "200ms" }}>
-              AI/ML &amp; Data Science Student
+              <span className="text-primary font-semibold">AI/ML</span> &amp; Data Science Student
             </p>
             <p className="text-base text-on-surface-variant max-w-xl mb-8 leading-relaxed animate-fade-up" style={{ animationDelay: "300ms" }}>
               Computer Science Engineering student at Bhabha University, Bhopal.
-              I have completed decision tree, random forest and ensemble methods,
-              and I am now learning gradient boosting. Currently a Machine
-              Learning Intern at Saiket.
+              I have completed <span className="text-primary font-semibold">decision tree</span>,{" "}
+              <span className="text-primary font-semibold">random forest</span> and{" "}
+              <span className="text-primary font-semibold">ensemble</span> methods, and I am
+              now learning <span className="text-primary font-semibold">gradient boosting</span>.
+              Currently a <span className="text-primary font-semibold">Machine Learning Intern at Saiket</span>.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 mb-8 animate-fade-up" style={{ animationDelay: "400ms" }}>

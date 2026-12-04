@@ -7,6 +7,30 @@ const stats = [
   { value: "08", label: "Skills in Practice", sub: "Python, ML & SQL stack" },
 ];
 
+const HIGHLIGHTS = [
+  "Machine Learning",
+  "gradient boosting",
+  "decision tree",
+  "random forest",
+  "ensemble",
+  "Saiket",
+  "Python",
+  "SQL",
+];
+
+function highlight(text: string) {
+  const pattern = new RegExp(`(${HIGHLIGHTS.join("|")})`, "gi");
+  return text.split(pattern).map((part, i) =>
+    HIGHLIGHTS.some((h) => h.toLowerCase() === part.toLowerCase()) ? (
+      <span key={i} className="text-primary font-semibold">
+        {part}
+      </span>
+    ) : (
+      <span key={i}>{part}</span>
+    )
+  );
+}
+
 export default function About() {
   return (
     <SectionWrapper id="about">
@@ -16,21 +40,11 @@ export default function About() {
         <div className="mx-auto mt-3 h-0.5 w-10 bg-primary rounded-full" />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
-        <div className="md:col-span-4">
-          {personalInfo.avatarPath ? (
-            <img
-              src={personalInfo.avatarPath}
-              alt={`${personalInfo.firstName} ${personalInfo.lastName}`}
-              className="w-full max-w-xs mx-auto rounded-2xl object-cover object-top aspect-[3/4] border border-outline-variant/60 shadow-md"
-            />
-          ) : null}
-        </div>
-
-        <div className="md:col-span-8">
+      <div className="max-w-3xl mx-auto">
+        <div>
           <div className="space-y-4 text-on-surface-variant leading-relaxed text-sm sm:text-base mb-8">
             {personalInfo.bio.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
+              <p key={i}>{highlight(paragraph)}</p>
             ))}
           </div>
 
