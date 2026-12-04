@@ -44,7 +44,7 @@ export default function Hero() {
               <img
                 src={personalInfo.avatarPath}
                 alt={`${personalInfo.firstName} ${personalInfo.lastName}`}
-                className="h-20 w-20 rounded-full object-cover border-2 border-outline-variant/60 shadow-xs mb-4"
+                className="h-24 w-24 rounded-full object-cover object-top border-2 border-outline-variant/60 shadow-xs mb-4"
               />
             )}
 
