@@ -8,10 +8,10 @@ export default function Hero() {
   return (
     <section id="home" className="relative pt-24 pb-16 md:pt-32 md:pb-20 overflow-hidden">
       <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-center">
           <div>
             <p className="text-sm font-medium text-primary mb-3 animate-fade-up">Hi, I&apos;m</p>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-on-surface leading-[1.1] mb-4 animate-fade-up" style={{ animationDelay: "100ms" }}>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-on-surface leading-[1.1] mb-4 animate-fade-up" style={{ animationDelay: "100ms" }}>
               {personalInfo.firstName} {personalInfo.lastName}
             </h1>
             <p className="text-lg md:text-xl text-on-surface-variant font-medium mb-4 animate-fade-up" style={{ animationDelay: "200ms" }}>
