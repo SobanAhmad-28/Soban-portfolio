@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Inter, JetBrains_Mono, Newsreader, Poppins } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { personalInfo } from "@/data/personal";
@@ -24,12 +24,19 @@ const newsreader = Newsreader({
   style: ["normal", "italic"],
 });
 
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://soban-portfolio-seven.vercel.app"),
   alternates: {
     canonical: "/",
   },
-  title: `${personalInfo.firstName} ${personalInfo.lastName} — Portfolio`,
+  title: `${personalInfo.firstName} ${personalInfo.lastName} — AI/ML & Data Science`,
   description: `${personalInfo.tagline}. ${personalInfo.degree} at ${personalInfo.university}. Exploring AI/ML and Data Science.`,
   keywords: [
     "portfolio",
@@ -72,12 +79,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} ${newsreader.variable} h-full antialiased`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${newsreader.variable} ${poppins.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {/* Skip to content link for accessibility */}
         <a
-          href="#hero"
+          href="#home"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-lg focus:bg-accent focus:text-white focus:px-4 focus:py-2 focus:text-sm"
         >
           Skip to content

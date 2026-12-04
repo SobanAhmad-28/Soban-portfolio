@@ -1,9 +1,6 @@
 @import "tailwindcss";
 
-/* ============================================================
-   DESIGN SYSTEM — Academic Editorial (Stitch Source of Truth)
-   ============================================================ */
-
+/* Design tokens — black background, violet accent, Poppins */
 :root {
   --surface: #0a0a0e;
   --surface-container-lowest: #12121a;
@@ -34,15 +31,10 @@
   --color-primary-container: var(--primary-container);
   --color-primary-light: var(--primary-light);
   --color-accent-hover: var(--accent-hover);
-
   --font-serif: var(--font-newsreader), Georgia, serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), monospace;
 }
-
-/* ============================================================
-   BASE STYLES
-   ============================================================ */
 
 html {
   scroll-behavior: smooth;
@@ -52,13 +44,9 @@ html {
 body {
   background-color: var(--surface);
   color: var(--on-surface);
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   line-height: 1.6;
 }
-
-/* ============================================================
-   TYPOGRAPHY UTILITIES
-   ============================================================ */
 
 .font-editorial {
   font-family: var(--font-newsreader), Georgia, serif;
@@ -68,10 +56,6 @@ body {
   font-family: var(--font-jetbrains-mono), monospace;
 }
 
-/* ============================================================
-   SCROLL REVEAL ANIMATION
-   ============================================================ */
-
 .reveal {
   opacity: 0;
   transform: translateY(14px);
@@ -80,7 +64,7 @@ body {
 
 .reveal.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -91,19 +75,11 @@ body {
   }
 }
 
-/* ============================================================
-   ACCESSIBILITY & FOCUS
-   ============================================================ */
-
 :focus-visible {
   outline: 2px solid var(--primary-container);
   outline-offset: 2px;
   border-radius: 4px;
 }
-
-/* ============================================================
-   MINIMAL SCROLLBAR
-   ============================================================ */
 
 ::-webkit-scrollbar {
   width: 6px;
