@@ -40,6 +40,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: project.title,
       description: project.shortDescription,
       type: "article",
+      images: [
+        {
+          url: "/og-image.jpg",
+          width: 1200,
+          height: 630,
+          alt: project.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.shortDescription,
+      images: ["/og-image.jpg"],
     },
   };
 }

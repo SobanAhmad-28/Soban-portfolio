@@ -47,6 +47,20 @@ export const metadata: Metadata = {
     url: "https://soban-portfolio-seven.vercel.app",
     siteName: `${personalInfo.firstName} ${personalInfo.lastName} Portfolio`,
     type: "website",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: `${personalInfo.firstName} ${personalInfo.lastName} — Portfolio`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${personalInfo.firstName} ${personalInfo.lastName} — Portfolio`,
+    description: personalInfo.tagline,
+    images: ["/og-image.jpg"],
   },
 };
 

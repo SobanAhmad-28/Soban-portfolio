@@ -47,7 +47,7 @@ export const personalInfo: PersonalInfo = {
 
   // Place your resume PDF in the /public folder and set the filename here
   // Set to null if you don't have a resume ready yet
-  resumeFileName: null,
+  resumeFileName: "Soban_Ahmad_Resume.pdf",
 
   // Set to true to show the 'Available for Internships' status badge in hero
   showAvailabilityBadge: true,
@@ -65,7 +65,7 @@ export const personalInfo: PersonalInfo = {
 
   // Place your photo in /public and set the path here (e.g., "/avatar.jpg")
   // Set to null to show initials instead
-  avatarPath: null,
+  avatarPath: "/avatar.jpg",
 
   // Web3Forms Access Key for direct background email sending (get free at https://web3forms.com)
   web3FormsAccessKey: "",

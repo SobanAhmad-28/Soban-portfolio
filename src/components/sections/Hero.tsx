@@ -39,6 +39,15 @@ export default function Hero() {
               <span>COMPUTER SCIENCE STUDENT // AI/ML &amp; DATA SCIENCE</span>
             </div>
 
+            {/* Avatar */}
+            {personalInfo.avatarPath && (
+              <img
+                src={personalInfo.avatarPath}
+                alt={`${personalInfo.firstName} ${personalInfo.lastName}`}
+                className="h-20 w-20 rounded-full object-cover border-2 border-outline-variant/60 shadow-xs mb-4"
+              />
+            )}
+
             {/* Main Title */}
             <h1 className="font-editorial text-on-surface tracking-tight text-5xl sm:text-6xl md:text-7xl font-normal leading-[1.06] mb-3">
               {personalInfo.firstName} {personalInfo.lastName}
