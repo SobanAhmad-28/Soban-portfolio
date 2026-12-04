@@ -9,6 +9,7 @@ type Level = "Hands-on" | "Learning";
 interface SkillItem {
   name: string;
   level: Level;
+  percent?: number;
 }
 
 interface SkillGroup {
@@ -61,9 +62,9 @@ const groups: SkillGroup[] = [
     subtitle: "Beyond the code",
     icon: TrendingUp,
     skills: [
-      { name: "Git & GitHub", level: "Hands-on" },
-      { name: "English Communication", level: "Learning" },
-      { name: "Time Management", level: "Hands-on" },
+      { name: "Git & GitHub", level: "Hands-on", percent: 90 },
+      { name: "English Communication", level: "Learning", percent: 80 },
+      { name: "Time Management", level: "Hands-on", percent: 95 },
     ],
   },
   {
@@ -80,18 +81,23 @@ const groups: SkillGroup[] = [
   },
 ];
 
-function SkillBar({ name, level }: SkillItem) {
+function SkillBar({ name, level, percent }: SkillItem) {
   return (
     <div className="mb-5">
       <div className="flex items-center justify-between mb-1.5">
         <span className="text-sm font-medium text-on-surface">{name}</span>
-        <span className="text-xs font-mono text-primary">{level}</span>
+        <span className="text-xs font-mono text-primary">
+          {percent !== undefined ? `${percent}%` : level}
+        </span>
       </div>
       <div className="h-1.5 bg-surface-container rounded-full overflow-hidden">
         <div
-          className={`h-full bg-primary rounded-full skill-bar-fill ${
-            level === "Hands-on" ? "w-full" : "w-3/5"
-          }`}
+          className="h-full bg-primary rounded-full skill-bar-fill"
+          style={
+            percent !== undefined
+              ? { width: `${percent}%` }
+              : { width: level === "Hands-on" ? "100%" : "60%" }
+          }
         />
       </div>
     </div>
