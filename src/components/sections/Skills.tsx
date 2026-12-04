@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Brain, Code, BarChart3, ChevronDown } from "lucide-react";
+import { Brain, Code, BarChart3, TrendingUp, ChevronDown } from "lucide-react";
 import SectionWrapper from "@/components/layout/SectionWrapper";
 
 type Level = "Hands-on" | "Learning";
@@ -43,6 +43,17 @@ const groups: SkillGroup[] = [
       { name: "Python", level: "Hands-on" },
       { name: "SQL", level: "Hands-on" },
       { name: "MySQL", level: "Hands-on" },
+    ],
+  },
+  {
+    id: "misc",
+    title: "Misc",
+    subtitle: "Beyond the code",
+    icon: TrendingUp,
+    skills: [
+      { name: "Git & GitHub", level: "Hands-on" },
+      { name: "English Communication", level: "Learning" },
+      { name: "Time Management", level: "Hands-on" },
     ],
   },
   {
