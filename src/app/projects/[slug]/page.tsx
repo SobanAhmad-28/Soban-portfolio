@@ -208,7 +208,6 @@ export default async function ProjectPage({ params }: PageProps) {
             </section>
 
             {project.slug === "olist-ecommerce-sql-analysis" && (
-            {/* SECTION 02 // DATASET & RELATIONAL SCHEMA */}
             <section id="dataset-schema" className="scroll-mt-24">
               <div className="flex items-center gap-3 mb-4">
                 <span className="text-xs font-mono text-primary font-semibold">SECTION 02</span>
@@ -276,7 +275,6 @@ export default async function ProjectPage({ params }: PageProps) {
             )}
 
             {project.slug === "olist-ecommerce-sql-analysis" && (
-            {/* SECTION 03 // SQL QUERYING & METHODOLOGY */}
             <section id="methodology" className="scroll-mt-24">
               <div className="flex items-center gap-3 mb-4">
                 <span className="text-xs font-mono text-primary font-semibold">SECTION 03</span>
@@ -362,7 +360,6 @@ LIMIT 10;`}</code>
             )}
 
             {project.slug === "olist-ecommerce-sql-analysis" && (
-            {/* SECTION 04 // CORE ANALYSIS FOCUS AREAS */}
             <section id="analysis-areas" className="scroll-mt-24">
               <div className="flex items-center gap-3 mb-4">
                 <span className="text-xs font-mono text-primary font-semibold">SECTION 04</span>
@@ -518,7 +515,6 @@ LIMIT 10;`}</code>
             )}
 
             {project.githubUrl && (
-            {/* SECTION 07 // REPOSITORY & QUERY SCRIPTS */}
             <section id="repository" className="scroll-mt-24">
               <div className="flex items-center gap-3 mb-4">
                 <span className="text-xs font-mono text-primary font-semibold">SECTION 07</span>
