@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://sobanahmad-28.github.io/sitemap.xml",
+    sitemap: "https://soban-portfolio-seven.vercel.app/sitemap.xml",
   };
 }

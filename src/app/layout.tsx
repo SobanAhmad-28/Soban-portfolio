@@ -32,7 +32,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sobanahmad-28.github.io"),
+  metadataBase: new URL("https://soban-portfolio-seven.vercel.app"),
   alternates: {
     canonical: "/",
   },
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${personalInfo.firstName} ${personalInfo.lastName} — Portfolio`,
     description: personalInfo.tagline,
-    url: "https://sobanahmad-28.github.io",
+    url: "https://soban-portfolio-seven.vercel.app",
     siteName: `${personalInfo.firstName} ${personalInfo.lastName} Portfolio`,
     type: "website",
     images: [
