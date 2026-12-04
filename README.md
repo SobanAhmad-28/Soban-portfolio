@@ -45,7 +45,7 @@ Unlike generic developer templates filled with synthetic claims or exaggerated m
    - Academic details, core focus pillars, and personal philosophy.
 
 3. **Skills & Tools Directory**:
-   - Categorized across **Data & AI** (Python, Pandas, NumPy, Scikit-learn, EDA), **Core Engineering** (C/C++, SQL, Git, Linux), and **Workflow & Analysis** (Jupyter, VS Code, Kaggle, GitHub).
+   - Categorized across **Data & AI** (Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn), **Core** (SQL, MySQL), and **Workflow** (Jupyter, VS Code, Git, GitHub).
    - Interactive category filtering with clean badge counts.
 
 4. **Featured Projects & Deep-Dive Case Studies**:

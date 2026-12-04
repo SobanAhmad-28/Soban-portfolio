@@ -83,7 +83,7 @@ export default async function ProjectPage({ params }: PageProps) {
             <span>STATUS:</span>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-              Completed
+              {project.completedDate}
             </span>
           </div>
         </div>
@@ -92,7 +92,7 @@ export default async function ProjectPage({ params }: PageProps) {
         <section className="mb-12">
           <div className="max-w-4xl">
             <div className="inline-flex items-center gap-2 px-2.5 py-1 mb-4 rounded bg-primary-light border border-indigo-100 text-primary text-[11px] font-mono">
-              <span>COMPLETED SQL PROJECT</span>
+              <span>{project.status === "in-progress" ? "IN PROGRESS" : "COMPLETED"}</span>
               <span>•</span>
               <span>{project.category ?? "SQL & RELATIONAL ANALYTICS"}</span>
             </div>
@@ -194,15 +194,20 @@ export default async function ProjectPage({ params }: PageProps) {
               <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
                 <p>{project.overview}</p>
                 <p>{project.problem}</p>
-                <div className="p-3.5 bg-surface-container-low border border-outline-variant/40 rounded font-mono text-xs text-on-surface">
-                  Analytical Scope: Brazilian Olist E-Commerce Dataset → Orders, Items, Products, Sellers, Customer Reviews
-                </div>
-                <p className="text-xs sm:text-sm text-outline">
-                  Conducted using MySQL and MySQL Workbench to practice complex relational joins, data aggregation, time-series sales trend analysis, and business intelligence querying on real-world e-commerce transactional data.
-                </p>
+                {project.slug === "olist-ecommerce-sql-analysis" && (
+                  <>
+                    <div className="p-3.5 bg-surface-container-low border border-outline-variant/40 rounded font-mono text-xs text-on-surface">
+                      Analytical Scope: Brazilian Olist E-Commerce Dataset → Orders, Items, Products, Sellers, Customer Reviews
+                    </div>
+                    <p className="text-xs sm:text-sm text-outline">
+                      Conducted using MySQL and MySQL Workbench to practice complex relational joins, data aggregation, time-series sales trend analysis, and business intelligence querying on real-world e-commerce transactional data.
+                    </p>
+                  </>
+                )}
               </div>
             </section>
 
+            {project.slug === "olist-ecommerce-sql-analysis" && (
             {/* SECTION 02 // DATASET & RELATIONAL SCHEMA */}
             <section id="dataset-schema" className="scroll-mt-24">
               <div className="flex items-center gap-3 mb-4">
@@ -268,7 +273,9 @@ export default async function ProjectPage({ params }: PageProps) {
                 </div>
               </div>
             </section>
+            )}
 
+            {project.slug === "olist-ecommerce-sql-analysis" && (
             {/* SECTION 03 // SQL QUERYING & METHODOLOGY */}
             <section id="methodology" className="scroll-mt-24">
               <div className="flex items-center gap-3 mb-4">
@@ -352,7 +359,9 @@ LIMIT 10;`}</code>
                 </pre>
               </div>
             </section>
+            )}
 
+            {project.slug === "olist-ecommerce-sql-analysis" && (
             {/* SECTION 04 // CORE ANALYSIS FOCUS AREAS */}
             <section id="analysis-areas" className="scroll-mt-24">
               <div className="flex items-center gap-3 mb-4">
@@ -385,6 +394,7 @@ LIMIT 10;`}</code>
                 </div>
               </div>
             </section>
+            )}
 
             {/* SECTION 05 // VERIFIED KEY FINDINGS */}
             <section id="findings" className="scroll-mt-24">
@@ -395,7 +405,7 @@ LIMIT 10;`}</code>
               </div>
 
               <p className="text-sm text-on-surface-variant leading-relaxed mb-6">
-                Key analytical metrics obtained from executing structured queries against the delivered orders dataset:
+                Key metrics from this project:
               </p>
 
               {/* 4 Stat Cards */}
@@ -507,17 +517,18 @@ LIMIT 10;`}</code>
               </section>
             )}
 
+            {project.githubUrl && (
             {/* SECTION 07 // REPOSITORY & QUERY SCRIPTS */}
             <section id="repository" className="scroll-mt-24">
               <div className="flex items-center gap-3 mb-4">
                 <span className="text-xs font-mono text-primary font-semibold">SECTION 07</span>
                 <span className="h-px w-8 bg-outline-variant/60" />
-                <h2 className="text-xl font-semibold text-on-surface">Repository &amp; Query Scripts</h2>
+                <h2 className="text-xl font-semibold text-on-surface">Repository</h2>
               </div>
 
               <div className="p-5 bg-surface-container-lowest border border-outline-variant/40 rounded-xl space-y-4">
                 <p className="text-sm text-on-surface-variant leading-relaxed">
-                  All SQL scripts, table creation routines, and analytical queries are documented and maintained in the project&apos;s public GitHub repository.
+                  Code and documentation are maintained in the project&apos;s public GitHub repository.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -534,6 +545,7 @@ LIMIT 10;`}</code>
                 </div>
               </div>
             </section>
+            )}
           </div>
 
           {/* RIGHT 4-COLUMN COLUMN: STICKY CONTEXT SIDEBAR */}
@@ -550,18 +562,22 @@ LIMIT 10;`}</code>
                 >
                   01 // Problem Statement
                 </a>
-                <a
+                {project.slug === "olist-ecommerce-sql-analysis" && (
+                  <a
                   href="#dataset-schema"
                   className="block text-on-surface-variant hover:text-primary transition-colors py-1 pl-2 border-l border-outline-variant/40 hover:border-primary"
                 >
                   02 // Relational Schema
                 </a>
-                <a
+                )}
+                {project.slug === "olist-ecommerce-sql-analysis" && (
+                  <a
                   href="#methodology"
                   className="block text-on-surface-variant hover:text-primary transition-colors py-1 pl-2 border-l border-outline-variant/40 hover:border-primary"
                 >
-                  03 // SQL Methodology
+                  03 // Methodology
                 </a>
+                )}
                 <a
                   href="#analysis-areas"
                   className="block text-on-surface-variant hover:text-primary transition-colors py-1 pl-2 border-l border-outline-variant/40 hover:border-primary"
@@ -582,12 +598,14 @@ LIMIT 10;`}</code>
                     06 // Practical Learnings
                   </a>
                 )}
-                <a
+                {project.githubUrl && (
+                  <a
                   href="#repository"
                   className="block text-on-surface-variant hover:text-primary transition-colors py-1 pl-2 border-l border-outline-variant/40 hover:border-primary"
                 >
-                  07 // SQL Repository
+                  07 // Repository
                 </a>
+                )}
               </nav>
 
               <hr className="my-5 border-outline-variant/30" />
@@ -615,7 +633,7 @@ LIMIT 10;`}</code>
               <div className="p-3 bg-surface-container-low rounded border border-outline-variant/30 text-xs font-mono text-on-surface-variant flex items-start gap-2">
                 <Info className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                 <span>
-                  Completed SQL project. Verified queries and key findings documented in GitHub repository.
+                  {project.githubUrl ? "Project code and findings documented in the GitHub repository." : "Project in progress; code will be published on GitHub after the rebuild."}
                 </span>
               </div>
 
