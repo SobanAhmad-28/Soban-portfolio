@@ -51,9 +51,12 @@ const groups: SkillGroup[] = [
     subtitle: "Used in projects",
     icon: Library,
     skills: [
-      { name: "MySQL", level: "Hands-on" },
-      { name: "Jupyter Notebook", level: "Hands-on" },
-      { name: "Google Colab", level: "Hands-on" },
+      { name: "MySQL", level: "Hands-on", percent: 90 },
+      { name: "Jupyter Notebook", level: "Hands-on", percent: 95 },
+      { name: "Google Colab", level: "Hands-on", percent: 90 },
+      { name: "FastAPI & REST APIs", level: "Hands-on", percent: 85 },
+      { name: "Numpy & Pandas", level: "Hands-on", percent: 95 },
+      { name: "OpenAI", level: "Hands-on", percent: 95 },
     ],
   },
   {
