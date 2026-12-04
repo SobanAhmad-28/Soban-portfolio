@@ -31,7 +31,7 @@ export default function About() {
     {
       num: "04",
       title: "Foundations in Machine Learning",
-      desc: "Studying core algorithmic principles, evaluation metrics (precision, recall, F1), and model pipelines with Scikit-learn.",
+      desc: "Applied decision tree, random forest and ensemble methods, now learning gradient boosting. Evaluating models with precision, recall, F1 and ROC-AUC using Scikit-learn.",
       tag: "ML & Statistics",
       icon: Sparkles,
       accent: "text-purple-600 bg-purple-50 border-purple-200",

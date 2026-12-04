@@ -33,6 +33,32 @@ export const milestones: Milestone[] = [
     icon: "rocket",
     type: "project",
   },
-  // TODO: Add more milestones as you progress in your learning journey
-  // Examples: completing a course, finishing a project, learning a new tool, etc.
+  {
+    date: "2026-10",
+    title: "Completed Tata iQ Forage programme",
+    description: "Completed the Tata iQ Forage job simulation in October 2026.",
+    icon: "award",
+    type: "achievement",
+  },
+  {
+    date: "2026-11",
+    title: "Built Credit Wise Loan Approval model",
+    description: "Tuned Random Forest classifier with 95.79% accuracy on 190 hold-out cases.",
+    icon: "rocket",
+    type: "project",
+  },
+  {
+    date: "2026-11",
+    title: "Started ML Internship at Saiket",
+    description: "Machine Learning Intern (remote), 30 Nov-30 Dec 2026. Working on Customer Churn Prediction on the Telco dataset.",
+    icon: "briefcase",
+    type: "experience",
+  },
+  {
+    date: "2026-12",
+    title: "Learning Gradient Boosting",
+    description: "Completed decision tree, random forest and ensemble methods; now studying gradient boosting.",
+    icon: "book-open",
+    type: "achievement",
+  },
 ];

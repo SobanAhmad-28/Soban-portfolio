@@ -51,7 +51,7 @@ export default function Hero() {
 
             {/* Authentic Bio */}
             <p className="text-base md:text-lg text-on-surface-variant max-w-xl mb-8 leading-relaxed">
-              Currently building foundational strength in exploratory data analysis, data cleaning, and statistical thinking. Focusing on reproducible workflows with Python, Pandas, and SQL.
+              Currently a Machine Learning Intern at Saiket, building classification models with Scikit-learn after decision tree, random forest and ensemble methods — now learning gradient boosting.
             </p>
 
             {/* Action Buttons */}
@@ -163,7 +163,7 @@ export default function Hero() {
                     &bull; Exploratory data analysis &amp; distribution checks
                   </div>
                   <div className="text-slate-300 pl-5">
-                    &bull; Data cleaning and handling missing values with Pandas
+                    &bull; Decision tree, random forest and gradient boosting with Scikit-learn
                   </div>
                   <div className="text-emerald-400 pl-5">
                     &bull; Documented workflows &amp; reproducible student projects
@@ -230,7 +230,7 @@ export default function Hero() {
             </div>
             <div>
               <div className="text-outline uppercase text-[10px] font-mono tracking-wider font-semibold">Active Code Stack</div>
-              <div className="text-on-surface font-semibold text-xs mt-0.5">Python, Pandas, SQL</div>
+              <div className="text-on-surface font-semibold text-xs mt-0.5">Python, Pandas, Scikit-learn</div>
             </div>
           </div>
         </div>

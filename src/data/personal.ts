@@ -32,7 +32,7 @@ export const personalInfo: PersonalInfo = {
   bio: [
     // TODO: Replace with your own paragraphs
     "I am a Computer Science Engineering student with a growing interest in Artificial Intelligence, Machine Learning, and Data Science. I enjoy working with data and building projects that help me understand how real-world problems can be approached through code and analysis.",
-    "I am currently practising Python and Pandas for data manipulation, and learning SQL for database querying. My goal is to develop strong foundations in AI/ML engineering and data science through hands-on projects and continuous learning.",
+    "I have completed decision tree, random forest and ensemble methods, and I am now learning gradient boosting. I work with Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn and SQL, and I am currently a Machine Learning Intern at Saiket.",
     "I am actively seeking internship opportunities where I can apply what I have learned, contribute to meaningful work, and continue growing as a developer.",
   ],
 
@@ -43,7 +43,7 @@ export const personalInfo: PersonalInfo = {
   githubUrl: "https://github.com/SobanAhmad-28",
 
   // TODO: Replace with your LinkedIn profile URL (or set to "" to hide)
-  linkedinUrl: "https://www.linkedin.com/in/soban-ahmad-162437338/",
+  linkedinUrl: "https://www.linkedin.com/in/soban-ahmad-w/",
 
   // Place your resume PDF in the /public folder and set the filename here
   // Set to null if you don't have a resume ready yet

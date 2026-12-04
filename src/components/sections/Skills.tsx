@@ -19,6 +19,13 @@ export default function Skills() {
         return Database;
       case "numpy":
         return Cpu;
+      case "scikit-learn":
+        return Cpu;
+      case "matplotlib":
+      case "seaborn":
+        return BarChart2;
+      case "gradient boosting":
+        return Sparkles;
       case "machine learning":
         return Sparkles;
       case "data visualization":

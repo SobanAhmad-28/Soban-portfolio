@@ -18,13 +18,16 @@ export const skillsData: SkillsData = {
   practising: [
     { name: "Python", category: "language" },
     { name: "Pandas", category: "framework" },
+    { name: "NumPy", category: "framework" },
+    { name: "Scikit-learn", category: "framework" },
     { name: "SQL", category: "language" },
     { name: "MySQL", category: "tool" },
+    { name: "Matplotlib", category: "framework" },
+    { name: "Seaborn", category: "framework" },
   ],
 
   learning: [
-    { name: "NumPy", category: "framework" },
     { name: "Machine Learning", category: "concept" },
-    { name: "Data Visualization", category: "concept" },
+    { name: "Gradient Boosting", category: "concept" },
   ],
 };
