@@ -47,7 +47,7 @@ export const personalInfo: PersonalInfo = {
 
   // Place your resume PDF in the /public folder and set the filename here
   // Set to null if you don't have a resume ready yet
-  resumeFileName: "Soban_Ahmad_Resume.pdf",
+  resumeFileName: "Soban_Ahmad_Resume_Dec2026.docx",
 
   // Set to true to show the 'Available for Internships' status badge in hero
   showAvailabilityBadge: true,
