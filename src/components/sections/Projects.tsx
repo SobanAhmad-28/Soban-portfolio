@@ -1,8 +1,40 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { projects } from "@/data/projects";
+import { projects, type Project } from "@/data/projects";
 import SectionWrapper from "@/components/layout/SectionWrapper";
 import { ArrowRight } from "lucide-react";
 import { GithubIcon } from "@/components/ui/Icons";
+
+function CardImage({ project }: { project: Project }) {
+  const [failed, setFailed] = useState(false);
+  const initials = project.title
+    .split(" ")
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("");
+  if (project.thumbnailPath && !failed) {
+    return (
+      <div className="h-36 overflow-hidden">
+        <img
+          src={project.thumbnailPath}
+          alt={project.title}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      </div>
+    );
+  }
+  return (
+    <div className="h-36 bg-gradient-to-br from-primary/30 via-surface-container to-surface-container-low flex items-center justify-center overflow-hidden">
+      <span className="text-4xl font-bold text-primary/80 transition-transform duration-500 group-hover:scale-110">
+        {initials}
+      </span>
+    </div>
+  );
+}
 
 export default function Projects() {
   return (
@@ -19,11 +51,7 @@ export default function Projects() {
             key={project.slug}
             className="bg-surface-container-lowest border border-outline-variant/60 hover:border-primary/50 rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-all duration-200 group hover:-translate-y-1 flex flex-col"
           >
-            <div className="h-36 bg-gradient-to-br from-primary/30 via-surface-container to-surface-container-low flex items-center justify-center overflow-hidden">
-              <span className="text-4xl font-bold text-primary/80 transition-transform duration-500 group-hover:scale-110">
-                {project.title.split(" ").map((w) => w[0]).slice(0, 2).join("")}
-              </span>
-            </div>
+            <CardImage project={project} />
 
             <div className="p-5 sm:p-6 flex flex-col flex-1">
               <div className="flex items-center gap-2 mb-2">
