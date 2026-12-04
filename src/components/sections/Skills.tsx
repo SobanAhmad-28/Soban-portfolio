@@ -147,7 +147,7 @@ export default function Skills() {
               {isOpen && (
                 <div className="pl-9 pr-1 pb-4">
                   {group.skills.map((skill) => (
-                    <SkillBar key={skill.name} name={skill.name} level={skill.level} />
+                    <SkillBar key={skill.name} name={skill.name} level={skill.level} percent={skill.percent} />
                   ))}
                 </div>
               )}
