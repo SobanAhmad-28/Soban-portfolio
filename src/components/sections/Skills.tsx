@@ -9,7 +9,6 @@ type Level = "Hands-on" | "Learning";
 interface SkillItem {
   name: string;
   level: Level;
-  percent?: number;
 }
 
 interface SkillGroup {
@@ -51,12 +50,12 @@ const groups: SkillGroup[] = [
     subtitle: "Used in projects",
     icon: Library,
     skills: [
-      { name: "MySQL", level: "Hands-on", percent: 90 },
-      { name: "Jupyter Notebook", level: "Hands-on", percent: 95 },
-      { name: "Google Colab", level: "Hands-on", percent: 90 },
-      { name: "FastAPI & REST APIs", level: "Hands-on", percent: 85 },
-      { name: "Numpy & Pandas", level: "Hands-on", percent: 95 },
-      { name: "OpenAI", level: "Hands-on", percent: 95 },
+      { name: "MySQL", level: "Hands-on" },
+      { name: "Jupyter Notebook", level: "Hands-on" },
+      { name: "Google Colab", level: "Hands-on" },
+      { name: "FastAPI & REST APIs", level: "Hands-on" },
+      { name: "Numpy & Pandas", level: "Hands-on" },
+      { name: "OpenAI", level: "Hands-on" },
     ],
   },
   {
@@ -65,9 +64,9 @@ const groups: SkillGroup[] = [
     subtitle: "Beyond the code",
     icon: TrendingUp,
     skills: [
-      { name: "Git & GitHub", level: "Hands-on", percent: 90 },
-      { name: "English Communication", level: "Learning", percent: 80 },
-      { name: "Time Management", level: "Hands-on", percent: 95 },
+      { name: "Git & GitHub", level: "Hands-on" },
+      { name: "English Communication", level: "Learning" },
+      { name: "Time Management", level: "Hands-on" },
     ],
   },
   {
@@ -84,23 +83,17 @@ const groups: SkillGroup[] = [
   },
 ];
 
-function SkillBar({ name, level, percent }: SkillItem) {
+function SkillBar({ name, level }: SkillItem) {
   return (
     <div className="mb-5">
       <div className="flex items-center justify-between mb-1.5">
         <span className="text-sm font-medium text-on-surface">{name}</span>
-        <span className="text-xs font-mono text-primary">
-          {percent !== undefined ? `${percent}%` : level}
-        </span>
+        <span className="text-xs text-primary">{level}</span>
       </div>
       <div className="h-1.5 bg-surface-container rounded-full overflow-hidden">
         <div
           className="h-full bg-primary rounded-full skill-bar-fill"
-          style={
-            percent !== undefined
-              ? { width: `${percent}%` }
-              : { width: level === "Hands-on" ? "100%" : "60%" }
-          }
+          style={{ width: level === "Hands-on" ? "100%" : "60%" }}
         />
       </div>
     </div>
@@ -113,7 +106,7 @@ export default function Skills() {
   return (
     <SectionWrapper id="skills">
       <div className="text-center mb-10">
-        <h2 className="text-2xl sm:text-3xl font-bold text-on-surface mb-2">Skills</h2>
+        <h2 className="text-3xl sm:text-4xl font-bold text-on-surface mb-2">Skills</h2>
         <p className="text-sm text-on-surface-variant">My technical skills</p>
         <div className="mx-auto mt-3 h-0.5 w-10 bg-primary rounded-full" />
       </div>
@@ -147,7 +140,7 @@ export default function Skills() {
               {isOpen && (
                 <div className="pl-9 pr-1 pb-4">
                   {group.skills.map((skill) => (
-                    <SkillBar key={skill.name} name={skill.name} level={skill.level} percent={skill.percent} />
+                    <SkillBar key={skill.name} name={skill.name} level={skill.level} />
                   ))}
                 </div>
               )}
@@ -157,8 +150,7 @@ export default function Skills() {
       </div>
 
       <p className="text-center text-sm text-on-surface-variant mt-8 max-w-2xl mx-auto">
-        All of my experience has been acquired through hands-on project
-        development and rigorous academic pursuits.
+        Everything here I have used in a project or am learning now.
       </p>
     </SectionWrapper>
   );

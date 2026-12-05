@@ -35,12 +35,12 @@ export default function About() {
   return (
     <SectionWrapper id="about">
       <div className="text-center mb-10">
-        <h2 className="text-2xl sm:text-3xl font-bold text-on-surface mb-2">About</h2>
+        <h2 className="text-3xl sm:text-4xl font-bold text-on-surface mb-2">About</h2>
         <p className="text-sm text-on-surface-variant">My Introduction</p>
         <div className="mx-auto mt-3 h-0.5 w-10 bg-primary rounded-full" />
       </div>
 
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-[65ch] mx-auto">
         <div>
           <div className="space-y-4 text-on-surface-variant leading-relaxed text-sm sm:text-base mb-8">
             {personalInfo.bio.map((paragraph, i) => (

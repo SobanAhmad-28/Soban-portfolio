@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { projects, type Project } from "@/data/projects";
 import SectionWrapper from "@/components/layout/SectionWrapper";
-import { ArrowRight } from "lucide-react";
 import { GithubIcon } from "@/components/ui/Icons";
 
 function CardImage({ project }: { project: Project }) {
@@ -22,14 +21,14 @@ function CardImage({ project }: { project: Project }) {
           alt={project.title}
           loading="lazy"
           onError={() => setFailed(true)}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="w-full h-full object-cover"
         />
       </div>
     );
   }
   return (
-    <div className="h-36 bg-gradient-to-br from-primary/30 via-surface-container to-surface-container-low flex items-center justify-center overflow-hidden">
-      <span className="text-4xl font-bold text-primary/80 transition-transform duration-500 group-hover:scale-110">
+    <div className="h-36 bg-surface-container-low flex items-center justify-center overflow-hidden">
+      <span className="text-4xl font-bold text-primary/80">
         {initials}
       </span>
     </div>
@@ -38,9 +37,9 @@ function CardImage({ project }: { project: Project }) {
 
 export default function Projects() {
   return (
-    <SectionWrapper id="projects">
+    <SectionWrapper id="projects" className="py-20 md:py-28">
       <div className="text-center mb-10">
-        <h2 className="text-2xl sm:text-3xl font-bold text-on-surface mb-2">Portfolio</h2>
+        <h2 className="text-3xl sm:text-4xl font-bold text-on-surface mb-2">Portfolio</h2>
         <p className="text-sm text-on-surface-variant">My Projects</p>
         <div className="mx-auto mt-3 h-0.5 w-10 bg-primary rounded-full" />
       </div>
@@ -49,18 +48,17 @@ export default function Projects() {
         {projects.map((project) => (
           <article
             key={project.slug}
-            className="bg-surface-container-lowest border border-outline-variant/60 hover:border-primary/50 rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-all duration-200 group hover:-translate-y-1 flex flex-col"
+            className="bg-surface-container-lowest border border-outline-variant/60 hover:border-primary/50 rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-[border-color,box-shadow,transform] duration-200 group hover:-translate-y-1 flex flex-col"
           >
             <CardImage project={project} />
 
             <div className="p-5 sm:p-6 flex flex-col flex-1">
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-[11px] font-mono text-outline uppercase tracking-wider">
-                  {project.completedDate} // {project.category ?? "DATA & ML"}
+                <span className="text-[11px] text-outline">
+                  {project.completedDate}, {project.category ?? "Data & ML"}
                 </span>
                 {project.status === "in-progress" && (
-                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-amber-950 text-amber-300 border border-amber-800 rounded-full text-[11px] font-mono">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                  <span role="status" className="inline-flex items-center px-2 py-0.5 bg-primary/10 border border-primary/20 text-primary rounded-full text-[11px]">
                     In Progress
                   </span>
                 )}
@@ -78,7 +76,7 @@ export default function Projects() {
                 {project.tags.slice(0, 4).map((tag) => (
                   <span
                     key={tag}
-                    className="px-2 py-0.5 bg-surface-container-low border border-outline-variant/50 text-on-surface rounded text-xs font-mono"
+                    className="px-2 py-0.5 bg-surface-container-low border border-outline-variant/50 text-on-surface rounded text-xs"
                   >
                     {tag}
                   </span>
@@ -91,7 +89,6 @@ export default function Projects() {
                   className="text-sm font-medium text-primary hover:text-accent-hover flex items-center gap-1.5"
                 >
                   View Case Study
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
                 {project.githubUrl ? (
                   <a

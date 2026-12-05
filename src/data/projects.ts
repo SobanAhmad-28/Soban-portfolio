@@ -17,7 +17,7 @@ export interface Project {
   githubUrl: string; // "" = not available
   liveDemoUrl: string; // "" = not available
   featured: boolean;
-  category?: string; // e.g. "SQL & RELATIONAL ANALYTICS" or "DATA CLEANING & EDA"
+  category?: string; // e.g. "SQL & relational analytics" or "Data cleaning & EDA"
   overview: string;
   problem: string;
   approach: string;
@@ -39,7 +39,7 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/SobanAhmad-28/Olist-Ecommerce-Sql-Analysis",
     liveDemoUrl: "",
     featured: true,
-    category: "SQL & RELATIONAL ANALYTICS",
+    category: "SQL & relational analytics",
     overview:
       "A relational database analysis of the Brazilian Olist E-commerce dataset using MySQL and MySQL Workbench. Evaluated transactional order-item metrics, monthly delivered-order sales trajectories, top-performing product categories, merchant volume distributions, and customer satisfaction review scores.",
     problem:
@@ -89,7 +89,7 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/SobanAhmad-28/Credit-Wise-Loan-Approval",
     liveDemoUrl: "",
     featured: true,
-    category: "MACHINE LEARNING & CLASSIFICATION",
+    category: "Machine learning & classification",
     overview:
       "A machine learning classification project predicting loan approval decisions from applicant financial and demographic information. Compared Logistic Regression, K-Nearest Neighbours, Naive Bayes, Decision Tree and Random Forest, then tuned the Random Forest with RandomizedSearchCV.",
     problem:
@@ -144,7 +144,7 @@ export const projects: Project[] = [
     githubUrl: "",
     liveDemoUrl: "",
     featured: true,
-    category: "MACHINE LEARNING & CLASSIFICATION",
+    category: "Machine learning & classification",
     overview:
       "My internship project at Saiket: a full churn prediction pipeline on the Telco customer dataset (7,043 rows), from EDA to model evaluation. The initial pipeline results below are from the first version; I am rebuilding the model by hand, so final scores will be updated after the rebuild.",
     problem:
