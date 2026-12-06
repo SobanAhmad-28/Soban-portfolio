@@ -55,6 +55,8 @@ type Level = "Hands-on" | "Learning";
 interface SkillItem {
   name: string;
   level: Level;
+  /** User-supplied % — only the Misc group sets this. */
+  percent?: number;
 }
 
 interface SkillGroup {
@@ -66,8 +68,10 @@ interface SkillGroup {
 }
 
 // Groups built only from Soban's real skills in src/data/skills.ts.
-// No percentages and no years of experience are claimed: the bar shows
-// Hands-on (full) or Learning (partial), nothing more.
+// Percentages appear ONLY in Misc, using his own numbers (Git & GitHub
+// 90, English Communication 85, Time Management 95). Every other group
+// keeps Hands-on / Learning labels — self-rated % stays scoped here so
+// it does not become the site-wide tell the Hallmark audit removed.
 const groups: SkillGroup[] = [
   {
     id: "ai-data-science",
@@ -110,9 +114,9 @@ const groups: SkillGroup[] = [
     subtitle: "Beyond the code",
     icon: TrendingUp,
     skills: [
-      { name: "Git & GitHub", level: "Hands-on" },
-      { name: "English Communication", level: "Learning" },
-      { name: "Time Management", level: "Hands-on" },
+      { name: "Git & GitHub", level: "Hands-on", percent: 90 },
+      { name: "English Communication", level: "Learning", percent: 85 },
+      { name: "Time Management", level: "Hands-on", percent: 95 },
     ],
   },
   {
@@ -129,17 +133,26 @@ const groups: SkillGroup[] = [
   },
 ];
 
-function SkillBar({ name, level }: SkillItem) {
+function SkillBar({ name, level, percent }: SkillItem) {
+  const showPercent = typeof percent === "number";
   return (
     <div className="mb-5">
       <div className="flex items-center justify-between mb-1.5">
         <span className="text-sm font-medium text-on-surface">{name}</span>
-        <span className="text-xs text-primary">{level}</span>
+        <span className="text-xs text-primary">
+          {showPercent ? `${percent}%` : level}
+        </span>
       </div>
       <div className="h-1.5 bg-surface-container rounded-full overflow-hidden">
         <div
           className="h-full bg-primary rounded-full skill-bar-fill"
-          style={{ width: level === "Hands-on" ? "100%" : "60%" }}
+          style={{
+            width: showPercent
+              ? `${percent}%`
+              : level === "Hands-on"
+                ? "100%"
+                : "60%",
+          }}
         />
       </div>
     </div>
@@ -212,7 +225,12 @@ export default function Skills() {
                 <div className="overflow-hidden min-h-0">
                   <div className="pl-9 pr-1 pb-4">
                     {group.skills.map((skill) => (
-                      <SkillBar key={skill.name} name={skill.name} level={skill.level} />
+                      <SkillBar
+                        key={skill.name}
+                        name={skill.name}
+                        level={skill.level}
+                        percent={skill.percent}
+                      />
                     ))}
                   </div>
                 </div>

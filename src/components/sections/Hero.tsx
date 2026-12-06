@@ -9,8 +9,10 @@ import SplitText from "@/components/ui/split-text";
 import TextRotate from "@/components/ui/text-rotate";
 import { Magnetic } from "@/components/ui/magnetic";
 
-// Sticky intro column of the home index: photo, name, one-line pitch,
-// what I am doing now, and where to reach me. No card, no badge pill.
+// Standalone hero: photo on the left, intro on the right. The projects
+// used to sit directly beside the photo in a sticky two-column index and
+// read as unorganised, so the hero now stands on its own and Selected
+// work is a full-width section below it. No card, no badge pill.
 // The name reveal (React Bits SplitText) waits for the preloader to lift,
 // so there is no hard cut; reduced motion renders the name statically.
 const ROLES = ["Machine Learning Intern", "CS Student", "Data Science Learner"];
@@ -56,9 +58,9 @@ export default function Hero() {
   );
 
   return (
-    <div>
+    <div className="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-10 md:gap-14 items-start">
       {personalInfo.avatarPath ? (
-        <div className="rounded-t-full rounded-b-3xl overflow-hidden border border-outline-variant/60 mb-8 max-w-[300px]">
+        <div className="rounded-t-full rounded-b-3xl overflow-hidden border border-outline-variant/60 max-w-[300px]">
           <img
             src={personalInfo.avatarPath}
             alt={`${personalInfo.firstName} ${personalInfo.lastName}`}
@@ -67,6 +69,7 @@ export default function Hero() {
         </div>
       ) : null}
 
+      <div>
       {reduceMotion ? (
         <h1 className="font-display text-5xl sm:text-6xl font-bold tracking-tight text-on-surface leading-[1.05] mb-4">
           Soban Ahmad
@@ -175,6 +178,7 @@ export default function Hero() {
           {personalInfo.degree} (Expected 2029)
         </p>
         <p className="text-primary">Open to ML internships</p>
+      </div>
       </div>
     </div>
   );

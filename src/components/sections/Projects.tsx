@@ -142,7 +142,8 @@ export default function Projects() {
   const featureScale = useTransform(scrollYProgress, [0, 1], [1.07, 1]);
 
   return (
-    <div id="projects">
+    // The section id lives on the SectionWrapper in page.tsx now.
+    <div>
       <BlurText
         tag="h2"
         text="Selected work"
