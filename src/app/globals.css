@@ -1,20 +1,22 @@
 @import "tailwindcss";
 
-/* Design tokens — black background, violet accent, Poppins */
+/* Design tokens — green ink from the avatar photo, warm cream text, sage accent.
+   Deep green #1c2620 base, cream #eddbb5 text, sage #3d543a / #263629 tints,
+   light sage #9cc184 used sparingly as the single accent. No violet, no gradient. */
 :root {
-  --surface: #0a0a0e;
-  --surface-container-lowest: #12121a;
-  --surface-container-low: #1a1a26;
-  --surface-container: #22222f;
-  --on-surface: #f2f2f7;
-  --on-surface-variant: #b9b9c7;
-  --outline: #8a8a9a;
-  --outline-variant: #2c2c3a;
-  --outline-strong: #44445a;
-  --primary: #9d8cff;
-  --primary-container: #6c5ce7;
-  --primary-light: #1f1b45;
-  --accent-hover: #b3a6ff;
+  --surface: #1c2620;
+  --surface-container-lowest: #222e26;
+  --surface-container-low: #2b3a2e;
+  --surface-container: #33453a;
+  --on-surface: #eddbb5;
+  --on-surface-variant: #b7c2ab;
+  --outline: #7d8f78;
+  --outline-variant: #33453a;
+  --outline-strong: #4a5f4c;
+  --primary: #9cc184;
+  --primary-container: #3d543a;
+  --primary-light: #263629;
+  --accent-hover: #b5d39b;
 }
 
 @theme inline {
@@ -31,13 +33,13 @@
   --color-primary-container: var(--primary-container);
   --color-primary-light: var(--primary-light);
   --color-accent-hover: var(--accent-hover);
-  --font-serif: var(--font-newsreader), Georgia, serif;
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
 
@@ -49,49 +51,28 @@ body {
 body {
   background-color: var(--surface);
   color: var(--on-surface);
-  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   line-height: 1.6;
 }
 
 .font-editorial {
-  font-family: var(--font-newsreader), Georgia, serif;
+  font-family: var(--font-fraunces), Georgia, serif;
 }
 
 .font-code {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-.reveal {
-  opacity: 1;
-  transform: none;
-}
-
-html.js .reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-html.js .reveal.visible {
-  opacity: 1;
-  transform: none;
-}
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-    filter: blur(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-.animate-fade-up {
-  animation: fade-up 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+/* Film grain — static SVG turbulence, laid OVER the page (never under copy),
+   pointer-events off, never animated. */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
 }
 
 @keyframes bar-grow {
@@ -105,21 +86,20 @@ html.js .reveal.visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .animate-fade-up,
   .skill-bar-fill {
     animation: none;
   }
 }
 
 :focus-visible {
-  outline: 2px solid var(--primary-container);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+::selection {
+  background: var(--primary-container);
+  color: var(--on-surface);
 }
 
 ::-webkit-scrollbar {

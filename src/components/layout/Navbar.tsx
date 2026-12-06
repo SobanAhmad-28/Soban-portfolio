@@ -71,7 +71,7 @@ export default function Navbar() {
         style={{ transform: `scaleX(${scrollProgress})`, transformOrigin: "left" }}
       />
       <div className="mx-auto flex max-w-[1120px] items-center justify-between px-4 sm:px-6 h-16">
-        <Link href="/#home" className="text-base font-semibold tracking-tight text-on-surface hover:text-primary transition-colors">
+        <Link href="/#home" className="font-display text-lg font-semibold tracking-tight text-on-surface hover:text-primary transition-colors">
           Soban<span className="text-primary">.</span>
         </Link>
 
@@ -123,7 +123,7 @@ export default function Navbar() {
               href={`/${personalInfo.resumeFileName}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-primary text-surface-container-lowest hover:bg-accent-hover px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1.5 shadow-xs"
+              className="bg-primary text-surface hover:bg-accent-hover px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1.5 shadow-xs"
             >
               <span>Resume</span>
               <ArrowDown className="h-3 w-3" />
@@ -165,7 +165,7 @@ export default function Navbar() {
               href={`/${personalInfo.resumeFileName}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 bg-primary text-surface-container-lowest text-center py-2 text-sm rounded flex items-center justify-center gap-1.5"
+              className="mt-3 bg-primary text-surface text-center py-2 text-sm rounded flex items-center justify-center gap-1.5"
             >
               <span>Resume</span>
               <ArrowDown className="h-3 w-3" />

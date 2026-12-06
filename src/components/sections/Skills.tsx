@@ -105,13 +105,15 @@ export default function Skills() {
 
   return (
     <SectionWrapper id="skills">
-      <div className="text-center mb-10">
-        <h2 className="text-3xl sm:text-4xl font-bold text-on-surface mb-2">Skills</h2>
-        <p className="text-sm text-on-surface-variant">My technical skills</p>
-        <div className="mx-auto mt-3 h-0.5 w-10 bg-primary rounded-full" />
-      </div>
+      <div className="max-w-4xl">
+        <h2 className="font-display text-3xl sm:text-4xl font-semibold text-on-surface mb-2">
+          Skills
+        </h2>
+        <p className="text-sm text-on-surface-variant mb-10">
+          Everything here I have used in a project or am learning now.
+        </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
         {groups.map((group) => {
           const isOpen = openId === group.id;
           const Icon = group.icon;
@@ -148,10 +150,7 @@ export default function Skills() {
           );
         })}
       </div>
-
-      <p className="text-center text-sm text-on-surface-variant mt-8 max-w-2xl mx-auto">
-        Everything here I have used in a project or am learning now.
-      </p>
+      </div>
     </SectionWrapper>
   );
 }

@@ -11,9 +11,9 @@ export default function Badge({ children, variant = "default", className }: Badg
     <span
       className={cn(
         "inline-flex items-center rounded-full px-3 py-1 text-xs font-medium transition-transform duration-150 hover:scale-105",
-        variant === "default" && "bg-accent-light text-accent",
-        variant === "accent" && "bg-accent text-white",
-        variant === "outline" && "border border-border text-text-secondary",
+        variant === "default" && "bg-primary-light text-primary",
+        variant === "accent" && "bg-primary text-surface",
+        variant === "outline" && "border border-outline-variant text-on-surface-variant",
         className
       )}
     >

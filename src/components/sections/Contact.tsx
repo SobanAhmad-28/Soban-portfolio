@@ -15,6 +15,9 @@ import {
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 
+const inputClass =
+  "w-full px-0 py-2.5 border-0 border-b border-outline-variant bg-transparent focus:border-primary focus:ring-0 transition-[border-color] text-sm text-on-surface font-sans placeholder:text-outline";
+
 export default function Contact() {
   const [copied, setCopied] = useState(false);
   const [copiedMessage, setCopiedMessage] = useState(false);
@@ -132,42 +135,41 @@ export default function Contact() {
 
   return (
     <SectionWrapper id="contact" className="pb-24">
-      {/* Section Header */}
-      <div className="mb-8">
-        <h2 className="text-3xl sm:text-4xl font-bold text-on-surface">Get in touch</h2>
+      <div className="mb-10">
+        <h2 className="font-display text-3xl sm:text-4xl font-semibold text-on-surface">
+          Get in touch
+        </h2>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Column: Direct Outreach & Channels (5 cols) */}
-        <div className="lg:col-span-5 bg-surface-container-lowest/90 backdrop-blur-sm border border-outline-variant/60 rounded-2xl p-6 sm:p-8 shadow-xs">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="lg:col-span-5">
           {personalInfo.showAvailabilityBadge && (
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/20 rounded-full text-xs text-primary font-medium mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-              <span>Available for Internships &amp; Entry AI/DS Roles</span>
-            </div>
+            <p className="text-sm text-primary mb-5">
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary mr-2 align-middle" />
+              Available for internships &amp; entry AI/DS roles
+            </p>
           )}
 
-          <h3 className="font-editorial text-2xl sm:text-3xl text-on-surface font-normal leading-snug mb-3">
+          <h3 className="font-display text-2xl sm:text-3xl text-on-surface font-semibold leading-snug mb-3">
             Let&apos;s discuss internships, data analysis &amp; applied AI projects.
           </h3>
 
-          <p className="text-sm text-on-surface-variant leading-relaxed mb-6">
+          <p className="text-sm text-on-surface-variant leading-relaxed mb-8">
             I am always eager to talk with engineering mentors, tech recruiters, and fellow student developers working on impactful data solutions.
           </p>
 
-          {/* Quick Copy Email Box */}
           {hasEmail && (
-            <div className="py-3 border-b border-outline-variant/30 flex items-center justify-between gap-3 mb-2">
+            <div className="py-3 border-t border-outline-variant/30 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 overflow-hidden">
                 <Mail className="h-4 w-4 text-primary shrink-0" />
-                <span className="text-xs font-mono text-on-surface truncate font-medium">
+                <span className="font-mono text-xs text-on-surface truncate font-medium">
                   {personalInfo.email}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest hover:bg-primary hover:text-surface-container-lowest text-on-surface border border-outline-variant/60 text-xs transition-colors shrink-0 shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 hover:text-primary text-on-surface text-xs transition-colors shrink-0"
               >
                 {copied ? (
                   <>
@@ -184,19 +186,18 @@ export default function Contact() {
             </div>
           )}
 
-          {/* Social Profiles */}
-          <div className="divide-y divide-outline-variant/30 pt-2">
+          <div className="divide-y divide-outline-variant/30 border-t border-outline-variant/30">
             {hasLinkedin && (
               <a
                 href={personalInfo.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-between py-3 text-xs text-on-surface hover:text-primary transition-colors group"
+                className="w-full flex items-center justify-between py-3 text-sm text-on-surface hover:text-primary transition-colors group"
               >
-                <div className="flex items-center gap-2.5">
+                <span className="flex items-center gap-2.5">
                   <LinkedinIcon className="h-4 w-4 text-outline group-hover:text-primary transition-colors" />
                   <span>Connect on LinkedIn</span>
-                </div>
+                </span>
                 <ExternalLink className="h-3.5 w-3.5 text-outline group-hover:text-primary" />
               </a>
             )}
@@ -206,53 +207,50 @@ export default function Contact() {
                 href={personalInfo.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-between py-3 text-xs text-on-surface hover:text-primary transition-colors group"
+                className="w-full flex items-center justify-between py-3 text-sm text-on-surface hover:text-primary transition-colors group"
               >
-                <div className="flex items-center gap-2.5">
+                <span className="flex items-center gap-2.5">
                   <GithubIcon className="h-4 w-4 text-outline group-hover:text-primary transition-colors" />
-                  <span>Browse GitHub Work</span>
-                </div>
+                  <span>Browse GitHub work</span>
+                </span>
                 <ExternalLink className="h-3.5 w-3.5 text-outline group-hover:text-primary" />
               </a>
             )}
           </div>
         </div>
 
-        {/* Right Column: Sleek Direct Message Form (7 cols) */}
-        <div className="lg:col-span-7 bg-surface-container-lowest/90 backdrop-blur-sm border border-outline-variant/60 rounded-2xl p-6 sm:p-8 shadow-xs">
-          <div className="flex items-center justify-between pb-3 border-b border-outline-variant/30 mb-6">
-            <h4 className="text-sm font-semibold text-on-surface">
-              Direct Inquiry Form
-            </h4>
-            <span className="text-[11px] text-outline">
-              Direct Contact
-            </span>
-          </div>
+        <div className="lg:col-span-7">
+          <p className="font-mono text-xs text-outline mb-6">
+            Direct inquiry form
+          </p>
 
           {status === "success" ? (
-            <div className="p-6 bg-primary/10 border border-primary/20 rounded-xl text-center space-y-4">
-              <div className="w-12 h-12 rounded-full bg-primary/15 flex items-center justify-center text-primary mx-auto">
-                <CheckCircle2 className="w-6 h-6" />
+            <div className="border-l-2 border-primary pl-5 py-2 space-y-4">
+              <div className="flex items-center gap-2 text-primary">
+                <CheckCircle2 className="w-5 h-5" />
+                <h5 className="font-semibold text-on-surface text-base">
+                  Inquiry dispatched successfully!
+                </h5>
               </div>
-              <div>
-                <h5 className="font-semibold text-on-surface text-base">Inquiry Dispatched Successfully!</h5>
-                <p className="text-xs text-on-surface-variant mt-1 max-w-sm mx-auto">
-                  Thank you for reaching out. Your note has been delivered to Soban Ahmad&apos;s inbox.
-                </p>
-              </div>
+              <p className="text-sm text-on-surface-variant">
+                Thank you for reaching out. Your note has been delivered to
+                Soban Ahmad&apos;s inbox.
+              </p>
               <button
                 onClick={() => setStatus("idle")}
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary hover:bg-accent-hover text-surface-container-lowest rounded-lg text-xs transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary hover:bg-accent-hover text-surface rounded-lg text-xs font-medium transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>Send Another Message</span>
+                <span>Send another message</span>
               </button>
             </div>
           ) : status === "fallback" ? (
-            <div className="p-5 bg-primary/10 border border-primary/20 rounded-xl space-y-4">
+            <div className="border-l-2 border-primary pl-5 py-2 space-y-4">
               <div>
-                <h5 className="font-semibold text-on-surface text-sm">Direct Email Dispatch</h5>
-                <p className="text-xs text-on-surface-variant mt-1">
+                <h5 className="font-semibold text-on-surface text-sm">
+                  Direct email dispatch
+                </h5>
+                <p className="text-sm text-on-surface-variant mt-1">
                   {errorMessage || "Choose your preferred email client below with your message pre-filled."}
                 </p>
               </div>
@@ -263,7 +261,7 @@ export default function Contact() {
                     href={gmailComposeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary hover:bg-accent-hover text-surface-container-lowest rounded-lg text-xs font-medium transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary hover:bg-accent-hover text-surface rounded-lg text-xs font-medium transition-colors"
                   >
                     <Mail className="w-3.5 h-3.5" />
                     <span>Open in Gmail</span>
@@ -274,20 +272,20 @@ export default function Contact() {
                 {mailtoUrl && (
                   <a
                     href={mailtoUrl}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 bg-surface-container-lowest border border-outline-variant/60 text-on-surface rounded-lg text-xs transition-colors hover:border-primary"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 border border-outline-variant/60 text-on-surface rounded-lg text-xs transition-colors hover:border-primary"
                   >
                     <Mail className="w-3.5 h-3.5 text-primary" />
-                    <span>Open Mail App</span>
+                    <span>Open mail app</span>
                   </a>
                 )}
 
                 <button
                   type="button"
                   onClick={handleCopyFormattedMessage}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-surface-container-lowest border border-outline-variant/60 text-on-surface rounded-lg text-xs transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-outline-variant/60 text-on-surface rounded-lg text-xs transition-colors hover:border-primary"
                 >
                   {copiedMessage ? <Check className="w-3.5 h-3.5 text-primary" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedMessage ? "Copied!" : "Copy Full Note"}</span>
+                  <span>{copiedMessage ? "Copied!" : "Copy full note"}</span>
                 </button>
 
                 <button
@@ -296,30 +294,30 @@ export default function Contact() {
                   className="inline-flex items-center gap-1 px-3 py-2 text-outline hover:text-on-surface text-xs"
                 >
                   <RotateCcw className="w-3 h-3" />
-                  <span>Edit Note</span>
+                  <span>Edit note</span>
                 </button>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleFormSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <form onSubmit={handleFormSubmit} className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-xs text-on-surface-variant font-medium mb-1.5">
-                    Your Name <span className="text-primary">*</span>
+                  <label className="block font-mono text-xs text-on-surface-variant mb-1">
+                    Your name <span className="text-primary">*</span>
                   </label>
                   <input
                     type="text"
                     name="name"
                     required
                     defaultValue={formData.name}
-                    placeholder="e.g. Alex Kumar"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-outline-variant/60 bg-surface-container-low/40 focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 transition-[border-color,box-shadow,background-color] text-xs text-on-surface font-sans"
+                    placeholder="Alex Kumar"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs text-on-surface-variant font-medium mb-1.5">
-                    Your Email <span className="text-primary">*</span>
+                  <label className="block font-mono text-xs text-on-surface-variant mb-1">
+                    Your email <span className="text-primary">*</span>
                   </label>
                   <input
                     type="email"
@@ -327,14 +325,14 @@ export default function Contact() {
                     required
                     defaultValue={formData.email}
                     placeholder="alex@example.com"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-outline-variant/60 bg-surface-container-low/40 focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 transition-[border-color,box-shadow,background-color] text-xs text-on-surface font-sans"
+                    className={inputClass}
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs text-on-surface-variant font-medium mb-1.5">
-                  Message / Role Details <span className="text-primary">*</span>
+                <label className="block font-mono text-xs text-on-surface-variant mb-1">
+                  Message <span className="text-primary">*</span>
                 </label>
                 <textarea
                   name="body"
@@ -342,19 +340,19 @@ export default function Contact() {
                   rows={4}
                   defaultValue={formData.body}
                   placeholder="Share details about the role, internship project, or collaboration..."
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-outline-variant/60 bg-surface-container-low/40 focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 transition-[border-color,box-shadow,background-color] text-xs text-on-surface font-sans leading-relaxed"
+                  className={inputClass}
                 />
               </div>
 
               <div className="flex items-center justify-between pt-2">
-                <span className="text-[11px] text-outline">
+                <span className="text-xs text-outline">
                   Direct message to inbox
                 </span>
 
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-on-surface hover:bg-primary text-surface-container-lowest rounded-lg text-xs font-medium transition-[background-color,box-shadow,transform] shadow-xs hover:shadow hover:-translate-y-0.5 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-on-surface hover:bg-primary text-surface rounded-lg text-xs font-medium transition-[background-color,transform] active:scale-[0.98] disabled:opacity-60"
                 >
                   {status === "loading" ? (
                     <>
@@ -363,7 +361,7 @@ export default function Contact() {
                     </>
                   ) : (
                     <>
-                      <span>Send Message</span>
+                      <span>Send message</span>
                       <Send className="w-3.5 h-3.5" />
                     </>
                   )}

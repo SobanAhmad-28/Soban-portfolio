@@ -22,13 +22,13 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const baseClasses = cn(
-    "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50 disabled:cursor-not-allowed",
+    "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 disabled:cursor-not-allowed",
     size === "sm" && "px-3 py-1.5 text-sm",
     size === "md" && "px-5 py-2.5 text-sm",
     size === "lg" && "px-6 py-3 text-base",
-    variant === "primary" && "bg-accent text-white hover:bg-accent-hover",
-    variant === "secondary" && "border border-border text-text-primary hover:bg-bg-secondary hover:border-border-hover",
-    variant === "ghost" && "text-text-secondary hover:text-text-primary hover:bg-bg-secondary",
+    variant === "primary" && "bg-primary text-surface hover:bg-accent-hover",
+    variant === "secondary" && "border border-outline-variant text-on-surface hover:border-primary hover:text-primary",
+    variant === "ghost" && "text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low",
     className
   );
 

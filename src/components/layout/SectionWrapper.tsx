@@ -1,4 +1,3 @@
-import ScrollReveal from "@/components/ui/ScrollReveal";
 import { cn } from "@/lib/utils";
 
 interface SectionWrapperProps {
@@ -23,9 +22,7 @@ export default function SectionWrapper({
         className
       )}
     >
-      <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
-        <ScrollReveal>{children}</ScrollReveal>
-      </div>
+      <div className="mx-auto max-w-[1120px] px-4 sm:px-6">{children}</div>
     </section>
   );
 }

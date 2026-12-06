@@ -28,25 +28,33 @@ const education = [
 export default function Education() {
   return (
     <SectionWrapper id="education">
-      <div className="text-center mb-10">
-        <h2 className="text-3xl sm:text-4xl font-bold text-on-surface mb-2">Education</h2>
-        <p className="text-sm text-on-surface-variant">My journey in academics</p>
-        <div className="mx-auto mt-3 h-0.5 w-10 bg-primary rounded-full" />
-      </div>
+      <div className="max-w-4xl">
+        <h2 className="font-display text-3xl sm:text-4xl font-semibold text-on-surface mb-10">
+          Education
+        </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        {education.map((item, index) => (
-          <div
-            key={item.title}
-            className={`bg-surface-container-lowest border border-outline-variant/60 hover:border-primary/40 rounded-2xl p-6 shadow-xs hover:shadow-md transition-[border-color,box-shadow]${index === 0 ? " md:col-span-2" : ""}`}
-          >
-            <item.icon className="w-8 h-8 text-primary mb-4" />
-            <h3 className="text-base font-semibold text-on-surface mb-1">{item.title}</h3>
-            <p className="text-sm text-on-surface-variant">{item.institution}</p>
-            <p className="text-xs font-mono text-primary mt-2">{item.period}</p>
-            <p className="text-sm text-on-surface-variant mt-2 leading-relaxed">{item.detail}</p>
-          </div>
-        ))}
+        <div className="border-t border-outline-variant/30">
+          {education.map((item) => (
+            <div
+              key={item.title}
+              className="grid grid-cols-1 sm:grid-cols-[48px_1fr_auto] gap-3 sm:gap-6 py-6 border-b border-outline-variant/30 items-start"
+            >
+              <item.icon className="w-6 h-6 text-primary mt-1" />
+              <div>
+                <h3 className="text-base font-semibold text-on-surface mb-1">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-on-surface-variant">{item.institution}</p>
+                <p className="text-sm text-on-surface-variant mt-1 leading-relaxed">
+                  {item.detail}
+                </p>
+              </div>
+              <p className="font-mono text-xs text-primary sm:text-right sm:pt-1">
+                {item.period}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </SectionWrapper>
   );

@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="flex flex-col md:flex-row justify-between items-center gap-4 w-full max-w-[1120px] mx-auto px-4 sm:px-6 py-10">
         {/* Copyright & Typeset */}
         <div className="text-xs text-on-surface-variant text-center md:text-left">
-          © {currentYear} {personalInfo.firstName} {personalInfo.lastName}. Typeset in Newsreader &amp; Poppins.
+          © {currentYear} {personalInfo.firstName} {personalInfo.lastName}. Typeset in Fraunces &amp; Manrope.
         </div>
 
         {/* Links */}
