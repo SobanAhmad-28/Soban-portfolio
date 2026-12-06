@@ -1,5 +1,6 @@
 import { personalInfo } from "@/data/personal";
 import SectionWrapper from "@/components/layout/SectionWrapper";
+import BlurText from "@/components/ui/blur-text";
 
 const stats = [
   { value: "01", label: "Internship", sub: "ML Intern at Saiket" },
@@ -35,9 +36,11 @@ export default function About() {
   return (
     <SectionWrapper id="about">
       <div className="max-w-[65ch]">
-        <h2 className="font-display text-3xl sm:text-4xl font-semibold text-on-surface mb-6">
-          About
-        </h2>
+        <BlurText
+          tag="h2"
+          text="About"
+          className="font-display text-3xl sm:text-4xl font-bold text-on-surface mb-6"
+        />
         <div className="space-y-4 text-on-surface-variant leading-relaxed text-sm sm:text-base mb-10">
           {personalInfo.bio.map((paragraph, i) => (
             <p key={i}>{highlight(paragraph)}</p>
@@ -47,7 +50,7 @@ export default function About() {
         <div className="grid grid-cols-3 gap-4 border-t border-outline-variant/30 pt-6">
           {stats.map((stat) => (
             <div key={stat.label}>
-              <div className="font-display text-3xl sm:text-4xl font-semibold text-primary">
+              <div className="font-display text-3xl sm:text-4xl font-bold text-primary">
                 {stat.value}
               </div>
               <div className="text-xs sm:text-sm font-semibold text-on-surface mt-1">

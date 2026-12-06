@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { projects, type Project } from "@/data/projects";
 import { ArrowLeft, ExternalLink, Table, CheckCircle2 } from "lucide-react";
 import { GithubIcon } from "@/components/ui/Icons";
+import LetterSwapForward from "@/components/ui/letter-swap";
 import NumberTicker from "@/components/ui/NumberTicker";
 
 interface PageProps {
@@ -60,7 +61,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 function CaseHeading({ title }: { title: string }) {
   return (
-    <h2 className="font-display text-2xl font-semibold text-on-surface mb-4">
+    <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
       {title}
     </h2>
   );
@@ -212,7 +213,7 @@ export default async function ProjectPage({ params }: PageProps) {
             className="inline-flex items-center gap-2 font-mono text-xs text-on-surface-variant hover:text-primary transition-colors group"
           >
             <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
-            <span>All projects</span>
+            <LetterSwapForward label="All projects" />
           </Link>
           <p className="font-mono text-xs text-on-surface-variant">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary mr-2 align-middle" />
@@ -221,7 +222,7 @@ export default async function ProjectPage({ params }: PageProps) {
         </div>
 
         <div className="max-w-4xl mb-10">
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-on-surface tracking-tight mb-4 leading-tight">
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-on-surface tracking-tight mb-4 leading-tight">
             {project.title}
           </h1>
           <p className="text-base sm:text-lg text-on-surface-variant leading-relaxed max-w-3xl">
@@ -487,7 +488,7 @@ LIMIT 10;`}</code>
             className="inline-flex items-center gap-2 font-mono text-xs font-medium text-primary hover:underline transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Return to all projects</span>
+            <LetterSwapForward label="Return to all projects" />
           </Link>
         </div>
       </div>

@@ -8,12 +8,20 @@ import {
   useTransform,
   useReducedMotion,
 } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/data/projects";
 import NumberTicker from "@/components/ui/NumberTicker";
+import BlurText from "@/components/ui/blur-text";
+import { BentoGrid } from "@/components/ui/bento-grid";
+import { MagicCard } from "@/components/ui/magic-card";
+import LetterSwapForward from "@/components/ui/letter-swap";
 import { GithubIcon } from "@/components/ui/Icons";
 
 // Display order: strongest result first, then the internship work in
 // progress, then the SQL analysis. The data file keeps its own order.
+// The showcase is a bento: the loan-approval feature spans two columns,
+// churn and Olist take one each. Each cell is a Magic Card — an amber
+// spotlight follows the cursor across it.
 const FEATURE_SLUG = "credit-wise-loan-approval";
 const STRIP_SLUG = "customer-churn-prediction";
 const COMPACT_SLUG = "olist-ecommerce-sql-analysis";
@@ -46,25 +54,33 @@ function CardImage({
     <div
       className={`w-full h-full bg-surface-container-low flex items-center justify-center ${className}`}
     >
-      <span className="text-4xl font-display font-semibold text-primary/80">
+      <span className="text-4xl font-display font-bold text-primary/80">
         {initials}
       </span>
     </div>
   );
 }
 
-// One quiet reveal per row, once, no stagger. Reduced motion renders plain.
-function RevealRow({ children }: { children: React.ReactNode }) {
+// One quiet reveal per cell, once, no stagger. Reduced motion renders plain.
+// The grid item is this wrapper, so column spans live here, not on the card.
+function RevealCell({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   const reduceMotion = useReducedMotion();
   if (reduceMotion) {
-    return <>{children}</>;
+    return <div className={className}>{children}</div>;
   }
   return (
     <motion.div
+      className={className}
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.5, ease: [0.22, 0.61, 0.36, 1] }}
+      transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
     >
       {children}
     </motion.div>
@@ -75,9 +91,10 @@ function CaseStudyLink({ slug }: { slug: string }) {
   return (
     <Link
       href={`/projects/${slug}`}
-      className="text-sm font-medium text-primary hover:text-accent-hover"
+      className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-accent-hover"
     >
-      Read the case study
+      <LetterSwapForward label="Read the case study" />
+      <ArrowUpRight className="arrow-nudge h-4 w-4 transition-transform duration-200" />
     </Link>
   );
 }
@@ -96,6 +113,21 @@ function CodeLink({ url }: { url: string }) {
   );
 }
 
+function TagRow({ tags }: { tags: string[] }) {
+  return (
+    <div className="flex flex-wrap gap-2 mb-6">
+      {tags.map((tag) => (
+        <span
+          key={tag}
+          className="px-2 py-0.5 border border-outline-variant/50 text-on-surface-variant text-xs"
+        >
+          {tag}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export default function Projects() {
   const feature = projects.find((p) => p.slug === FEATURE_SLUG);
   const strip = projects.find((p) => p.slug === STRIP_SLUG);
@@ -111,152 +143,173 @@ export default function Projects() {
 
   return (
     <div id="projects">
-      <h2 className="font-display text-3xl sm:text-4xl font-semibold text-on-surface mb-2">
-        Selected work
-      </h2>
+      <BlurText
+        tag="h2"
+        text="Selected work"
+        className="font-display text-3xl sm:text-4xl font-bold text-on-surface mb-2"
+      />
       <p className="text-sm text-on-surface-variant mb-10">
         Three projects, with the numbers attached.
       </p>
 
-      <div className="border-t border-outline-variant/30">
+      <BentoGrid className="md:grid-cols-2 md:auto-rows-auto">
         {feature ? (
-          <RevealRow>
-            <article className="py-8 border-b border-outline-variant/30">
-              <div
-                ref={featureImageRef}
-                className="overflow-hidden mb-6 border border-outline-variant/40"
-              >
-                {reduceMotion ? (
-                  <div className="h-56 sm:h-72">
-                    <CardImage project={feature} />
-                  </div>
-                ) : (
-                  <motion.div style={{ scale: featureScale }} className="h-56 sm:h-72">
-                    <CardImage project={feature} />
-                  </motion.div>
-                )}
-              </div>
+          <RevealCell className="md:col-span-2">
+            <MagicCard
+              className="rounded-xl h-full"
+              gradientColor="rgba(255, 159, 28, 0.10)"
+              gradientFrom="#ff9f1c"
+              gradientTo="#ffc46b"
+              gradientSize={220}
+            >
+              <article className="p-5 sm:p-6">
+                <div
+                  ref={featureImageRef}
+                  className="overflow-hidden mb-6 rounded-lg border border-outline-variant/40"
+                >
+                  {reduceMotion ? (
+                    <div className="h-56 sm:h-72">
+                      <CardImage project={feature} />
+                    </div>
+                  ) : (
+                    <motion.div
+                      style={{ scale: featureScale }}
+                      className="h-56 sm:h-72"
+                    >
+                      <CardImage project={feature} />
+                    </motion.div>
+                  )}
+                </div>
 
-              <p className="font-mono text-xs text-primary mb-2">
-                {feature.category} · {feature.completedDate}
-              </p>
-              <h3 className="font-display text-2xl sm:text-3xl font-semibold text-on-surface leading-tight mb-3">
-                {feature.title}
-              </h3>
-              <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed mb-5 max-w-[60ch]">
-                {feature.shortDescription}
-              </p>
+                <p className="font-mono text-xs text-primary mb-2">
+                  {feature.category} · {feature.completedDate}
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-on-surface leading-tight mb-3">
+                  {feature.title}
+                </h3>
+                <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed mb-5 max-w-[60ch]">
+                  {feature.shortDescription}
+                </p>
 
-              <p className="mb-5">
-                <NumberTicker
-                  value={95.79}
-                  decimals={2}
-                  suffix="%"
-                  className="font-mono text-3xl font-medium text-primary"
-                />
-                <span className="font-mono text-xs text-on-surface-variant ml-3">
-                  accuracy · 190 hold-out cases
-                </span>
-              </p>
-              <p className="font-mono text-xs text-on-surface-variant mb-6">
-                Precision 89.39% · Recall 98.33% · ROC-AUC 98.21%
-              </p>
-
-              <div className="flex flex-wrap gap-2 mb-6">
-                {feature.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-0.5 border border-outline-variant/50 text-on-surface-variant text-xs"
-                  >
-                    {tag}
+                <p className="mb-5">
+                  <NumberTicker
+                    value={95.79}
+                    decimals={2}
+                    suffix="%"
+                    className="font-mono text-3xl font-medium text-primary"
+                  />
+                  <span className="font-mono text-xs text-on-surface-variant ml-3">
+                    accuracy · 190 hold-out cases
                   </span>
-                ))}
-              </div>
+                </p>
+                <p className="font-mono text-xs text-on-surface-variant mb-6">
+                  Precision 89.39% · Recall 98.33% · ROC-AUC 98.21%
+                </p>
 
-              <div className="flex items-center gap-5">
-                <CaseStudyLink slug={feature.slug} />
-                {feature.githubUrl ? <CodeLink url={feature.githubUrl} /> : null}
-              </div>
-            </article>
-          </RevealRow>
+                <TagRow tags={feature.tags} />
+
+                <div className="flex items-center gap-5">
+                  <CaseStudyLink slug={feature.slug} />
+                  {feature.githubUrl ? (
+                    <CodeLink url={feature.githubUrl} />
+                  ) : null}
+                </div>
+              </article>
+            </MagicCard>
+          </RevealCell>
         ) : null}
 
         {strip ? (
-          <RevealRow>
-            <article className="py-8 border-b border-outline-variant/30 group">
-              <div className="grid grid-cols-1 sm:grid-cols-[168px_1fr] gap-5 items-start">
-                <div className="h-32 sm:h-40 overflow-hidden border border-outline-variant/40 shrink-0">
-                  <CardImage project={strip} />
+          <RevealCell>
+            <MagicCard
+              className="rounded-xl h-full"
+              gradientColor="rgba(255, 159, 28, 0.10)"
+              gradientFrom="#ff9f1c"
+              gradientTo="#ffc46b"
+              gradientSize={220}
+            >
+              <article className="group p-5 sm:p-6">
+                <div className="h-40 overflow-hidden rounded-lg border border-outline-variant/40 mb-5">
+                  <CardImage
+                    project={strip}
+                    className="img-zoom transition-transform duration-500"
+                  />
                 </div>
-                <div>
-                  <p className="font-mono text-xs text-primary mb-2">
-                    {strip.category} · In progress — rebuilding the model by hand
-                  </p>
-                  <h3 className="font-display text-xl sm:text-2xl font-semibold text-on-surface leading-tight mb-2">
-                    {strip.title}
-                  </h3>
-                  <p className="text-sm text-on-surface-variant leading-relaxed mb-4 max-w-[60ch]">
-                    {strip.shortDescription}
-                  </p>
-                  <p className="font-mono text-xs text-on-surface-variant mb-5">
-                    Gradient Boosting 79.7% accuracy · ROC-AUC{" "}
-                    <NumberTicker
-                      value={0.845}
-                      decimals={3}
-                      className="text-primary"
-                    />{" "}
-                    · initial pipeline version
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-5">
-                    {strip.tags.slice(0, 4).map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2 py-0.5 border border-outline-variant/50 text-on-surface-variant text-xs"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex items-center gap-5">
-                    <CaseStudyLink slug={strip.slug} />
-                  </div>
+                <p className="font-mono text-xs text-primary mb-2">
+                  {strip.category} · In progress — rebuilding the model by
+                  hand
+                </p>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-on-surface leading-tight mb-2">
+                  {strip.title}
+                </h3>
+                <p className="text-sm text-on-surface-variant leading-relaxed mb-4">
+                  {strip.shortDescription}
+                </p>
+                <p className="font-mono text-xs text-on-surface-variant mb-5">
+                  Gradient Boosting 79.7% accuracy · ROC-AUC{" "}
+                  <NumberTicker
+                    value={0.845}
+                    decimals={3}
+                    className="text-primary"
+                  />{" "}
+                  · initial pipeline version
+                </p>
+                <TagRow tags={strip.tags.slice(0, 4)} />
+                <div className="flex items-center gap-5">
+                  <CaseStudyLink slug={strip.slug} />
                 </div>
-              </div>
-            </article>
-          </RevealRow>
+              </article>
+            </MagicCard>
+          </RevealCell>
         ) : null}
 
         {compact ? (
-          <RevealRow>
-            <article className="py-8 border-b border-outline-variant/30 group">
-              <div className="flex items-start gap-5">
-                <div className="flex-1 min-w-0">
-                  <p className="font-mono text-xs text-primary mb-2">
-                    {compact.category} · {compact.completedDate}
-                  </p>
-                  <h3 className="font-display text-xl sm:text-2xl font-semibold text-on-surface leading-tight mb-2">
-                    {compact.title}
-                  </h3>
-                  <p className="text-sm text-on-surface-variant leading-relaxed mb-4 max-w-[60ch]">
-                    {compact.shortDescription}
-                  </p>
-                  <p className="font-mono text-xs text-on-surface-variant mb-5">
-                    Peak month 987,765.37 · Nov 2017 — Health &amp; Beauty
-                    1,233,131.72 — Reviews 4.09/5
-                  </p>
-                  <div className="flex items-center gap-5">
-                    <CaseStudyLink slug={compact.slug} />
-                    {compact.githubUrl ? <CodeLink url={compact.githubUrl} /> : null}
-                  </div>
+          <RevealCell>
+            <MagicCard
+              className="rounded-xl h-full"
+              gradientColor="rgba(255, 159, 28, 0.10)"
+              gradientFrom="#ff9f1c"
+              gradientTo="#ffc46b"
+              gradientSize={220}
+            >
+              <article className="group p-5 sm:p-6">
+                <div className="h-40 overflow-hidden rounded-lg border border-outline-variant/40 mb-5">
+                  <CardImage
+                    project={compact}
+                    className="img-zoom transition-transform duration-500"
+                  />
                 </div>
-                <div className="hidden sm:block w-24 h-24 lg:group-hover:w-56 lg:group-hover:h-40 overflow-hidden border border-outline-variant/40 shrink-0 transition-[width,height] duration-300">
-                  <CardImage project={compact} />
+                <p className="font-mono text-xs text-primary mb-2">
+                  {compact.category} · {compact.completedDate}
+                </p>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-on-surface leading-tight mb-2">
+                  {compact.title}
+                </h3>
+                <p className="text-sm text-on-surface-variant leading-relaxed mb-4">
+                  {compact.shortDescription}
+                </p>
+                <p className="font-mono text-xs text-on-surface-variant mb-5">
+                  Peak month{" "}
+                  <NumberTicker
+                    value={987765.37}
+                    decimals={2}
+                    grouped
+                    className="text-primary"
+                  />{" "}
+                  · Nov 2017 — Health &amp; Beauty 1,233,131.72 — Reviews
+                  4.09/5
+                </p>
+                <div className="flex items-center gap-5">
+                  <CaseStudyLink slug={compact.slug} />
+                  {compact.githubUrl ? (
+                    <CodeLink url={compact.githubUrl} />
+                  ) : null}
                 </div>
-              </div>
-            </article>
-          </RevealRow>
+              </article>
+            </MagicCard>
+          </RevealCell>
         ) : null}
-      </div>
+      </BentoGrid>
     </div>
   );
 }

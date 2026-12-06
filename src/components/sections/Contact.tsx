@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { personalInfo } from "@/data/personal";
 import SectionWrapper from "@/components/layout/SectionWrapper";
+import BlurText from "@/components/ui/blur-text";
 import {
   Copy,
   Check,
@@ -136,9 +138,11 @@ export default function Contact() {
   return (
     <SectionWrapper id="contact" className="pb-24">
       <div className="mb-10">
-        <h2 className="font-display text-3xl sm:text-4xl font-semibold text-on-surface">
-          Get in touch
-        </h2>
+        <BlurText
+          tag="h2"
+          text="Get in touch"
+          className="font-display text-3xl sm:text-4xl font-bold text-on-surface"
+        />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -150,7 +154,7 @@ export default function Contact() {
             </p>
           )}
 
-          <h3 className="font-display text-2xl sm:text-3xl text-on-surface font-semibold leading-snug mb-3">
+          <h3 className="font-display text-2xl sm:text-3xl text-on-surface font-bold leading-snug mb-3">
             Let&apos;s discuss internships, data analysis &amp; applied AI projects.
           </h3>
 
@@ -169,7 +173,7 @@ export default function Contact() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 hover:text-primary text-on-surface text-xs transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 hover:text-primary text-on-surface text-xs transition-[color,transform] duration-[160ms] active:scale-95 shrink-0"
               >
                 {copied ? (
                   <>
@@ -224,8 +228,9 @@ export default function Contact() {
             Direct inquiry form
           </p>
 
-          {status === "success" ? (
-            <div className="border-l-2 border-primary pl-5 py-2 space-y-4">
+          <AnimatePresence mode="wait">
+            {status === "success" ? (
+            <motion.div key="success" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }} className="border-l-2 border-primary pl-5 py-2 space-y-4">
               <div className="flex items-center gap-2 text-primary">
                 <CheckCircle2 className="w-5 h-5" />
                 <h5 className="font-semibold text-on-surface text-base">
@@ -238,14 +243,14 @@ export default function Contact() {
               </p>
               <button
                 onClick={() => setStatus("idle")}
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary hover:bg-accent-hover text-surface rounded-lg text-xs font-medium transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary hover:bg-accent-hover text-surface rounded-lg text-xs font-medium transition-[background-color,transform] duration-[160ms] active:scale-[0.98]"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Send another message</span>
               </button>
-            </div>
+            </motion.div>
           ) : status === "fallback" ? (
-            <div className="border-l-2 border-primary pl-5 py-2 space-y-4">
+            <motion.div key="fallback" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }} className="border-l-2 border-primary pl-5 py-2 space-y-4">
               <div>
                 <h5 className="font-semibold text-on-surface text-sm">
                   Direct email dispatch
@@ -261,7 +266,7 @@ export default function Contact() {
                     href={gmailComposeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary hover:bg-accent-hover text-surface rounded-lg text-xs font-medium transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary hover:bg-accent-hover text-surface rounded-lg text-xs font-medium transition-[background-color,transform] duration-[160ms] active:scale-[0.98]"
                   >
                     <Mail className="w-3.5 h-3.5" />
                     <span>Open in Gmail</span>
@@ -272,7 +277,7 @@ export default function Contact() {
                 {mailtoUrl && (
                   <a
                     href={mailtoUrl}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 border border-outline-variant/60 text-on-surface rounded-lg text-xs transition-colors hover:border-primary"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 border border-outline-variant/60 text-on-surface rounded-lg text-xs transition-[border-color,transform] duration-[160ms] active:scale-[0.98] hover:border-primary"
                   >
                     <Mail className="w-3.5 h-3.5 text-primary" />
                     <span>Open mail app</span>
@@ -282,7 +287,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyFormattedMessage}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-outline-variant/60 text-on-surface rounded-lg text-xs transition-colors hover:border-primary"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-outline-variant/60 text-on-surface rounded-lg text-xs transition-[border-color,transform] duration-[160ms] active:scale-[0.98] hover:border-primary"
                 >
                   {copiedMessage ? <Check className="w-3.5 h-3.5 text-primary" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedMessage ? "Copied!" : "Copy full note"}</span>
@@ -291,14 +296,15 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
-                  className="inline-flex items-center gap-1 px-3 py-2 text-outline hover:text-on-surface text-xs"
+                  className="inline-flex items-center gap-1 px-3 py-2 text-outline hover:text-on-surface text-xs transition-transform duration-[160ms] active:scale-95"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>Edit note</span>
                 </button>
               </div>
-            </div>
+            </motion.div>
           ) : (
+            <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}>
             <form onSubmit={handleFormSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
@@ -368,7 +374,9 @@ export default function Contact() {
                 </button>
               </div>
             </form>
+            </motion.div>
           )}
+          </AnimatePresence>
         </div>
       </div>
     </SectionWrapper>

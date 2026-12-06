@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import { Fraunces, Manrope, Geist_Mono } from "next/font/google";
+import { Archivo, Manrope, IBM_Plex_Mono } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/ui/SmoothScroll";
+import Preloader from "@/components/ui/preloader";
+import CursorSpotlight from "@/components/ui/cursor-spotlight";
 import { personalInfo } from "@/data/personal";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "600"],
+  weight: ["700", "800"],
 });
 
 const manrope = Manrope({
@@ -20,8 +22,8 @@ const manrope = Manrope({
   weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500"],
@@ -75,10 +77,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${manrope.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${archivo.variable} ${manrope.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <div className="grain-overlay" aria-hidden="true" />
+        <CursorSpotlight />
+        <Preloader />
         <SmoothScroll />
         <a
           href="#home"

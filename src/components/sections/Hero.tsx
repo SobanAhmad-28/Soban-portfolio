@@ -1,15 +1,59 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+import { useReducedMotion } from "motion/react";
 import { MapPin, GraduationCap, Mail, ArrowDown } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { personalInfo } from "@/data/personal";
+import SplitText from "@/components/ui/split-text";
+import TextRotate from "@/components/ui/text-rotate";
+import { Magnetic } from "@/components/ui/magnetic";
 
 // Sticky intro column of the home index: photo, name, one-line pitch,
 // what I am doing now, and where to reach me. No card, no badge pill.
+// The name reveal (React Bits SplitText) waits for the preloader to lift,
+// so there is no hard cut; reduced motion renders the name statically.
+const ROLES = ["Machine Learning Intern", "CS Student", "Data Science Learner"];
+
 export default function Hero() {
   const reduceMotion = useReducedMotion();
-  const nameWords = `${personalInfo.firstName} ${personalInfo.lastName}`.split(" ");
+  const [heroReady, setHeroReady] = useState(false);
+  const [finePointer, setFinePointer] = useState(false);
+
+  useEffect(() => {
+    setFinePointer(
+      window.matchMedia("(pointer: fine)").matches &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+
+    let alreadyShown = false;
+    try {
+      alreadyShown = sessionStorage.getItem("soban-preloader-shown") === "1";
+    } catch {
+      alreadyShown = false;
+    }
+    if (alreadyShown) {
+      setHeroReady(true);
+      return;
+    }
+    const onDone = () => setHeroReady(true);
+    window.addEventListener("preloader-done", onDone);
+    const fallback = setTimeout(() => setHeroReady(true), 3500);
+    return () => {
+      window.removeEventListener("preloader-done", onDone);
+      clearTimeout(fallback);
+    };
+  }, []);
+
+  const contactButton = (
+    <a
+      href="#contact"
+      className="bg-primary text-surface hover:bg-accent-hover transition-[background-color] duration-200 px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2 active:scale-[0.98]"
+    >
+      <Mail className="h-4 w-4" />
+      <span>Contact</span>
+    </a>
+  );
 
   return (
     <div>
@@ -23,29 +67,48 @@ export default function Hero() {
         </div>
       ) : null}
 
-      <h1 className="font-display text-5xl sm:text-6xl font-semibold tracking-tight text-on-surface leading-[1.05] mb-4">
-        {nameWords.map((word, i) =>
-          reduceMotion ? (
-            <span key={i} className="inline-block mr-[0.28em]">
-              {word}
+      {reduceMotion ? (
+        <h1 className="font-display text-5xl sm:text-6xl font-bold tracking-tight text-on-surface leading-[1.05] mb-4">
+          Soban Ahmad
+        </h1>
+      ) : heroReady ? (
+        <SplitText
+          text="Soban Ahmad"
+          tag="h1"
+          className="font-display text-5xl sm:text-6xl font-bold tracking-tight text-on-surface leading-[1.05] mb-4"
+          splitType="words, chars"
+          trigger="load"
+          delay={15}
+          duration={0.7}
+          ease="power3.out"
+        />
+      ) : (
+        <h1
+          aria-hidden="true"
+          className="font-display text-5xl sm:text-6xl font-bold tracking-tight leading-[1.05] mb-4 invisible"
+        >
+          Soban Ahmad
+        </h1>
+      )}
+
+      <p className="mb-4 flex flex-wrap items-center gap-2">
+        <span className="font-mono text-xs text-on-surface-variant">
+          Currently
+        </span>
+        <span className="inline-flex items-center border border-primary/40 bg-primary-light rounded-full px-3 py-1.5">
+          {reduceMotion ? (
+            <span className="font-mono text-xs text-primary">
+              Machine Learning Intern
             </span>
           ) : (
-            <motion.span
-              key={i}
-              className="inline-block mr-[0.28em]"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                delay: 0.08 * i,
-                duration: 0.5,
-                ease: [0.22, 0.61, 0.36, 1],
-              }}
-            >
-              {word}
-            </motion.span>
-          )
-        )}
-      </h1>
+            <TextRotate
+              texts={ROLES}
+              rotationInterval={3500}
+              mainClassName="font-mono text-xs text-primary"
+            />
+          )}
+        </span>
+      </p>
 
       <p className="text-lg text-on-surface-variant leading-relaxed mb-4 max-w-[46ch]">
         B.Tech CSE student at Bhabha University, Bhopal, currently a Machine
@@ -62,13 +125,11 @@ export default function Hero() {
       </p>
 
       <div className="flex flex-wrap items-center gap-3 mb-8">
-        <a
-          href="#contact"
-          className="bg-primary text-surface hover:bg-accent-hover transition-[background-color] duration-200 px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2 active:scale-[0.98]"
-        >
-          <Mail className="h-4 w-4" />
-          <span>Contact</span>
-        </a>
+        {finePointer ? (
+          <Magnetic>{contactButton}</Magnetic>
+        ) : (
+          contactButton
+        )}
         {personalInfo.resumeFileName ? (
           <a
             href={`/${personalInfo.resumeFileName}`}

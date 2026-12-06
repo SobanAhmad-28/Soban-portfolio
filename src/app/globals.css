@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
-/* Design tokens — green ink from the avatar photo, warm cream text, sage accent.
-   Deep green #1c2620 base, cream #eddbb5 text, sage #3d543a / #263629 tints,
-   light sage #9cc184 used sparingly as the single accent. No violet, no gradient. */
+@custom-variant dark (&:is(.dark *));
+
+/* Design tokens — deep green-ink base, warm cream text, one committed
+   saturated amber-orange accent. No sage, no violet, no gradient.
+   Display is Archivo (grotesque, UI UX Pro Max #44 Minimalist Portfolio),
+   body Manrope, labels IBM Plex Mono (Developer Mono). */
 :root {
   --surface: #1c2620;
   --surface-container-lowest: #222e26;
@@ -13,10 +16,10 @@
   --outline: #7d8f78;
   --outline-variant: #33453a;
   --outline-strong: #4a5f4c;
-  --primary: #9cc184;
-  --primary-container: #3d543a;
-  --primary-light: #263629;
-  --accent-hover: #b5d39b;
+  --primary: #ff9f1c;
+  --primary-container: #33230d;
+  --primary-light: #241a08;
+  --accent-hover: #ffc46b;
 }
 
 @theme inline {
@@ -33,10 +36,29 @@
   --color-primary-container: var(--primary-container);
   --color-primary-light: var(--primary-light);
   --color-accent-hover: var(--accent-hover);
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+  /* One motion vocabulary (Emil): strong ease-out for every UI transition. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  @keyframes marquee {
+  from {
+    transform: translateX(0);
+    }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+    }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
 }
 
 html {
@@ -56,11 +78,31 @@ body {
 }
 
 .font-editorial {
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
 }
 
 .font-code {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-family: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Every UI transition shares the same strong ease-out curve (Emil).
+   Animation timing (marquee, keyframes) is untouched — this only sets the
+   transition timing function, which has no effect without a transition. */
+*,
+*::before,
+*::after {
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Hover motion is gated behind fine pointers (Emil): on touch, a tap must
+   not stick a zoomed image or a nudged arrow. */
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .img-zoom {
+    transform: scale(1.05);
+  }
+  .group\/link:hover .arrow-nudge {
+    transform: translate(0.125rem, -0.125rem);
+  }
 }
 
 /* Film grain — static SVG turbulence, laid OVER the page (never under copy),
@@ -82,11 +124,17 @@ body {
 }
 
 .skill-bar-fill {
-  animation: bar-grow 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) 0.2s both;
+  animation: bar-grow 1.1s cubic-bezier(0.23, 1, 0.32, 1) 0.2s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .skill-bar-fill {
+    animation: none;
+  }
+  /* Looping motion stops under reduced motion (audit checklist). The ribbon
+     stays visible as a static strip of tools. */
+  .animate-marquee,
+  .animate-marquee-vertical {
     animation: none;
   }
 }

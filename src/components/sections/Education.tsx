@@ -1,4 +1,5 @@
 import SectionWrapper from "@/components/layout/SectionWrapper";
+import BlurText from "@/components/ui/blur-text";
 import { GraduationCap, BookOpen, Award } from "lucide-react";
 
 const education = [
@@ -29,9 +30,11 @@ export default function Education() {
   return (
     <SectionWrapper id="education">
       <div className="max-w-4xl">
-        <h2 className="font-display text-3xl sm:text-4xl font-semibold text-on-surface mb-10">
-          Education
-        </h2>
+        <BlurText
+          tag="h2"
+          text="Education"
+          className="font-display text-3xl sm:text-4xl font-bold text-on-surface mb-10"
+        />
 
         <div className="border-t border-outline-variant/30">
           {education.map((item) => (

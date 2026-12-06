@@ -8,10 +8,21 @@ export default function Footer() {
 
   return (
     <footer className="bg-surface border-t border-outline-variant/30 w-full mt-16 md:mt-24">
-      <div className="flex flex-col md:flex-row justify-between items-center gap-4 w-full max-w-[1120px] mx-auto px-4 sm:px-6 py-10">
+      <div className="w-full max-w-[1120px] mx-auto px-4 sm:px-6 pt-16 pb-8">
+        <p className="font-display text-4xl sm:text-6xl font-bold tracking-tight text-on-surface leading-none mb-4">
+          Let&apos;s talk.
+        </p>
+        <a
+          href={`mailto:${personalInfo.email}`}
+          className="font-mono text-sm text-primary hover:text-accent-hover transition-colors"
+        >
+          {personalInfo.email}
+        </a>
+      </div>
+      <div className="flex flex-col md:flex-row justify-between items-center gap-4 w-full max-w-[1120px] mx-auto px-4 sm:px-6 py-10 border-t border-outline-variant/30">
         {/* Copyright & Typeset */}
         <div className="text-xs text-on-surface-variant text-center md:text-left">
-          © {currentYear} {personalInfo.firstName} {personalInfo.lastName}. Typeset in Fraunces &amp; Manrope.
+          © {currentYear} {personalInfo.firstName} {personalInfo.lastName}. Typeset in Archivo &amp; Manrope.
         </div>
 
         {/* Links */}
@@ -48,7 +59,7 @@ export default function Footer() {
         <div>
           <Link
             href="/#home"
-            className="text-xs text-outline hover:text-primary transition-colors"
+            className="inline-block text-xs text-outline hover:text-primary transition-[color,transform] duration-[160ms] active:scale-95"
           >
             <span>Top</span>
           </Link>

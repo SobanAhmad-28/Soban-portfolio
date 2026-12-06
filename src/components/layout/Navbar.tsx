@@ -2,8 +2,10 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Menu, X, ArrowDown } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
+import LetterSwapForward from "@/components/ui/letter-swap";
 import { cn } from "@/lib/utils";
 import { personalInfo } from "@/data/personal";
 
@@ -22,6 +24,7 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [scrollProgress, setScrollProgress] = useState(0);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -71,7 +74,7 @@ export default function Navbar() {
         style={{ transform: `scaleX(${scrollProgress})`, transformOrigin: "left" }}
       />
       <div className="mx-auto flex max-w-[1120px] items-center justify-between px-4 sm:px-6 h-16">
-        <Link href="/#home" className="font-display text-lg font-semibold tracking-tight text-on-surface hover:text-primary transition-colors">
+        <Link href="/#home" className="font-display text-lg font-bold tracking-tight text-on-surface hover:text-primary transition-colors">
           Soban<span className="text-primary">.</span>
         </Link>
 
@@ -89,7 +92,7 @@ export default function Navbar() {
                     : "text-on-surface-variant hover:text-on-surface border-transparent"
                 )}
               >
-                {link.label}
+                <LetterSwapForward label={link.label} />
               </Link>
             );
           })}
@@ -101,7 +104,7 @@ export default function Navbar() {
               href={personalInfo.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-1.5 text-outline hover:text-primary transition-colors rounded border border-transparent hover:border-outline-variant"
+              className="p-1.5 text-outline hover:text-primary transition-[color,transform] duration-[160ms] active:scale-95 rounded border border-transparent hover:border-outline-variant"
               title="GitHub Profile"
             >
               <GithubIcon className="h-4 w-4" />
@@ -112,7 +115,7 @@ export default function Navbar() {
               href={personalInfo.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-1.5 text-outline hover:text-primary transition-colors rounded border border-transparent hover:border-outline-variant"
+              className="p-1.5 text-outline hover:text-primary transition-[color,transform] duration-[160ms] active:scale-95 rounded border border-transparent hover:border-outline-variant"
               title="LinkedIn Profile"
             >
               <LinkedinIcon className="h-4 w-4" />
@@ -123,7 +126,7 @@ export default function Navbar() {
               href={`/${personalInfo.resumeFileName}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-primary text-surface hover:bg-accent-hover px-3 py-1.5 rounded text-xs font-medium transition-colors flex items-center gap-1.5 shadow-xs"
+              className="bg-primary text-surface hover:bg-accent-hover px-3 py-1.5 rounded text-xs font-medium transition-[background-color,transform] duration-[160ms] active:scale-[0.98] flex items-center gap-1.5 shadow-xs"
             >
               <span>Resume</span>
               <ArrowDown className="h-3 w-3" />
@@ -133,7 +136,7 @@ export default function Navbar() {
 
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden p-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors"
+          className="md:hidden p-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-[color,background-color,transform] duration-[160ms] active:scale-95"
           aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMobileMenuOpen}
         >
@@ -141,8 +144,15 @@ export default function Navbar() {
         </button>
       </div>
 
-      {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-outline-variant/40 bg-surface px-4 py-4">
+      <AnimatePresence>
+        {isMobileMenuOpen ? (
+          <motion.div
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+            className="md:hidden border-t border-outline-variant/40 bg-surface px-4 py-4"
+          >
           <nav className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <Link
@@ -165,14 +175,15 @@ export default function Navbar() {
               href={`/${personalInfo.resumeFileName}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 bg-primary text-surface text-center py-2 text-sm rounded flex items-center justify-center gap-1.5"
+              className="mt-3 bg-primary text-surface text-center py-2 text-sm rounded flex items-center justify-center gap-1.5 transition-[background-color,transform] duration-[160ms] active:scale-[0.98]"
             >
               <span>Resume</span>
               <ArrowDown className="h-3 w-3" />
             </a>
           )}
-        </div>
-      )}
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </header>
   );
 }

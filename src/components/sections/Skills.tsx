@@ -1,8 +1,54 @@
 "use client";
 
 import { useState } from "react";
-import { Brain, Code, BarChart3, Library, TrendingUp, ChevronDown } from "lucide-react";
+import {
+  Brain,
+  Code,
+  BarChart3,
+  Library,
+  TrendingUp,
+  ChevronDown,
+  Code2,
+  Table2,
+  Sigma,
+  Database,
+  NotebookPen,
+  FlaskConical,
+  LineChart,
+  GitBranch,
+  Zap,
+  Sparkles,
+  Cpu,
+} from "lucide-react";
 import SectionWrapper from "@/components/layout/SectionWrapper";
+import BlurText from "@/components/ui/blur-text";
+import { Marquee } from "@/components/ui/marquee";
+import { GithubIcon } from "@/components/ui/Icons";
+
+// One scrolling ribbon of the tools actually used in the projects —
+// pause on hover. This replaces any static chip grid; the accordion below
+// keeps the Hands-on / Learning detail.
+const MARQUEE_TOOLS: {
+  name: string;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  { name: "Python", icon: Code2 },
+  { name: "Scikit-learn", icon: Brain },
+  { name: "Pandas", icon: Table2 },
+  { name: "NumPy", icon: Sigma },
+  { name: "SQL", icon: Database },
+  { name: "MySQL", icon: Database },
+  { name: "Jupyter Notebook", icon: NotebookPen },
+  { name: "Google Colab", icon: FlaskConical },
+  { name: "Matplotlib", icon: BarChart3 },
+  { name: "Seaborn", icon: LineChart },
+  { name: "Git", icon: GitBranch },
+  { name: "GitHub", icon: GithubIcon },
+  { name: "FastAPI", icon: Zap },
+  { name: "OpenAI", icon: Sparkles },
+  { name: "Gradient Boosting", icon: TrendingUp },
+  { name: "Machine Learning", icon: Cpu },
+];
 
 type Level = "Hands-on" | "Learning";
 
@@ -106,12 +152,28 @@ export default function Skills() {
   return (
     <SectionWrapper id="skills">
       <div className="max-w-4xl">
-        <h2 className="font-display text-3xl sm:text-4xl font-semibold text-on-surface mb-2">
-          Skills
-        </h2>
-        <p className="text-sm text-on-surface-variant mb-10">
+        <BlurText
+          tag="h2"
+          text="Skills"
+          className="font-display text-3xl sm:text-4xl font-bold text-on-surface mb-2"
+        />
+        <p className="text-sm text-on-surface-variant mb-8">
           Everything here I have used in a project or am learning now.
         </p>
+
+        <div className="mb-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+          <Marquee pauseOnHover repeat={4} className="[--duration:36s]">
+            {MARQUEE_TOOLS.map((tool) => (
+              <span
+                key={tool.name}
+                className="flex items-center gap-2 px-4 py-2 border border-outline-variant/40 rounded-full text-sm text-on-surface-variant whitespace-nowrap"
+              >
+                <tool.icon className="h-4 w-4 text-primary" />
+                {tool.name}
+              </span>
+            ))}
+          </Marquee>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
         {groups.map((group) => {
@@ -123,7 +185,7 @@ export default function Skills() {
                 type="button"
                 onClick={() => setOpenId(isOpen ? null : group.id)}
                 aria-expanded={isOpen}
-                className="w-full flex items-center gap-3 py-4 text-left group"
+                className="w-full flex items-center gap-3 py-4 text-left group transition-transform duration-[160ms] active:scale-[0.99]"
               >
                 <Icon className="w-6 h-6 text-primary shrink-0" />
                 <span className="flex-1 min-w-0">
@@ -139,13 +201,22 @@ export default function Skills() {
                 />
               </button>
 
-              {isOpen && (
-                <div className="pl-9 pr-1 pb-4">
-                  {group.skills.map((skill) => (
-                    <SkillBar key={skill.name} name={skill.name} level={skill.level} />
-                  ))}
+              {/* Height animates via grid rows (the accordion exception to
+                  the transform-only rule); content stays mounted so
+                  keyboard/screen-reader state never snaps. */}
+              <div
+                className={`grid transition-[grid-template-rows] duration-250 ease-out ${
+                  isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                }`}
+              >
+                <div className="overflow-hidden min-h-0">
+                  <div className="pl-9 pr-1 pb-4">
+                    {group.skills.map((skill) => (
+                      <SkillBar key={skill.name} name={skill.name} level={skill.level} />
+                    ))}
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
           );
         })}
