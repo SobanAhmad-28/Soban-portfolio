@@ -3,7 +3,7 @@ import SectionWrapper from "@/components/layout/SectionWrapper";
 import BlurText from "@/components/ui/blur-text";
 import { Timeline } from "@/components/ui/timeline";
 
-// Journey as a scroll-beam timeline: the amber beam grows as you scroll
+// Journey as a scroll-beam timeline: the lime beam grows as you scroll
 // down the entries. Entries stay short — date in mono, one line each.
 export default function Journey() {
   const items = milestones.filter(

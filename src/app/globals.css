@@ -2,24 +2,24 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Design tokens — deep green-ink base, warm cream text, one committed
-   saturated amber-orange accent. No sage, no violet, no gradient.
+/* Design tokens — near-black base, off-white text, one committed
+   vivid lime accent. No gradients.
    Display is Archivo (grotesque, UI UX Pro Max #44 Minimalist Portfolio),
    body Manrope, labels IBM Plex Mono (Developer Mono). */
 :root {
-  --surface: #1c2620;
-  --surface-container-lowest: #222e26;
-  --surface-container-low: #2b3a2e;
-  --surface-container: #33453a;
-  --on-surface: #eddbb5;
-  --on-surface-variant: #b7c2ab;
-  --outline: #7d8f78;
-  --outline-variant: #33453a;
-  --outline-strong: #4a5f4c;
-  --primary: #ff9f1c;
-  --primary-container: #33230d;
-  --primary-light: #241a08;
-  --accent-hover: #ffc46b;
+  --surface: #0a0a0a;
+  --surface-container-lowest: #121212;
+  --surface-container-low: #1a1a1a;
+  --surface-container: #222222;
+  --on-surface: #f4f4f0;
+  --on-surface-variant: #a1a1aa;
+  --outline: #525252;
+  --outline-variant: #262626;
+  --outline-strong: #737373;
+  --primary: #bfff00;
+  --primary-container: #1e2a00;
+  --primary-light: #141a00;
+  --accent-hover: #d9ff66;
 }
 
 @theme inline {

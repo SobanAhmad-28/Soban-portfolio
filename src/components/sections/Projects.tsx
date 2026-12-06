@@ -20,7 +20,7 @@ import { GithubIcon } from "@/components/ui/Icons";
 // Display order: strongest result first, then the internship work in
 // progress, then the SQL analysis. The data file keeps its own order.
 // The showcase is a bento: the loan-approval feature spans two columns,
-// churn and Olist take one each. Each cell is a Magic Card — an amber
+// churn and Olist take one each. Each cell is a Magic Card — a lime
 // spotlight follows the cursor across it.
 const FEATURE_SLUG = "credit-wise-loan-approval";
 const STRIP_SLUG = "customer-churn-prediction";
@@ -157,9 +157,9 @@ export default function Projects() {
           <RevealCell className="md:col-span-2">
             <MagicCard
               className="rounded-xl h-full"
-              gradientColor="rgba(255, 159, 28, 0.10)"
-              gradientFrom="#ff9f1c"
-              gradientTo="#ffc46b"
+              gradientColor="rgba(191, 255, 0, 0.10)"
+              gradientFrom="#bfff00"
+              gradientTo="#d9ff66"
               gradientSize={220}
             >
               <article className="p-5 sm:p-6">
@@ -223,9 +223,9 @@ export default function Projects() {
           <RevealCell>
             <MagicCard
               className="rounded-xl h-full"
-              gradientColor="rgba(255, 159, 28, 0.10)"
-              gradientFrom="#ff9f1c"
-              gradientTo="#ffc46b"
+              gradientColor="rgba(191, 255, 0, 0.10)"
+              gradientFrom="#bfff00"
+              gradientTo="#d9ff66"
               gradientSize={220}
             >
               <article className="group p-5 sm:p-6">
@@ -267,9 +267,9 @@ export default function Projects() {
           <RevealCell>
             <MagicCard
               className="rounded-xl h-full"
-              gradientColor="rgba(255, 159, 28, 0.10)"
-              gradientFrom="#ff9f1c"
-              gradientTo="#ffc46b"
+              gradientColor="rgba(191, 255, 0, 0.10)"
+              gradientFrom="#bfff00"
+              gradientTo="#d9ff66"
               gradientSize={220}
             >
               <article className="group p-5 sm:p-6">

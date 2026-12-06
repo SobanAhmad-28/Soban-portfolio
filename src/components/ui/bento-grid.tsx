@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
-// Aceternity Bento Grid, recoloured to the site tokens: dark green-ink
-// surfaces, hairline outline, amber accents only where passed in.
+// Aceternity Bento Grid, recoloured to the site tokens: near-black
+// surfaces, hairline outline, lime accents only where passed in.
 export const BentoGrid = ({
   className,
   children,

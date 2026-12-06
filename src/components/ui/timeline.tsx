@@ -9,7 +9,7 @@ interface TimelineEntry {
 
 // Aceternity Timeline, recoloured to the site tokens and stripped of its
 // built-in header (the section already has one). The beam that follows
-// scroll progress is the single amber accent — no purple-blue gradient.
+// scroll progress is the single lime accent — no purple-blue gradient.
 export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
   const ref = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
