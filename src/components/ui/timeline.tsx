@@ -1,5 +1,5 @@
 "use client";
-import { useScroll, useTransform, motion } from "motion/react";
+import { useScroll, useTransform, useReducedMotion, motion } from "motion/react";
 import React, { useEffect, useRef, useState } from "react";
 
 interface TimelineEntry {
@@ -30,6 +30,11 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
   const heightTransform = useTransform(scrollYProgress, [0, 1], [0, height]);
   const opacityTransform = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
 
+  // Reduced motion: the beam is drawn in full instead of following scroll —
+  // the scroll-linked fill is motion, and the content must be complete
+  // without it.
+  const reduceMotion = useReducedMotion();
+
   return (
     <div className="w-full font-sans" ref={containerRef}>
       <div ref={ref} className="relative mx-auto pb-4">
@@ -47,7 +52,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
               </h3>
             </div>
 
-            <div className="relative pl-20 pr-4 md:pl-4 w-full">
+            <div className="relative pl-16 pr-4 md:pl-4 w-full">
               <h3 className="md:hidden block font-mono text-sm text-primary mb-4 text-left">
                 {item.title}
               </h3>
@@ -63,8 +68,8 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
         >
           <motion.div
             style={{
-              height: heightTransform,
-              opacity: opacityTransform,
+              height: reduceMotion ? height : heightTransform,
+              opacity: reduceMotion ? 1 : opacityTransform,
             }}
             className="absolute inset-x-0 top-0 w-[2px] bg-primary rounded-full"
           />

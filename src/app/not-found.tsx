@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Home } from "lucide-react";
+import { Home, ArrowUpRight } from "lucide-react";
 import Button from "@/components/ui/Button";
 
 export default function NotFound() {
@@ -13,11 +13,20 @@ export default function NotFound() {
         <p className="text-on-surface-variant mb-8 max-w-md mx-auto">
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
-        <Link href="/">
-          <Button variant="primary" size="md">
-            <Home className="h-4 w-4" /> Back to home
-          </Button>
-        </Link>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Link href="/">
+            <Button variant="primary" size="md">
+              <Home className="h-4 w-4" /> Back to home
+            </Button>
+          </Link>
+          <Link
+            href="/#projects"
+            className="inline-flex items-center gap-1.5 border border-outline-variant hover:border-primary text-on-surface hover:text-primary px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
+          >
+            See selected work
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </div>
       </div>
     </div>
   );

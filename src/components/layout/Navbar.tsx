@@ -60,6 +60,17 @@ export default function Navbar() {
     };
   }, [isMobileMenuOpen]);
 
+  // Esc closes the mobile menu; focus stays on the menu button, which is
+  // never unmounted, so focus returns there naturally.
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMobileMenuOpen]);
+
   return (
     <header
       className={cn(
@@ -104,7 +115,7 @@ export default function Navbar() {
               href={personalInfo.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-1.5 text-outline hover:text-primary transition-[color,transform] duration-[160ms] active:scale-95 rounded border border-transparent hover:border-outline-variant"
+              className="p-1.5 text-on-surface-variant hover:text-primary transition-[color,transform] duration-[160ms] active:scale-95 rounded border border-transparent hover:border-outline-variant"
               title="GitHub Profile"
             >
               <GithubIcon className="h-4 w-4" />
@@ -115,7 +126,7 @@ export default function Navbar() {
               href={personalInfo.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-1.5 text-outline hover:text-primary transition-[color,transform] duration-[160ms] active:scale-95 rounded border border-transparent hover:border-outline-variant"
+              className="p-1.5 text-on-surface-variant hover:text-primary transition-[color,transform] duration-[160ms] active:scale-95 rounded border border-transparent hover:border-outline-variant"
               title="LinkedIn Profile"
             >
               <LinkedinIcon className="h-4 w-4" />
@@ -136,7 +147,7 @@ export default function Navbar() {
 
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden p-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-[color,background-color,transform] duration-[160ms] active:scale-95"
+          className="md:hidden p-3 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-[color,background-color,transform] duration-[160ms] active:scale-95"
           aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMobileMenuOpen}
         >
@@ -160,7 +171,7 @@ export default function Navbar() {
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={cn(
-                  "px-3 py-2.5 text-sm rounded transition-colors",
+                  "px-3 py-3 text-sm rounded transition-colors",
                   activeSection === link.id
                     ? "text-primary bg-primary-light font-semibold"
                     : "text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low"

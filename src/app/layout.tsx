@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Manrope, IBM_Plex_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/ui/SmoothScroll";
@@ -34,8 +36,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  title: `${personalInfo.firstName} ${personalInfo.lastName} — AI/ML & Data Science`,
-  description: `${personalInfo.tagline}. ${personalInfo.degree} at ${personalInfo.university}. Exploring AI/ML and Data Science.`,
+  title: {
+    default: "Soban Ahmad — AI/ML & Data Science",
+    template: "%s | Soban Ahmad",
+  },
+  description:
+    "Soban Ahmad — B.Tech CSE student in Bhopal and ML Intern at Saiket. Loan approval, churn prediction and SQL e-commerce projects with measured results.",
   keywords: [
     "portfolio",
     "computer science",
@@ -46,27 +52,46 @@ export const metadata: Metadata = {
     personalInfo.firstName,
     personalInfo.lastName,
   ],
+  // OG/Twitter images come from the file-based src/app/opengraph-image.png
+  // (1200x630, black + lime, name + role + one real result) — Next.js
+  // serves it as /opengraph-image.png and includes it automatically.
   openGraph: {
     title: `${personalInfo.firstName} ${personalInfo.lastName} — Portfolio`,
     description: personalInfo.tagline,
     url: "https://soban-portfolio-seven.vercel.app",
     siteName: `${personalInfo.firstName} ${personalInfo.lastName} Portfolio`,
     type: "website",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: `${personalInfo.firstName} ${personalInfo.lastName} — Portfolio`,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${personalInfo.firstName} ${personalInfo.lastName} — Portfolio`,
     description: personalInfo.tagline,
-    images: ["/og-image.jpg"],
   },
+};
+
+// Person schema: ties the name, profiles and university to one person for
+// search. Rendered as JSON-LD from this Server Component (the Metadata API
+// has no JSON-LD field). `<` is escaped after stringify, per the XSS-safe
+// serialisation pattern.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://soban-portfolio-seven.vercel.app/#person",
+  name: `${personalInfo.firstName} ${personalInfo.lastName}`,
+  url: "https://soban-portfolio-seven.vercel.app/",
+  jobTitle: "Machine Learning Intern",
+  description: personalInfo.tagline,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bhopal",
+    addressRegion: "Madhya Pradesh",
+    addressCountry: "IN",
+  },
+  alumniOf: {
+    "@type": "EducationalOrganization",
+    name: "Bhabha University Bhopal",
+  },
+  sameAs: [personalInfo.githubUrl, personalInfo.linkedinUrl],
 };
 
 export default function RootLayout({
@@ -80,6 +105,12 @@ export default function RootLayout({
       className={`${archivo.variable} ${manrope.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <div className="grain-overlay" aria-hidden="true" />
         <CursorSpotlight />
         <Preloader />
@@ -93,6 +124,8 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

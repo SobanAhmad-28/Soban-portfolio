@@ -25,7 +25,9 @@ export function Magnetic({
   actionArea = 'self',
   springOptions = SPRING_CONFIG,
 }: MagneticProps) {
-  const [isHovered, setIsHovered] = useState(false);
+  // 'global' means always hovered: derive it from the (static) prop
+  // instead of setting state inside an effect.
+  const [isHovered, setIsHovered] = useState(actionArea === 'global');
   const ref = useRef<HTMLDivElement>(null);
 
   const x = useMotionValue(0);
@@ -61,7 +63,7 @@ export function Magnetic({
     return () => {
       document.removeEventListener('mousemove', calculateDistance);
     };
-  }, [ref, isHovered, intensity, range]);
+  }, [ref, isHovered, intensity, range, x, y]);
 
   useEffect(() => {
     if (actionArea === 'parent' && ref.current?.parentElement) {
@@ -77,9 +79,9 @@ export function Magnetic({
         parent.removeEventListener('mouseenter', handleParentEnter);
         parent.removeEventListener('mouseleave', handleParentLeave);
       };
-    } else if (actionArea === 'global') {
-      setIsHovered(true);
     }
+    // 'global' is already the initial state (see useState above); 'self'
+    // is handled by the mouse handlers on the element itself.
   }, [actionArea]);
 
   const handleMouseEnter = () => {

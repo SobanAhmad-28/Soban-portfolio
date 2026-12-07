@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   motion,
@@ -29,9 +30,11 @@ const COMPACT_SLUG = "olist-ecommerce-sql-analysis";
 function CardImage({
   project,
   className = "",
+  sizes = "(max-width: 768px) 100vw, 50vw",
 }: {
   project: Project;
   className?: string;
+  sizes?: string;
 }) {
   const [failed, setFailed] = useState(false);
   const initials = project.title
@@ -41,10 +44,13 @@ function CardImage({
     .join("");
   if (project.thumbnailPath && !failed) {
     return (
-      <img
+      <Image
         src={project.thumbnailPath}
         alt={project.title}
+        width={1280}
+        height={853}
         loading="lazy"
+        sizes={sizes}
         onError={() => setFailed(true)}
         className={`w-full h-full object-cover ${className}`}
       />
@@ -177,7 +183,10 @@ export default function Projects() {
                       style={{ scale: featureScale }}
                       className="h-56 sm:h-72"
                     >
-                      <CardImage project={feature} />
+                      <CardImage
+                        project={feature}
+                        sizes="(max-width: 768px) 100vw, 1072px"
+                      />
                     </motion.div>
                   )}
                 </div>

@@ -56,7 +56,7 @@ export default function About() {
               <div className="text-xs sm:text-sm font-semibold text-on-surface mt-1">
                 {stat.label}
               </div>
-              <div className="text-xs text-outline mt-0.5">{stat.sub}</div>
+              <div className="text-xs text-on-surface-variant mt-0.5">{stat.sub}</div>
             </div>
           ))}
         </div>

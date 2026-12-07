@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { MapPin, GraduationCap, Mail, ArrowDown } from "lucide-react";
@@ -61,9 +62,13 @@ export default function Hero() {
     <div className="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-10 md:gap-14 items-start">
       {personalInfo.avatarPath ? (
         <div className="rounded-t-full rounded-b-3xl overflow-hidden border border-outline-variant/60 max-w-[300px]">
-          <img
+          <Image
             src={personalInfo.avatarPath}
             alt={`${personalInfo.firstName} ${personalInfo.lastName}`}
+            width={600}
+            height={900}
+            priority
+            fetchPriority="high"
             className="w-full h-[380px] object-cover object-top"
           />
         </div>
@@ -149,7 +154,7 @@ export default function Hero() {
             href={personalInfo.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2.5 text-outline hover:text-primary transition-colors rounded-lg border border-outline-variant hover:border-primary"
+            className="p-2.5 text-on-surface-variant hover:text-primary transition-colors rounded-lg border border-outline-variant hover:border-primary"
             title="GitHub Profile"
           >
             <GithubIcon className="h-4 w-4" />
@@ -160,7 +165,7 @@ export default function Hero() {
             href={personalInfo.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2.5 text-outline hover:text-primary transition-colors rounded-lg border border-outline-variant hover:border-primary"
+            className="p-2.5 text-on-surface-variant hover:text-primary transition-colors rounded-lg border border-outline-variant hover:border-primary"
             title="LinkedIn Profile"
           >
             <LinkedinIcon className="h-4 w-4" />

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { projects, type Project } from "@/data/projects";
@@ -43,7 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
           ]
         : [
             {
-              url: "/og-image.jpg",
+              url: "/opengraph-image.png",
               width: 1200,
               height: 630,
               alt: project.title,
@@ -54,7 +55,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: "summary_large_image",
       title: project.title,
       description: project.shortDescription,
-      images: [project.thumbnailPath ?? "/og-image.jpg"],
+      images: [project.thumbnailPath ?? "/opengraph-image.png"],
     },
   };
 }
@@ -135,8 +136,7 @@ function TradeOffs({ project }: { project: Project }) {
         <p>
           Debt-to-income ratio was the most influential feature, followed by
           credit score. The fairness check was an initial one and showed
-          relatively similar performance across male and female groups; a
-          fuller check across more groups is the honest next step.
+          relatively similar performance across male and female groups.
         </p>
       </div>
     );
@@ -175,6 +175,133 @@ function TradeOffs({ project }: { project: Project }) {
   );
 }
 
+function DataSection({ project }: { project: Project }) {
+  if (project.slug === "credit-wise-loan-approval") {
+    return (
+      <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
+        <p>
+          Loan application records: applicant income, credit score, loan
+          amount and debt-to-income ratio. The model was evaluated on 190
+          hold-out cases.
+        </p>
+      </div>
+    );
+  }
+  if (project.slug === "customer-churn-prediction") {
+    return (
+      <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
+        <p>
+          The Telco customer dataset — 7,043 rows — worked through in
+          notebooks 00–06, from EDA and cleaning to training and evaluation.
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
+      <p>
+        The Brazilian Olist e-commerce database: 112,650 order items across
+        five tables — orders, order items, products, sellers and reviews.
+        Only delivered orders were counted.
+      </p>
+    </div>
+  );
+}
+
+function LimitationsSection({ project }: { project: Project }) {
+  if (project.slug === "credit-wise-loan-approval") {
+    return (
+      <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
+        <p>
+          The headline numbers come from a single 190-case hold-out — a
+          small sample, so the percentages carry real uncertainty.
+        </p>
+        <p>
+          Recall 98.33% against precision 89.39% means the model flags some
+          applications that would have been rejected; false positives are
+          the price of catching nearly every approval.
+        </p>
+        <p>
+          The fairness check was initial only, covering male and female
+          groups.
+        </p>
+      </div>
+    );
+  }
+  if (project.slug === "customer-churn-prediction") {
+    return (
+      <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
+        <p>
+          These are initial-pipeline scores, not final results — the model
+          is being rebuilt by hand and the numbers will change after the
+          rebuild.
+        </p>
+        <p>
+          The comparison is two models only — Logistic Regression against
+          Gradient Boosting — judged on churn recall, not accuracy alone.
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
+      <p>
+        The analysis is descriptive: it shows what happened, not what will
+        happen next. No forecast or recommendation model was built on top
+        of it.
+      </p>
+      <p>
+        Only delivered orders were counted; cancelled and pending orders
+        were excluded, so the sales figures describe confirmed transactions,
+        not intent.
+      </p>
+    </div>
+  );
+}
+
+function NextStepsSection({ project }: { project: Project }) {
+  if (project.slug === "credit-wise-loan-approval") {
+    return (
+      <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
+        <p>
+          Compare the tuned Random Forest against gradient boosting — the
+          method I am learning now.
+        </p>
+        <p>
+          Run a fuller fairness check across more groups, and test the
+          model on a larger hold-out before trusting the percentages
+          further.
+        </p>
+      </div>
+    );
+  }
+  if (project.slug === "customer-churn-prediction") {
+    return (
+      <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
+        <p>
+          Finish the hand-built rebuild and update the scores on this page.
+        </p>
+        <p>
+          Keep the Logistic Regression baseline beside Gradient Boosting so
+          the comparison stays honest.
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
+      <p>
+        Extend the analysis to cancelled and pending orders, to see how
+        much demand never became a sale.
+      </p>
+      <p>
+        Turn the top findings into a small dashboard so the numbers are
+        checkable without running SQL.
+      </p>
+    </div>
+  );
+}
+
 export default async function ProjectPage({ params }: PageProps) {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
@@ -190,14 +317,17 @@ export default async function ProjectPage({ params }: PageProps) {
     { href: "#context", label: "Context" },
     { href: "#problem", label: "Problem" },
     { href: "#approach", label: "Approach" },
+    { href: "#data", label: "Data" },
   ];
   if (isOlist) {
     outline.push({ href: "#dataset", label: "Dataset & schema" });
     outline.push({ href: "#queries", label: "SQL queries" });
   }
   outline.push(
-    { href: "#trade-offs", label: "Trade-offs & next steps" },
+    { href: "#trade-offs", label: "Trade-offs" },
     { href: "#results", label: "Measured result" },
+    { href: "#limitations", label: "Limitations" },
+    { href: "#next-steps", label: "Next steps" },
     { href: "#learnings", label: "What I learned" }
   );
   if (project.githubUrl) {
@@ -232,9 +362,13 @@ export default async function ProjectPage({ params }: PageProps) {
 
         {project.thumbnailPath ? (
           <div className="mb-10 overflow-hidden border border-outline-variant/40">
-            <img
+            <Image
               src={project.thumbnailPath}
               alt={project.title}
+              width={1920}
+              height={1280}
+              loading="lazy"
+              sizes="(max-width: 768px) 100vw, 1072px"
               className="w-full h-64 sm:h-80 object-cover"
             />
           </div>
@@ -246,12 +380,12 @@ export default async function ProjectPage({ params }: PageProps) {
               key={row.label}
               className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1 sm:gap-6 py-3.5 border-b border-outline-variant/30"
             >
-              <dt className="font-mono text-xs text-outline">{row.label}</dt>
+              <dt className="font-mono text-xs text-on-surface-variant">{row.label}</dt>
               <dd className="text-sm text-on-surface">{row.value}</dd>
             </div>
           ))}
           <div className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1 sm:gap-6 py-3.5 border-b border-outline-variant/30">
-            <dt className="font-mono text-xs text-outline">Tools</dt>
+            <dt className="font-mono text-xs text-on-surface-variant">Tools</dt>
             <dd className="flex flex-wrap gap-1.5">
               {project.tags.map((tag) => (
                 <span
@@ -288,6 +422,11 @@ export default async function ProjectPage({ params }: PageProps) {
               </p>
             </section>
 
+            <section id="data" className="scroll-mt-24">
+              <CaseHeading title="Data" />
+              <DataSection project={project} />
+            </section>
+
             {isOlist && (
               <section id="dataset" className="scroll-mt-24">
                 <CaseHeading title="Dataset & schema" />
@@ -303,7 +442,7 @@ export default async function ProjectPage({ params }: PageProps) {
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse font-mono text-xs">
                       <thead>
-                        <tr className="border-b border-outline-variant/30 text-outline">
+                        <tr className="border-b border-outline-variant/30 text-on-surface-variant">
                           <th className="py-2.5 px-4 font-medium">Table</th>
                           <th className="py-2.5 px-4 font-medium">Key identifiers</th>
                           <th className="py-2.5 px-4 font-medium">What it answers</th>
@@ -385,7 +524,7 @@ LIMIT 10;`}</code>
             )}
 
             <section id="trade-offs" className="scroll-mt-24">
-              <CaseHeading title="Trade-offs & next steps" />
+              <CaseHeading title="Trade-offs" />
               <TradeOffs project={project} />
             </section>
 
@@ -407,7 +546,7 @@ LIMIT 10;`}</code>
                         {finding.label}
                       </dt>
                       {finding.context ? (
-                        <dd className="text-xs text-outline mt-1">
+                        <dd className="text-xs text-on-surface-variant mt-1">
                           {finding.context}
                         </dd>
                       ) : null}
@@ -418,6 +557,16 @@ LIMIT 10;`}</code>
                   </div>
                 ))}
               </dl>
+            </section>
+
+            <section id="limitations" className="scroll-mt-24">
+              <CaseHeading title="Limitations" />
+              <LimitationsSection project={project} />
+            </section>
+
+            <section id="next-steps" className="scroll-mt-24">
+              <CaseHeading title="Next steps" />
+              <NextStepsSection project={project} />
             </section>
 
             {project.keyLearnings.length > 0 && (
@@ -459,7 +608,7 @@ LIMIT 10;`}</code>
 
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-24">
-              <p className="font-mono text-xs text-outline border-t border-outline-variant/30 pt-5 mb-3">
+              <p className="font-mono text-xs text-on-surface-variant border-t border-outline-variant/30 pt-5 mb-3">
                 On this page
               </p>
               <nav className="space-y-2">
@@ -473,7 +622,7 @@ LIMIT 10;`}</code>
                   </a>
                 ))}
               </nav>
-              <p className="font-mono text-xs text-outline leading-relaxed border-t border-outline-variant/30 mt-8 pt-5">
+              <p className="font-mono text-xs text-on-surface-variant leading-relaxed border-t border-outline-variant/30 mt-8 pt-5">
                 {project.githubUrl
                   ? "Project code and findings documented in the GitHub repository."
                   : "Project in progress; code will be published on GitHub after the rebuild."}

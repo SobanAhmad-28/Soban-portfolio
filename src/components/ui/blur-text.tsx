@@ -248,11 +248,16 @@ const BlurText = ({
   const ref = useRef<HTMLParagraphElement & HTMLHeadingElement>(null);
   const Tag = tag;
   const [phase, setPhase] = useState<Phase>(() => startPhase(trigger));
-  const firstPhase = useRef(phase).current;
+  // The phase the component started in (never changes): for 'load' it is
+  // already 'in' via startPhase, so no ref read during render is needed.
+  const firstPhase = startPhase(trigger);
   const [focusWord, setFocusWord] = useState(-1);
   const settledRef = useRef(phase === 'rest');
   const completeRef = useRef(onAnimationComplete);
-  completeRef.current = onAnimationComplete;
+
+  useEffect(() => {
+    completeRef.current = onAnimationComplete;
+  });
 
   const fx = useMemo(() => buildEffect(effect, direction, blur, distance), [effect, direction, blur, distance]);
 
@@ -304,14 +309,9 @@ const BlurText = ({
 
   useEffect(() => {
     if (phase !== 'from') return undefined;
-    if (trigger === 'load') {
-      setPhase('in');
-      return undefined;
-    }
-    if (trigger === 'hover' || trigger === 'click') {
-      setPhase('rest');
-      return undefined;
-    }
+    // No 'load' or 'hover'/'click' branches: startPhase already
+    // initialises those triggers to 'in'/'rest', so phase can never be
+    // 'from' for them. Only 'view' reaches the observer below.
     const element = ref.current;
     if (!element) return undefined;
     const observer = new IntersectionObserver(

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { personalInfo } from "@/data/personal";
+import CurrentYear from "@/components/layout/CurrentYear";
 
 export default function Footer() {
-  const currentYear = 2026;
   const hasGithub = !!personalInfo.githubUrl;
   const hasLinkedin = !!personalInfo.linkedinUrl;
 
@@ -21,12 +21,17 @@ export default function Footer() {
       </div>
       <div className="flex flex-col md:flex-row justify-between items-center gap-4 w-full max-w-[1120px] mx-auto px-4 sm:px-6 py-10 border-t border-outline-variant/30">
         {/* Copyright & Typeset */}
-        <div className="text-xs text-on-surface-variant text-center md:text-left">
-          © {currentYear} {personalInfo.firstName} {personalInfo.lastName}. Typeset in Archivo &amp; Manrope.
+        <div className="text-xs text-on-surface-variant text-center md:text-left space-y-1">
+          <p>
+            © <CurrentYear /> {personalInfo.firstName} {personalInfo.lastName}. Typeset in Archivo &amp; Manrope.
+          </p>
+          <p>
+            {personalInfo.location} · Open to ML internships · Last updated Dec 2026 · Built with Next.js on Vercel
+          </p>
         </div>
 
         {/* Links */}
-        <div className="flex items-center gap-6 text-xs">
+        <div className="flex flex-wrap items-center justify-center gap-6 text-xs">
           {hasGithub && (
             <a
               href={personalInfo.githubUrl}
@@ -47,6 +52,22 @@ export default function Footer() {
               LinkedIn
             </a>
           )}
+          {personalInfo.resumeFileName ? (
+            <a
+              href={`/${personalInfo.resumeFileName}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-on-surface-variant hover:text-primary transition-colors"
+            >
+              Resume
+            </a>
+          ) : null}
+          <Link
+            href="/sitemap.xml"
+            className="text-on-surface-variant hover:text-primary transition-colors"
+          >
+            Sitemap
+          </Link>
           <Link
             href="/#contact"
             className="text-on-surface-variant hover:text-primary transition-colors"
@@ -59,7 +80,7 @@ export default function Footer() {
         <div>
           <Link
             href="/#home"
-            className="inline-block text-xs text-outline hover:text-primary transition-[color,transform] duration-[160ms] active:scale-95"
+            className="inline-block text-xs text-on-surface-variant hover:text-primary transition-[color,transform] duration-[160ms] active:scale-95"
           >
             <span>Top</span>
           </Link>

@@ -205,7 +205,7 @@ export default function Skills() {
                   <span className="block text-base font-semibold text-on-surface group-hover:text-primary transition-colors">
                     {group.title}
                   </span>
-                  <span className="block text-xs text-outline mt-0.5">{group.subtitle}</span>
+                  <span className="block text-xs text-on-surface-variant mt-0.5">{group.subtitle}</span>
                 </span>
                 <ChevronDown
                   className={`w-5 h-5 text-primary shrink-0 transition-transform duration-200 ${

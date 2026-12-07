@@ -145,6 +145,62 @@ body {
   border-radius: 4px;
 }
 
+/* Print: a recruiter saving the page as PDF gets a clean black-on-white
+   document, not a black-background ink sink. Nav, footer, grain, marquee
+   and the fixed overlays are hidden; animations stop; external links
+   print their URL; headings and entries don't split across pages. */
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+  header,
+  footer,
+  .grain-overlay,
+  .animate-marquee,
+  .animate-marquee-vertical,
+  [class*="z-[100]"],
+  [class*="z-[65]"] {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  body * {
+    background: transparent !important;
+    color: #000 !important;
+    border-color: #bbb !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  /* The one accent that survives print: lime button fills, exact colour. */
+  .bg-primary {
+    background: #bfff00 !important;
+    print-color-adjust: exact;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  section,
+  article,
+  li {
+    break-inside: avoid;
+  }
+}
+
 ::selection {
   background: var(--primary-container);
   color: var(--on-surface);
