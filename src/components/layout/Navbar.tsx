@@ -147,7 +147,7 @@ export default function Navbar() {
 
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden p-3 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-[color,background-color,transform] duration-[160ms] active:scale-95"
+          className="md:hidden p-3.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-[color,background-color,transform] duration-[160ms] active:scale-95"
           aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMobileMenuOpen}
         >
@@ -171,7 +171,7 @@ export default function Navbar() {
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={cn(
-                  "px-3 py-3 text-sm rounded transition-colors",
+                  "px-3 py-3.5 text-sm rounded transition-colors",
                   activeSection === link.id
                     ? "text-primary bg-primary-light font-semibold"
                     : "text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low"
@@ -186,7 +186,7 @@ export default function Navbar() {
               href={`/${personalInfo.resumeFileName}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 bg-primary text-surface text-center py-2 text-sm rounded flex items-center justify-center gap-1.5 transition-[background-color,transform] duration-[160ms] active:scale-[0.98]"
+              className="mt-3 bg-primary text-surface text-center py-3 min-h-11 text-sm rounded flex items-center justify-center gap-1.5 transition-[background-color,transform] duration-[160ms] active:scale-[0.98]"
             >
               <span>Resume</span>
               <ArrowDown className="h-3 w-3" />

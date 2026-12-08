@@ -51,7 +51,7 @@ export default function Hero() {
   const contactButton = (
     <a
       href="#contact"
-      className="bg-primary text-surface hover:bg-accent-hover transition-[background-color] duration-200 px-5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2 active:scale-[0.98]"
+      className="bg-primary text-surface hover:bg-accent-hover transition-[background-color] duration-200 px-3.5 sm:px-5 py-2.5 min-h-11 rounded-lg text-sm font-medium flex items-center gap-2 active:scale-[0.98]"
     >
       <Mail className="h-4 w-4" />
       <span>Contact</span>
@@ -59,9 +59,9 @@ export default function Hero() {
   );
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-10 md:gap-14 items-start">
+    <div className="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-8 md:gap-14 items-start">
       {personalInfo.avatarPath ? (
-        <div className="rounded-t-full rounded-b-3xl overflow-hidden border border-outline-variant/60 max-w-[300px]">
+        <div className="rounded-t-full rounded-b-3xl overflow-hidden border border-outline-variant/60 max-w-[240px] sm:max-w-[300px] mx-auto md:mx-0 w-full">
           <Image
             src={personalInfo.avatarPath}
             alt={`${personalInfo.firstName} ${personalInfo.lastName}`}
@@ -69,21 +69,22 @@ export default function Hero() {
             height={900}
             priority
             fetchPriority="high"
-            className="w-full h-[380px] object-cover object-top"
+            sizes="(max-width: 768px) 240px, 300px"
+            className="w-full h-[300px] sm:h-[380px] object-cover object-top"
           />
         </div>
       ) : null}
 
       <div>
       {reduceMotion ? (
-        <h1 className="font-display text-5xl sm:text-6xl font-bold tracking-tight text-on-surface leading-[1.05] mb-4">
+        <h1 className="font-display text-[clamp(2.75rem,12vw,3.75rem)] font-bold tracking-tight text-on-surface leading-[1.05] mb-4">
           Soban Ahmad
         </h1>
       ) : heroReady ? (
         <SplitText
           text="Soban Ahmad"
           tag="h1"
-          className="font-display text-5xl sm:text-6xl font-bold tracking-tight text-on-surface leading-[1.05] mb-4"
+          className="font-display text-[clamp(2.75rem,12vw,3.75rem)] font-bold tracking-tight text-on-surface leading-[1.05] mb-4"
           splitType="words, chars"
           trigger="load"
           delay={15}
@@ -93,7 +94,7 @@ export default function Hero() {
       ) : (
         <h1
           aria-hidden="true"
-          className="font-display text-5xl sm:text-6xl font-bold tracking-tight leading-[1.05] mb-4 invisible"
+          className="font-display text-[clamp(2.75rem,12vw,3.75rem)] font-bold tracking-tight leading-[1.05] mb-4 invisible"
         >
           Soban Ahmad
         </h1>
@@ -103,7 +104,7 @@ export default function Hero() {
         <span className="font-mono text-xs text-on-surface-variant">
           Currently
         </span>
-        <span className="inline-flex items-center border border-primary/40 bg-primary-light rounded-full px-3 py-1.5">
+        <span className="inline-flex items-center border border-primary/40 bg-primary-light rounded-full px-3 py-1.5 min-h-8">
           {reduceMotion ? (
             <span className="font-mono text-xs text-primary">
               Machine Learning Intern
@@ -113,6 +114,7 @@ export default function Hero() {
               texts={ROLES}
               rotationInterval={3500}
               mainClassName="font-mono text-xs text-primary"
+              animatePresenceMode="popLayout"
             />
           )}
         </span>
@@ -132,7 +134,7 @@ export default function Hero() {
         Now — rebuilding the churn model by hand; learning gradient boosting.
       </p>
 
-      <div className="flex flex-wrap items-center gap-3 mb-8">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-8">
         {finePointer ? (
           <Magnetic>{contactButton}</Magnetic>
         ) : (
@@ -143,7 +145,7 @@ export default function Hero() {
             href={`/${personalInfo.resumeFileName}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="border border-outline-variant hover:border-primary text-on-surface hover:text-primary px-5 py-2.5 rounded-lg text-sm font-medium transition-[border-color,color] duration-200 flex items-center gap-2 active:scale-[0.98]"
+            className="border border-outline-variant hover:border-primary text-on-surface hover:text-primary px-3.5 sm:px-5 py-2.5 min-h-11 rounded-lg text-sm font-medium transition-[border-color,color] duration-200 flex items-center gap-2 active:scale-[0.98]"
           >
             <span>Resume</span>
             <ArrowDown className="h-4 w-4" />
@@ -154,7 +156,7 @@ export default function Hero() {
             href={personalInfo.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2.5 text-on-surface-variant hover:text-primary transition-colors rounded-lg border border-outline-variant hover:border-primary"
+            className="p-2.5 min-h-11 min-w-11 inline-flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors rounded-lg border border-outline-variant hover:border-primary"
             title="GitHub Profile"
           >
             <GithubIcon className="h-4 w-4" />
@@ -165,7 +167,7 @@ export default function Hero() {
             href={personalInfo.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2.5 text-on-surface-variant hover:text-primary transition-colors rounded-lg border border-outline-variant hover:border-primary"
+            className="p-2.5 min-h-11 min-w-11 inline-flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors rounded-lg border border-outline-variant hover:border-primary"
             title="LinkedIn Profile"
           >
             <LinkedinIcon className="h-4 w-4" />
@@ -180,7 +182,10 @@ export default function Hero() {
         </p>
         <p className="flex items-center gap-2">
           <GraduationCap className="h-4 w-4 text-primary shrink-0" />
-          {personalInfo.degree} (Expected 2029)
+          <span>
+            {personalInfo.degree}{" "}
+            <span className="whitespace-nowrap">(Expected 2029)</span>
+          </span>
         </p>
         <p className="text-primary">Open to ML internships</p>
       </div>

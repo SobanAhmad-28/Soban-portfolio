@@ -97,7 +97,7 @@ function CaseStudyLink({ slug }: { slug: string }) {
   return (
     <Link
       href={`/projects/${slug}`}
-      className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-accent-hover"
+      className="group/link inline-flex min-h-11 items-center gap-1.5 py-2 text-sm font-medium text-primary hover:text-accent-hover"
     >
       <LetterSwapForward label="Read the case study" />
       <ArrowUpRight className="arrow-nudge h-4 w-4 transition-transform duration-200" />
@@ -111,7 +111,7 @@ function CodeLink({ url }: { url: string }) {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-sm text-on-surface-variant hover:text-primary flex items-center gap-1.5"
+      className="min-h-11 inline-flex items-center py-2 text-sm text-on-surface-variant hover:text-primary flex items-center gap-1.5"
     >
       <GithubIcon className="h-4 w-4" />
       Code
@@ -208,12 +208,16 @@ export default function Projects() {
                     suffix="%"
                     className="font-mono text-3xl font-medium text-primary"
                   />
-                  <span className="font-mono text-xs text-on-surface-variant ml-3">
+                  <span className="font-mono text-xs text-on-surface-variant ml-3 whitespace-nowrap">
                     accuracy · 190 hold-out cases
                   </span>
                 </p>
                 <p className="font-mono text-xs text-on-surface-variant mb-6">
-                  Precision 89.39% · Recall 98.33% · ROC-AUC 98.21%
+                  <span className="whitespace-nowrap">Precision 89.39%</span>
+                  {" · "}
+                  <span className="whitespace-nowrap">Recall 98.33%</span>
+                  {" · "}
+                  <span className="whitespace-nowrap">ROC-AUC 98.21%</span>
                 </p>
 
                 <TagRow tags={feature.tags} />
@@ -256,13 +260,22 @@ export default function Projects() {
                   {strip.shortDescription}
                 </p>
                 <p className="font-mono text-xs text-on-surface-variant mb-5">
-                  Gradient Boosting 79.7% accuracy · ROC-AUC{" "}
-                  <NumberTicker
-                    value={0.845}
-                    decimals={3}
-                    className="text-primary"
-                  />{" "}
-                  · initial pipeline version
+                  <span className="whitespace-nowrap">
+                    Gradient Boosting 79.7% accuracy
+                  </span>
+                  {" · "}
+                  <span className="whitespace-nowrap">
+                    ROC-AUC{" "}
+                    <NumberTicker
+                      value={0.845}
+                      decimals={3}
+                      className="text-primary"
+                    />
+                  </span>
+                  {" · "}
+                  <span className="whitespace-nowrap">
+                    initial pipeline version
+                  </span>
                 </p>
                 <TagRow tags={strip.tags.slice(0, 4)} />
                 <div className="flex items-center gap-5">
@@ -299,15 +312,17 @@ export default function Projects() {
                   {compact.shortDescription}
                 </p>
                 <p className="font-mono text-xs text-on-surface-variant mb-5">
-                  Peak month{" "}
-                  <NumberTicker
-                    value={987765.37}
-                    decimals={2}
-                    grouped
-                    className="text-primary"
-                  />{" "}
-                  · Nov 2017 — Health &amp; Beauty 1,233,131.72 — Reviews
-                  4.09/5
+                  <span className="whitespace-nowrap">
+                    Peak month{" "}
+                    <NumberTicker
+                      value={987765.37}
+                      decimals={2}
+                      grouped
+                      className="text-primary"
+                    />
+                  </span>
+                  {" · Nov 2017 — Health &amp; Beauty 1,233,131.72 — "}
+                  <span className="whitespace-nowrap">Reviews 4.09/5</span>
                 </p>
                 <div className="flex items-center gap-5">
                   <CaseStudyLink slug={compact.slug} />

@@ -47,16 +47,18 @@ export default function About() {
           ))}
         </div>
 
-        <div className="grid grid-cols-3 gap-4 border-t border-outline-variant/30 pt-6">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-4 border-t border-outline-variant/30 pt-6">
           {stats.map((stat) => (
-            <div key={stat.label}>
-              <div className="font-display text-3xl sm:text-4xl font-bold text-primary">
+            <div key={stat.label} className="flex sm:block items-baseline gap-3">
+              <div className="font-display text-3xl sm:text-4xl font-bold text-primary shrink-0 w-12 sm:w-auto">
                 {stat.value}
               </div>
-              <div className="text-xs sm:text-sm font-semibold text-on-surface mt-1">
-                {stat.label}
+              <div className="min-w-0">
+                <div className="text-sm font-semibold text-on-surface mt-1">
+                  {stat.label}
+                </div>
+                <div className="text-xs text-on-surface-variant mt-0.5">{stat.sub}</div>
               </div>
-              <div className="text-xs text-on-surface-variant mt-0.5">{stat.sub}</div>
             </div>
           ))}
         </div>

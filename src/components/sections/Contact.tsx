@@ -355,7 +355,7 @@ export default function Contact() {
                 />
               </div>
 
-              <div className="flex items-center justify-between pt-2">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pt-2">
                 <span className="text-xs text-on-surface-variant">
                   Direct message to inbox
                 </span>
@@ -363,7 +363,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] bg-on-surface hover:bg-primary text-surface rounded-lg text-xs font-medium transition-[background-color,transform] active:scale-[0.98] disabled:opacity-60"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-on-surface hover:bg-primary text-surface rounded-lg text-xs font-medium transition-[background-color,transform] active:scale-[0.98] disabled:opacity-60"
                 >
                   {status === "loading" ? (
                     <>

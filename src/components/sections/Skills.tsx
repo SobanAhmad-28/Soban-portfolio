@@ -175,7 +175,7 @@ export default function Skills() {
         </p>
 
         <div className="mb-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-          <Marquee pauseOnHover repeat={4} className="[--duration:36s]">
+          <Marquee pauseOnHover repeat={4} className="[--duration:52s] md:[--duration:36s]">
             {MARQUEE_TOOLS.map((tool) => (
               <span
                 key={tool.name}
