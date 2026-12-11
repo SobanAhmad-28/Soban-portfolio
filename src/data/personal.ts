@@ -65,7 +65,7 @@ export const personalInfo: PersonalInfo = {
 
   // Place your photo in /public and set the path here (e.g., "/avatar.jpg")
   // Set to null to show initials instead
-  avatarPath: "/avatar.jpg",
+  avatarPath: "/soban-hero.jpg",
 
   // Web3Forms Access Key for direct background email sending (get free at https://web3forms.com)
   web3FormsAccessKey: "",

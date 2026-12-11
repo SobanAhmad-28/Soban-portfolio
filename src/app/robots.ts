@@ -9,3 +9,5 @@ export default function robots(): MetadataRoute.Robots {
     sitemap: "https://soban-portfolio-seven.vercel.app/sitemap.xml",
   };
 }
+
+export const dynamic = "force-static";

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { personalInfo } from "@/data/personal";
 import SectionWrapper from "@/components/layout/SectionWrapper";
 import BlurText from "@/components/ui/blur-text";
@@ -45,6 +46,17 @@ export default function About() {
           {personalInfo.bio.map((paragraph, i) => (
             <p key={i}>{highlight(paragraph)}</p>
           ))}
+        </div>
+
+        <div className="rounded-3xl overflow-hidden border border-outline-variant/60 mb-10">
+          <Image
+            src="/soban-office.jpg"
+            alt="Soban Ahmad working at a desk in an office"
+            width={1200}
+            height={1600}
+            sizes="(max-width: 768px) 100vw, 680px"
+            className="w-full h-[320px] sm:h-[420px] object-cover object-[center_30%]"
+          />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-4 border-t border-outline-variant/30 pt-6">
