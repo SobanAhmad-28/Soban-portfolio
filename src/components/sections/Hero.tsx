@@ -7,6 +7,7 @@ import { MapPin, GraduationCap, Mail, ArrowDown } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { personalInfo } from "@/data/personal";
 import SplitText from "@/components/ui/split-text";
+import GlowFrame from "@/components/ui/glow-frame";
 import TextRotate from "@/components/ui/text-rotate";
 import { Magnetic } from "@/components/ui/magnetic";
 
@@ -61,20 +62,18 @@ export default function Hero() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-[1fr_300px] gap-8 md:gap-14 items-start">
       {personalInfo.avatarPath ? (
-        <div className="md:order-2 rounded-3xl p-[3px] bg-[linear-gradient(160deg,#bfff00_0%,rgba(191,255,0,0.15)_45%,rgba(255,255,255,0.25)_100%)] shadow-[0_24px_60px_rgba(0,0,0,0.55)] max-w-[240px] sm:max-w-[300px] mx-auto md:mx-0 md:ml-auto w-full">
-          <div className="rounded-[21px] overflow-hidden">
-            <Image
-              src={personalInfo.avatarPath}
-              alt={`${personalInfo.firstName} ${personalInfo.lastName}`}
-              width={600}
-              height={900}
-              priority
-              fetchPriority="high"
-              sizes="(max-width: 768px) 240px, 300px"
-              className="w-full h-[300px] sm:h-[380px] object-cover object-top"
-            />
-          </div>
-        </div>
+        <GlowFrame className="md:order-2 max-w-[240px] sm:max-w-[300px] mx-auto md:mx-0 md:ml-auto w-full">
+          <Image
+            src={personalInfo.avatarPath}
+            alt={`${personalInfo.firstName} ${personalInfo.lastName}`}
+            width={600}
+            height={900}
+            priority
+            fetchPriority="high"
+            sizes="(max-width: 768px) 240px, 300px"
+            className="w-full h-[300px] sm:h-[380px] object-cover object-top"
+          />
+        </GlowFrame>
       ) : null}
 
       <div>
