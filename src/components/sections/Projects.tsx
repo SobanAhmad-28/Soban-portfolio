@@ -321,7 +321,7 @@ export default function Projects() {
                       className="text-primary"
                     />
                   </span>
-                  {" · Nov 2017 — Health &amp; Beauty 1,233,131.72 — "}
+                  {" · Nov 2017 — Health & Beauty 1,233,131.72 — "}
                   <span className="whitespace-nowrap">Reviews 4.09/5</span>
                 </p>
                 <div className="flex items-center gap-5">
