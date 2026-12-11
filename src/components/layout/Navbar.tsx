@@ -10,11 +10,11 @@ import { personalInfo } from "@/data/personal";
 
 const navLinks = [
   { label: "Home", href: "/#home", id: "home" },
+  { label: "Portfolio", href: "/#projects", id: "projects" },
   { label: "About", href: "/#about", id: "about" },
   { label: "Skills", href: "/#skills", id: "skills" },
   { label: "Experience", href: "/#experience", id: "experience" },
   { label: "Education", href: "/#education", id: "education" },
-  { label: "Portfolio", href: "/#projects", id: "projects" },
   { label: "Contact", href: "/#contact", id: "contact" },
 ];
 
