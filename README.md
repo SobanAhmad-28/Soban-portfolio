@@ -2,7 +2,7 @@
 
 > Clean, responsive, and editorial portfolio showcasing foundational work in Artificial Intelligence, Machine Learning, Exploratory Data Analysis (EDA), and reproducible Python/Pandas workflows.
 
-- **Live URL**: [https://soban-portfolio-seven.vercel.app](https://soban-portfolio-seven.vercel.app)
+- **Live URL**: [https://Soban-Ahmad.dev](https://soban-ahmad.is-a.dev)
 - **Repository**: [https://github.com/SobanAhmad-28/Soban-portfolio](https://github.com/SobanAhmad-28/Soban-portfolio)
 
 ---
