@@ -48,15 +48,17 @@ export default function About() {
           ))}
         </div>
 
-        <div className="rounded-3xl overflow-hidden border border-outline-variant/60 mb-10">
-          <Image
-            src="/soban-office.jpg"
-            alt="Soban Ahmad working at a desk in an office"
-            width={1200}
-            height={1600}
-            sizes="(max-width: 768px) 100vw, 680px"
-            className="w-full h-[320px] sm:h-[420px] object-cover object-[center_30%]"
-          />
+        <div className="rounded-3xl p-[3px] bg-[linear-gradient(160deg,#bfff00_0%,rgba(191,255,0,0.15)_45%,rgba(255,255,255,0.25)_100%)] shadow-[0_24px_60px_rgba(0,0,0,0.55)] mb-10">
+          <div className="rounded-[21px] overflow-hidden">
+            <Image
+              src="/soban-office.jpg"
+              alt="Soban Ahmad working at a desk in an office"
+              width={1200}
+              height={1600}
+              sizes="(max-width: 768px) 100vw, 680px"
+              className="w-full h-[320px] sm:h-[420px] object-cover object-[center_30%]"
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-4 border-t border-outline-variant/30 pt-6">

@@ -59,9 +59,9 @@ export default function Hero() {
   );
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-8 md:gap-14 items-start">
+    <div className="grid grid-cols-1 md:grid-cols-[1fr_300px] gap-8 md:gap-14 items-start">
       {personalInfo.avatarPath ? (
-        <div className="rounded-3xl p-[3px] bg-[linear-gradient(160deg,#bfff00_0%,rgba(191,255,0,0.15)_45%,rgba(255,255,255,0.25)_100%)] shadow-[0_24px_60px_rgba(0,0,0,0.55)] max-w-[240px] sm:max-w-[300px] mx-auto md:mx-0 w-full">
+        <div className="md:order-2 rounded-3xl p-[3px] bg-[linear-gradient(160deg,#bfff00_0%,rgba(191,255,0,0.15)_45%,rgba(255,255,255,0.25)_100%)] shadow-[0_24px_60px_rgba(0,0,0,0.55)] max-w-[240px] sm:max-w-[300px] mx-auto md:mx-0 md:ml-auto w-full">
           <div className="rounded-[21px] overflow-hidden">
             <Image
               src={personalInfo.avatarPath}
