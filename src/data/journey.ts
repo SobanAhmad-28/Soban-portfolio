@@ -56,8 +56,15 @@ export const milestones: Milestone[] = [
   },
   {
     date: "2026-12",
-    title: "Learning Gradient Boosting",
-    description: "Completed decision tree, random forest and ensemble methods; now studying gradient boosting.",
+    title: "Completed Gradient Boosting",
+    description: "Finished supervised learning: decision tree, random forest, ensemble methods and gradient boosting.",
+    icon: "book-open",
+    type: "achievement",
+  },
+  {
+    date: "2026-12",
+    title: "Started Unsupervised Learning",
+    description: "Moved to unsupervised learning; K-Means clustering done so far.",
     icon: "book-open",
     type: "achievement",
   },

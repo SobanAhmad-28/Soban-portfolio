@@ -31,9 +31,9 @@ export const personalInfo: PersonalInfo = {
 
   bio: [
     // TODO: Replace with your own paragraphs
-    "I am a Computer Science Engineering student with a growing interest in Artificial Intelligence, Machine Learning, and Data Science. I enjoy working with data and building projects that help me understand how real-world problems can be approached through code and analysis.",
-    "I have completed decision tree, random forest and ensemble methods, and I am now learning gradient boosting. I work with Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn and SQL, and I am currently a Machine Learning Intern at Saiket.",
-    "I am actively seeking internship opportunities where I can apply what I have learned, contribute to meaningful work, and continue growing as a developer.",
+    "I am a B.Tech CSE student in Bhopal. Most of my ML learning happens outside college, in the Apna College Prime AI/ML batch I joined in November 2025. I like both halves of the work: cleaning messy data and building the model.",
+    "I have completed decision tree, random forest, ensemble methods and gradient boosting, and I am now in unsupervised learning, with K-Means done so far. I work with Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, SQL and Power BI, and I am currently a Machine Learning Intern at Saiket.",
+    "Right now I am looking for my next ML internship after Saiket ends on 30 December. The projects below are the proof of where I am: real datasets, real numbers, and the mistakes left in where they happened.",
   ],
 
   // TODO: Replace with your real email

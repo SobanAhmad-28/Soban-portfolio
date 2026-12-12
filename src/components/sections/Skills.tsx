@@ -81,7 +81,8 @@ const groups: SkillGroup[] = [
     skills: [
       { name: "Scikit-learn", level: "Hands-on" },
       { name: "Machine Learning", level: "Learning" },
-      { name: "Gradient Boosting", level: "Learning" },
+      { name: "Gradient Boosting", level: "Hands-on" },
+      { name: "Unsupervised Learning (K-Means)", level: "Learning" },
     ],
   },
   {
@@ -103,9 +104,9 @@ const groups: SkillGroup[] = [
       { name: "MySQL", level: "Hands-on" },
       { name: "Jupyter Notebook", level: "Hands-on" },
       { name: "Google Colab", level: "Hands-on" },
-      { name: "FastAPI & REST APIs", level: "Hands-on" },
+      { name: "FastAPI & REST APIs", level: "Learning" },
       { name: "Numpy & Pandas", level: "Hands-on" },
-      { name: "OpenAI", level: "Hands-on" },
+      { name: "OpenAI", level: "Learning" },
     ],
   },
   {
@@ -129,6 +130,7 @@ const groups: SkillGroup[] = [
       { name: "NumPy", level: "Hands-on" },
       { name: "Matplotlib", level: "Hands-on" },
       { name: "Seaborn", level: "Hands-on" },
+      { name: "Power BI", level: "Hands-on" },
     ],
   },
 ];

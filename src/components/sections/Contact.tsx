@@ -159,7 +159,7 @@ export default function Contact() {
           </h3>
 
           <p className="text-sm text-on-surface-variant leading-relaxed mb-8">
-            I am always eager to talk with engineering mentors, tech recruiters, and fellow student developers working on impactful data solutions.
+            Internship, project, or just ML talk — mail me. I reply myself, usually the same day.
           </p>
 
           {hasEmail && (

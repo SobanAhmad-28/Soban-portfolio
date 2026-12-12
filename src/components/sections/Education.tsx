@@ -15,7 +15,7 @@ const education = [
     title: "Prime AI/ML Batch",
     institution: "Apna College (online)",
     period: "Started Nov 2025 – Ongoing",
-    detail: "Python, SQL, ML — decision tree, random forest, ensemble done; gradient boosting in progress.",
+    detail: "Python, SQL, ML — supervised learning done; unsupervised learning in progress (K-Means done).",
   },
   {
     icon: Award,
