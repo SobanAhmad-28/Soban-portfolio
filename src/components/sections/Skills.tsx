@@ -79,12 +79,19 @@ const groups: SkillGroup[] = [
     subtitle: "Hands-on & learning",
     icon: Brain,
     skills: [
+      {
+        name: "Supervised ML (Regression, Decision Tree, Random Forest, Gradient Boosting)",
+        level: "Hands-on",
+      },
+      {
+        name: "Unsupervised ML (K-Means, Hierarchical, DBSCAN, PCA, Anomaly Detection)",
+        level: "Hands-on",
+      },
       { name: "Scikit-learn", level: "Hands-on" },
-      { name: "Machine Learning", level: "Learning" },
-      { name: "Gradient Boosting", level: "Hands-on" },
-      { name: "Clustering (K-Means, Hierarchical, DBSCAN)", level: "Hands-on" },
-      { name: "PCA & Anomaly Detection", level: "Hands-on" },
-      { name: "Deep Learning (Neural Networks, Perceptron)", level: "Learning" },
+      {
+        name: "Deep Learning (Neural Networks, Perceptron, Multi-layered Networks)",
+        level: "Learning",
+      },
       { name: "PyTorch", level: "Learning" },
     ],
   },
