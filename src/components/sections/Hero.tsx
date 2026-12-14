@@ -132,7 +132,7 @@ export default function Hero() {
       </p>
 
       <p className="font-mono text-xs text-primary mb-8">
-        Now — rebuilding the churn model by hand; learning unsupervised learning (K-Means done).
+        Now — rebuilding the churn model by hand; unsupervised learning complete, deep learning started.
       </p>
 
       <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-8">

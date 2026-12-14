@@ -63,8 +63,16 @@ export const milestones: Milestone[] = [
   },
   {
     date: "2026-12",
-    title: "Started Unsupervised Learning",
-    description: "Moved to unsupervised learning; K-Means clustering done so far.",
+    title: "Completed Unsupervised Learning",
+    description:
+      "Finished unsupervised learning: K-Means, hierarchical clustering, DBSCAN, PCA and anomaly detection (Isolation Forest, LOF).",
+    icon: "book-open",
+    type: "achievement",
+  },
+  {
+    date: "2026-12",
+    title: "Started Deep Learning",
+    description: "Moved on to deep learning after completing supervised and unsupervised machine learning.",
     icon: "book-open",
     type: "achievement",
   },

@@ -82,7 +82,9 @@ const groups: SkillGroup[] = [
       { name: "Scikit-learn", level: "Hands-on" },
       { name: "Machine Learning", level: "Learning" },
       { name: "Gradient Boosting", level: "Hands-on" },
-      { name: "Unsupervised Learning (K-Means)", level: "Learning" },
+      { name: "Clustering (K-Means, Hierarchical, DBSCAN)", level: "Hands-on" },
+      { name: "PCA & Anomaly Detection", level: "Hands-on" },
+      { name: "Deep Learning", level: "Learning" },
     ],
   },
   {
