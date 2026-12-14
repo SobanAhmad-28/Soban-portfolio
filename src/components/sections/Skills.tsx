@@ -84,7 +84,8 @@ const groups: SkillGroup[] = [
       { name: "Gradient Boosting", level: "Hands-on" },
       { name: "Clustering (K-Means, Hierarchical, DBSCAN)", level: "Hands-on" },
       { name: "PCA & Anomaly Detection", level: "Hands-on" },
-      { name: "Deep Learning", level: "Learning" },
+      { name: "Deep Learning (Neural Networks, Perceptron)", level: "Learning" },
+      { name: "PyTorch", level: "Learning" },
     ],
   },
   {

@@ -32,7 +32,7 @@ export const personalInfo: PersonalInfo = {
   bio: [
     // TODO: Replace with your own paragraphs
     "I am a B.Tech CSE student in Bhopal. Most of my ML learning happens outside college, in the Apna College Prime AI/ML batch I joined in November 2025. I like both halves of the work: cleaning messy data and building the model.",
-    "I have completed decision tree, random forest, ensemble methods, gradient boosting and unsupervised learning — clustering (K-Means, Hierarchical, DBSCAN), PCA and anomaly detection — and I have now started deep learning. I work with Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, SQL and Power BI, and I am currently a Machine Learning Intern at Saiket.",
+    "I have completed decision tree, random forest, ensemble methods, gradient boosting and unsupervised learning — clustering (K-Means, Hierarchical, DBSCAN), PCA and anomaly detection. In deep learning I have finished Part-1: neural networks, the perceptron and multi-layered networks, including building a neuron in code, and I am continuing with PyTorch. I work with Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, SQL and Power BI, and I am currently a Machine Learning Intern at Saiket.",
     "Right now I am looking for my next ML internship after Saiket ends on 30 December. The projects below are the proof of where I am: real datasets, real numbers, and the mistakes left in where they happened.",
   ],
 

@@ -71,8 +71,9 @@ export const milestones: Milestone[] = [
   },
   {
     date: "2026-12",
-    title: "Started Deep Learning",
-    description: "Moved on to deep learning after completing supervised and unsupervised machine learning.",
+    title: "Deep Learning Part-1 Done",
+    description:
+      "Covered neural networks, the perceptron and multi-layered networks; set up PyTorch and built a neuron in code. Deep learning continues.",
     icon: "book-open",
     type: "achievement",
   },
