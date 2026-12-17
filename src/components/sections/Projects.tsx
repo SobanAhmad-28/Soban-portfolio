@@ -18,8 +18,8 @@ import { MagicCard } from "@/components/ui/magic-card";
 import LetterSwapForward from "@/components/ui/letter-swap";
 import { GithubIcon } from "@/components/ui/Icons";
 
-// Display order: strongest result first, then the internship work in
-// progress, then the SQL analysis. The data file keeps its own order.
+// Display order: strongest result first, then the internship project,
+// then the SQL analysis. The data file keeps its own order.
 // The showcase is a bento: the loan-approval feature spans two columns,
 // churn and Olist take one each. Each cell is a Magic Card — a lime
 // spotlight follows the cursor across it.
@@ -115,6 +115,20 @@ function CodeLink({ url }: { url: string }) {
     >
       <GithubIcon className="h-4 w-4" />
       Code
+    </a>
+  );
+}
+
+function DemoLink({ url }: { url: string }) {
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="min-h-11 inline-flex items-center py-2 text-sm font-medium text-primary hover:text-accent-hover gap-1.5"
+    >
+      Live demo
+      <ArrowUpRight className="h-4 w-4" />
     </a>
   );
 }
@@ -250,8 +264,7 @@ export default function Projects() {
                   />
                 </div>
                 <p className="font-mono text-xs text-primary mb-2">
-                  {strip.category} · In progress — rebuilding the model by
-                  hand
+                  {strip.category} · {strip.completedDate}
                 </p>
                 <h3 className="font-display text-xl sm:text-2xl font-bold text-on-surface leading-tight mb-2">
                   {strip.title}
@@ -261,25 +274,33 @@ export default function Projects() {
                 </p>
                 <p className="font-mono text-xs text-on-surface-variant mb-5">
                   <span className="whitespace-nowrap">
-                    Gradient Boosting 79.7% accuracy
+                    Logistic Regression 77.64% accuracy
+                  </span>
+                  {" · "}
+                  <span className="whitespace-nowrap">
+                    churn recall 71.39%
                   </span>
                   {" · "}
                   <span className="whitespace-nowrap">
                     ROC-AUC{" "}
                     <NumberTicker
-                      value={0.845}
-                      decimals={3}
+                      value={0.8449}
+                      decimals={4}
                       className="text-primary"
                     />
                   </span>
                   {" · "}
-                  <span className="whitespace-nowrap">
-                    initial pipeline version
-                  </span>
+                  <span className="whitespace-nowrap">threshold 0.35</span>
                 </p>
                 <TagRow tags={strip.tags.slice(0, 4)} />
-                <div className="flex items-center gap-5">
+                <div className="flex flex-wrap items-center gap-x-5">
                   <CaseStudyLink slug={strip.slug} />
+                  {strip.liveDemoUrl ? (
+                    <DemoLink url={strip.liveDemoUrl} />
+                  ) : null}
+                  {strip.githubUrl ? (
+                    <CodeLink url={strip.githubUrl} />
+                  ) : null}
                 </div>
               </article>
             </MagicCard>
