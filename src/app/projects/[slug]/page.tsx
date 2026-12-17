@@ -110,9 +110,9 @@ function modelCard(project: Project) {
   if (project.slug === "customer-churn-prediction") {
     return [
       { label: "Dataset", value: "Telco customers, 7,043 rows" },
-      { label: "Model", value: "Gradient Boosting vs Logistic Regression" },
-      { label: "Headline result", value: "ROC-AUC 0.845, initial pipeline version" },
-      { label: "Status", value: "In progress — rebuilding the model by hand" },
+      { label: "Model", value: "Tuned Logistic Regression (final)" },
+      { label: "Headline result", value: "77.64% accuracy, 71.39% churn recall at threshold 0.35" },
+      { label: "Status", value: "Final model ready — live Streamlit demo" },
     ];
   }
   return [
@@ -145,15 +145,16 @@ function TradeOffs({ project }: { project: Project }) {
     return (
       <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
         <p>
-          The first version was built to get an end-to-end pipeline running —
-          EDA, cleaning, features, training, evaluation — in notebooks 00–06.
-          I kept the simple Logistic Regression baseline next to Gradient
-          Boosting instead of discarding it, so the comparison stays honest:
-          73.7% accuracy against 79.7%.
+          Four models were compared with cross-validation and tuned with
+          GridSearchCV. The tuned Logistic Regression was picked as the final
+          model for its accuracy, precision and clean interpretability, even
+          though Gradient Boosting had a marginally higher ROC-AUC.
         </p>
         <p>
-          I am rebuilding the model by hand now so I understand every step,
-          and the scores on this page will change after the rebuild.
+          The operating threshold is 0.35 instead of the default 0.50,
+          because missing a customer who is about to churn costs more than a
+          false alarm. That lifts churn recall to 71.39% at the price of
+          lower precision — a deliberate trade-off, reported as it is.
         </p>
       </div>
     );
@@ -191,8 +192,10 @@ function DataSection({ project }: { project: Project }) {
     return (
       <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
         <p>
-          The Telco customer dataset — 7,043 rows — worked through in
-          notebooks 00–06, from EDA and cleaning to training and evaluation.
+          The Telco customer dataset — 7,043 rows, 26.54% churn — split
+          80/20 stratified, with preprocessing inside a leak-free
+          ColumnTransformer pipeline and final scores measured once on the
+          untouched test set.
         </p>
       </div>
     );
@@ -232,13 +235,15 @@ function LimitationsSection({ project }: { project: Project }) {
     return (
       <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
         <p>
-          These are initial-pipeline scores, not final results — the model
-          is being rebuilt by hand and the numbers will change after the
-          rebuild.
+          The dataset is observational, so the churn drivers are
+          associations, not proof of causation, and performance may vary on
+          new customers or other providers.
         </p>
         <p>
-          The comparison is two models only — Logistic Regression against
-          Gradient Boosting — judged on churn recall, not accuracy alone.
+          At the 0.35 threshold, precision is 56.21% — catching more
+          churners means more false alarms. Retention campaign costs and
+          customer lifetime value were not in the dataset, so the threshold
+          is a modelling choice, not a measured business optimum.
         </p>
       </div>
     );
@@ -279,11 +284,13 @@ function NextStepsSection({ project }: { project: Project }) {
     return (
       <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
         <p>
-          Finish the hand-built rebuild and update the scores on this page.
+          Try the live Streamlit demo, or read the full notebook and report
+          in the GitHub repository.
         </p>
         <p>
-          Keep the Logistic Regression baseline beside Gradient Boosting so
-          the comparison stays honest.
+          A natural extension is testing the threshold against real
+          retention costs, so the recall–precision trade-off can be priced
+          instead of assumed.
         </p>
       </div>
     );
@@ -532,7 +539,7 @@ LIMIT 10;`}</code>
               <CaseHeading title="Measured result" />
               <p className="text-sm text-on-surface-variant leading-relaxed mb-6">
                 {project.slug === "customer-churn-prediction"
-                  ? "Initial pipeline version — these scores will change after the rebuild."
+                  ? "Final model — tuned Logistic Regression at the selected 0.35 operating threshold, measured on the untouched test set."
                   : "Key metrics from this project."}
               </p>
               <dl className="border-t border-outline-variant/30">
@@ -592,16 +599,29 @@ LIMIT 10;`}</code>
                   Code and documentation are maintained in the project&apos;s
                   public GitHub repository.
                 </p>
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-primary text-surface hover:bg-accent-hover px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
-                >
-                  <GithubIcon className="h-4 w-4" />
-                  <span>View on GitHub</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-primary text-surface hover:bg-accent-hover px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
+                  >
+                    <GithubIcon className="h-4 w-4" />
+                    <span>View on GitHub</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  {project.liveDemoUrl ? (
+                    <a
+                      href={project.liveDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 border border-primary/60 text-primary hover:bg-primary/10 px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
+                    >
+                      <span>Live demo</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  ) : null}
+                </div>
               </section>
             )}
           </div>
