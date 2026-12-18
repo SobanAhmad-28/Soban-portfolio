@@ -19,13 +19,13 @@ import LetterSwapForward from "@/components/ui/letter-swap";
 import { GithubIcon } from "@/components/ui/Icons";
 
 // Display order: strongest result first, then the internship project,
-// then the SQL analysis. The data file keeps its own order.
+// then the in-progress clustering project. The data file keeps its own order.
 // The showcase is a bento: the loan-approval feature spans two columns,
-// churn and Olist take one each. Each cell is a Magic Card — a lime
+// churn and SmartCart take one each. Each cell is a Magic Card — a lime
 // spotlight follows the cursor across it.
 const FEATURE_SLUG = "credit-wise-loan-approval";
 const STRIP_SLUG = "customer-churn-prediction";
-const COMPACT_SLUG = "olist-ecommerce-sql-analysis";
+const COMPACT_SLUG = "smartcart-clustering-system";
 
 function CardImage({
   project,
@@ -170,7 +170,7 @@ export default function Projects() {
         className="font-display text-3xl sm:text-4xl font-bold text-on-surface mb-2"
       />
       <p className="text-sm text-on-surface-variant mb-10">
-        Three projects, with the numbers attached.
+        Three projects — two completed, one in progress.
       </p>
 
       <BentoGrid className="md:grid-cols-2 md:auto-rows-auto">
@@ -333,18 +333,13 @@ export default function Projects() {
                   {compact.shortDescription}
                 </p>
                 <p className="font-mono text-xs text-on-surface-variant mb-5">
-                  <span className="whitespace-nowrap">
-                    Peak month{" "}
-                    <NumberTicker
-                      value={987765.37}
-                      decimals={2}
-                      grouped
-                      className="text-primary"
-                    />
+                  <span className="whitespace-nowrap text-primary">
+                    Currently building
                   </span>
-                  {" · Nov 2017 — Health & Beauty 1,233,131.72 — "}
-                  <span className="whitespace-nowrap">Reviews 4.09/5</span>
+                  {" · K-Means · Elbow Method · Silhouette Score — "}
+                  <span className="whitespace-nowrap">no results yet</span>
                 </p>
+                <TagRow tags={compact.tags} />
                 <div className="flex items-center gap-5">
                   <CaseStudyLink slug={compact.slug} />
                   {compact.githubUrl ? (

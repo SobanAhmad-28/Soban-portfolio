@@ -30,54 +30,31 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: "olist-ecommerce-sql-analysis",
-    title: "Olist E-commerce SQL Analysis",
+    slug: "smartcart-clustering-system",
+    title: "SmartCart Clustering System",
     shortDescription:
-      "Analyzed e-commerce order-item metrics, monthly delivered-order sales, top-performing product categories, seller performance, and customer review ratings using SQL.",
-    thumbnailPath: "/project-olist.jpg",
-    tags: ["MySQL", "SQL", "MySQL Workbench"],
-    githubUrl: "https://github.com/SobanAhmad-28/Olist-Ecommerce-Sql-Analysis",
+      "Customer segmentation project using unsupervised learning — grouping customers by income, spending and purchase behaviour to identify distinct customer segments. Building with K-Means clustering, choosing K with Elbow Method and Silhouette Score.",
+    thumbnailPath: null, // in progress — no result image yet
+    tags: ["Python", "Pandas", "Scikit-learn", "K-Means", "Clustering"],
+    githubUrl: "",
     liveDemoUrl: "",
     featured: true,
-    category: "SQL & relational analytics",
+    category: "Unsupervised learning & clustering",
     overview:
-      "A relational database analysis of the Brazilian Olist E-commerce dataset using MySQL and MySQL Workbench. Evaluated transactional order-item metrics, monthly delivered-order sales trajectories, top-performing product categories, merchant volume distributions, and customer satisfaction review scores.",
+      "Customer segmentation project using unsupervised learning — grouping customers by income, spending and purchase behaviour to identify distinct customer segments. Building with K-Means clustering, choosing K with Elbow Method and Silhouette Score. This project is currently being built, so there are no results to report yet.",
     problem:
-      "Investigating e-commerce sales cycles, revenue distribution across product verticals, individual seller performance variations, and customer review rating patterns through structured SQL queries and multi-table joins.",
+      "Customers do not all behave the same way. The aim of this project is to group customers by income, spending and purchase behaviour so distinct customer segments can be identified and understood separately.",
     approach:
-      "Formulated multi-table relational joins, aggregate functions, and temporal date filters in MySQL Workbench to query delivered orders, calculate monthly sales timelines, rank product category revenues, evaluate seller concentrations, and compute average review ratings.",
+      "Building with K-Means clustering in Python with Pandas and Scikit-learn. The number of clusters, K, is being chosen with the Elbow Method and checked with Silhouette Score instead of being picked by eye.",
     keyLearnings: [
-      "Multi-table relational joins across orders, order items, products, sellers, and customer reviews in MySQL",
-      "Monthly time-series sales aggregation identifying peak sales volume (November 2017: 987,765.37)",
-      "Category revenue ranking establishing Health & Beauty as the leading category (1,233,131.72)",
-      "Merchant sales metrics analyzing top seller performance (226,987.93) and customer review rating distributions (~4.09/5)",
-      "Writing structured, readable, and reproducible analytical SQL queries using MySQL Workbench",
-    ],
-    keyFindings: [
-      {
-        label: "Highest Monthly Sales",
-        value: "987,765.37",
-        context: "November 2017 (Delivered order sales peak during Black Friday)",
-      },
-      {
-        label: "Leading Product Category",
-        value: "1,233,131.72",
-        context: "Health & Beauty (Top grossing category across all products)",
-      },
-      {
-        label: "Top Seller Product Sales",
-        value: "226,987.93",
-        context: "Highest individual merchant product sales volume recorded",
-      },
-      {
-        label: "Average Review Score",
-        value: "4.09 / 5",
-        context: "Overall customer review rating across delivered orders",
-      },
+      "Grouping customers by income, spending and purchase behaviour with K-Means clustering",
+      "Choosing the number of clusters, K, with the Elbow Method",
+      "Checking cluster quality with Silhouette Score",
+      "Interpreting each customer segment once the clusters are built",
     ],
     screenshots: [],
-    completedDate: "Completed",
-    status: "completed",
+    completedDate: "In progress",
+    status: "in-progress",
   },
   {
     slug: "credit-wise-loan-approval",

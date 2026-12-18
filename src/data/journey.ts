@@ -29,7 +29,7 @@ export const milestones: Milestone[] = [
   {
     date: "2026-09",
     title: "First Data Analysis Project",
-    description: "Started the Olist E-commerce SQL Analysis project, practising data cleaning and exploration with Pandas.",
+    description: "Started my first data analysis project, practising data cleaning and exploration with Pandas.",
     icon: "rocket",
     type: "project",
   },
