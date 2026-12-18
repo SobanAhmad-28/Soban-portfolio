@@ -61,7 +61,7 @@ export const projects: Project[] = [
     title: "Credit Wise Loan Approval Prediction",
     shortDescription:
       "Tuned Random Forest classifier predicting loan approval, with 95.79% accuracy on 190 hold-out cases.",
-    thumbnailPath: "/project-credit-wise.jpg",
+    thumbnailPath: "/project-credit-wise-chart.png",
     tags: ["Python", "Scikit-learn", "Random Forest", "Pandas", "Matplotlib"],
     githubUrl: "https://github.com/SobanAhmad-28/Credit-Wise-Loan-Approval",
     liveDemoUrl: "",
@@ -116,7 +116,7 @@ export const projects: Project[] = [
     title: "Customer Churn Prediction — Saiket ML Internship",
     shortDescription:
       "Customer churn prediction on the Telco dataset (7,043 rows) during my Machine Learning Internship at Saiket, 30 Nov-30 Dec 2026. Final model: tuned Logistic Regression with a live Streamlit demo.",
-    thumbnailPath: "/project-churn.jpg",
+    thumbnailPath: "/project-churn-chart.png",
     tags: ["Python", "Pandas", "Scikit-learn", "Logistic Regression", "Streamlit"],
     githubUrl: "https://github.com/SobanAhmad-28/Customer-Churn-Prediction",
     liveDemoUrl: "https://soban-customer-churn-prediction.streamlit.app/",
