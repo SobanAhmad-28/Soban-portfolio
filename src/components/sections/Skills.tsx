@@ -125,9 +125,9 @@ const groups: SkillGroup[] = [
     subtitle: "Beyond the code",
     icon: TrendingUp,
     skills: [
-      { name: "Git & GitHub", level: "Hands-on" },
-      { name: "English Communication", level: "Learning" },
-      { name: "Time Management", level: "Hands-on" },
+      { name: "Git & GitHub", level: "Hands-on", percent: 90 },
+      { name: "English Communication", level: "Learning", percent: 85 },
+      { name: "Time Management", level: "Hands-on", percent: 95 },
     ],
   },
   {
