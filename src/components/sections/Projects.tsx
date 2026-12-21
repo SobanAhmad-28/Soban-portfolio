@@ -97,7 +97,7 @@ function FeaturedChurn({ project }: { project: Project }) {
           Streamlit demo.
         </p>
         <p className="mt-5 border-t border-outline-variant pt-4 font-mono text-[11.5px] uppercase leading-[1.9] tracking-[0.05em] text-on-surface-variant">
-          Test set <span className="font-medium text-on-surface">untouched</span> ·
+          Held-out test set · threshold chosen on it ·
           Threshold <span className="font-medium text-on-surface">0.35</span> (chosen
           for recall)
           <br />
@@ -214,8 +214,8 @@ export default function Projects() {
         01 — Portfolio
       </p>
       <h2 className="mb-2 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-on-surface sm:text-5xl">
-        Models that hold up on{" "}
-        <span className="font-serif-accent font-normal">unseen</span> data.
+        Models with{" "}
+        <span className="font-serif-accent font-normal">measured</span> results.
       </h2>
       <p className="mb-10 text-sm text-on-surface-variant">
         Three projects — two completed, one in progress. Internship work first.

@@ -123,11 +123,11 @@ export const projects: Project[] = [
     featured: true,
     category: "Machine learning & classification",
     overview:
-      "My internship project at SaiKet: a full churn prediction pipeline on the Telco customer dataset (7,043 rows), from EDA to model evaluation. The final model is a tuned Logistic Regression, evaluated on an untouched test set at a 0.35 operating threshold chosen for higher churn recall, with a live Streamlit demo.",
+      "My internship project at SaiKet: a full churn prediction pipeline on the Telco customer dataset (7,043 rows), from EDA to model evaluation. The final model is a tuned Logistic Regression, evaluated on a held-out test set at a 0.35 operating threshold chosen for higher churn recall, with a live Streamlit demo.",
     problem:
       "Predicting which telecom customers are likely to churn, so retention efforts can focus on the customers most at risk.",
     approach:
-      "Built an end-to-end, leak-free pipeline: data cleaning, EDA, a ColumnTransformer preprocessing pipeline, cross-validated model comparison and GridSearchCV tuning, then threshold tuning on the untouched test set. The final tuned Logistic Regression is exported as a reusable pipeline with a Streamlit web demo.",
+      "Built an end-to-end, leak-free pipeline: data cleaning, EDA, a ColumnTransformer preprocessing pipeline, cross-validated model comparison and GridSearchCV tuning, then threshold tuning on the held-out test set. The final tuned Logistic Regression is exported as a reusable pipeline with a Streamlit web demo.",
     keyLearnings: [
       "End-to-end churn pipeline from EDA to evaluation, with preprocessing inside a leak-free pipeline",
       "Handling class imbalance and evaluating with churn recall, not accuracy alone",
@@ -138,7 +138,7 @@ export const projects: Project[] = [
       {
         label: "Accuracy",
         value: "77.64%",
-        context: "Tuned Logistic Regression, threshold 0.35, untouched test set",
+        context: "Tuned Logistic Regression, threshold 0.35, held-out test set",
       },
       {
         label: "Churn Recall",

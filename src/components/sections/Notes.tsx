@@ -40,11 +40,11 @@ export default function Notes() {
       </p>
       <div>
         {NOTES.map((note) => (
-          <Link
+          <details
             key={note.title}
-            href={note.href}
-            className="group grid grid-cols-1 gap-2 border-b border-outline-variant py-6 first:border-t sm:grid-cols-[130px_1fr_auto] sm:gap-7"
+            className="group border-b border-outline-variant py-6 first:border-t"
           >
+            <summary className="grid cursor-pointer list-none grid-cols-1 gap-2 sm:grid-cols-[130px_1fr_auto] sm:gap-7 [&::-webkit-details-marker]:hidden">
             <span className="pt-1 font-mono text-xs uppercase tracking-[0.1em] text-on-surface-variant">
               {note.date}
             </span>
@@ -56,8 +56,21 @@ export default function Notes() {
                 {note.body}
               </span>
             </span>
-            <ArrowUpRight className="hidden h-5 w-5 text-primary sm:block" />
-          </Link>
+            <span className="hidden font-mono text-lg leading-none text-primary transition-transform duration-200 group-open:rotate-45 sm:block" aria-hidden="true">
+              +
+            </span>
+            </summary>
+            <div className="mt-4 max-w-[66ch] text-sm leading-relaxed text-on-surface-variant sm:ml-[158px]">
+              <p>{note.body}</p>
+              <Link
+                href={note.href}
+                className="mt-3 inline-flex min-h-11 items-center gap-1.5 py-2 font-medium text-primary hover:text-accent-hover"
+              >
+                Open the related page
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </details>
         ))}
       </div>
     </SectionWrapper>

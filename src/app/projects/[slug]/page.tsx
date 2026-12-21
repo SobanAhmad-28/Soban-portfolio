@@ -122,10 +122,10 @@ function modelCard(project: Project) {
     ];
   }
   return [
-    { label: "Dataset", value: "Brazilian Olist e-commerce" },
-    { label: "Model", value: "SQL analysis in MySQL Workbench" },
-    { label: "Headline result", value: "Health & Beauty leading category, 1,233,131.72" },
-    { label: "Status", value: "Completed" },
+    { label: "Dataset", value: "SmartCart customers, 2,240 rows" },
+    { label: "Model", value: "K-Means clustering, K by Elbow + Silhouette" },
+    { label: "Headline result", value: "No numbers yet — honestly" },
+    { label: "Status", value: "In progress" },
   ];
 }
 
@@ -136,8 +136,7 @@ function TradeOffs({ project }: { project: Project }) {
         <p>
           The tuned model catches nearly every approval that should happen —
           recall 98.33% — at the cost of some false positives, with precision
-          at 89.39%. For a loan decision that trade-off leans the safe way,
-          but it is a trade-off, not a free win.
+          at 89.39%. For a loan decision that means some risky applications get flagged as approvable — a real cost, not a free win.
         </p>
         <p>
           Debt-to-income ratio was the most influential feature, followed by
@@ -151,7 +150,7 @@ function TradeOffs({ project }: { project: Project }) {
     return (
       <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
         <p>
-          Several models were compared on the same untouched test set.
+          Several models were compared on the same held-out test set, and the threshold was chosen on that set too — so these scores are a comparison, not a blind final exam.
           Tuned Logistic Regression was kept as the final model, and the
           decision threshold was lowered from 0.50 to 0.35 so more leavers
           are caught — recall was ranked above accuracy.
@@ -166,15 +165,14 @@ function TradeOffs({ project }: { project: Project }) {
   return (
     <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
       <p>
-        The analysis is descriptive: it answers what happened in the data —
-        which months peaked, which categories led, which sellers
-        concentrated — not what will happen next. No forecast or
-        recommendation model was built on top of it.
+        There is no answer key in clustering, so there is no accuracy to
+        report. The open decision is K — how many segments — and it will be
+        chosen with the Elbow Method and checked with Silhouette Score, not
+        picked by eye.
       </p>
       <p>
-        Every figure here comes only from delivered orders. Cancelled and
-        pending orders were excluded on purpose, so the sales numbers describe
-        confirmed transactions, not intent.
+        Until the clusters are built and checked, this page reports no
+        segment sizes and no scores.
       </p>
     </div>
   );
@@ -197,7 +195,7 @@ function DataSection({ project }: { project: Project }) {
       <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
         <p>
           The Telco customer dataset — 7,043 rows — worked through in
-          notebooks 00–06, from EDA and cleaning to training and evaluation.
+          from EDA and cleaning to training and evaluation.
         </p>
       </div>
     );
@@ -205,9 +203,9 @@ function DataSection({ project }: { project: Project }) {
   return (
     <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
       <p>
-        The Brazilian Olist e-commerce database: 112,650 order items across
-        five tables — orders, order items, products, sellers and reviews.
-        Only delivered orders were counted.
+        SmartCart customer records — 2,240 customers grouped by income,
+        spending and purchase behaviour. The project is being built now, so
+        the data section will grow with the analysis.
       </p>
     </div>
   );
@@ -251,13 +249,13 @@ function LimitationsSection({ project }: { project: Project }) {
   return (
     <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
       <p>
-        The analysis is descriptive: it shows what happened, not what will
-        happen next. No forecast or recommendation model was built on top
-        of it.
+        Clusters describe groups in this dataset; they are not predictions
+        about individual customers.
       </p>
       <p>
-        Only delivered orders were counted; cancelled and pending orders
-        were excluded, so the sales figures describe confirmed transactions,
+        Segment names and sizes will only be reported after the clusters are
+        built and checked — nothing here is estimated in advance, and the
+        segments describe confirmed behaviour in the data,
         not intent.
       </p>
     </div>
@@ -296,12 +294,11 @@ function NextStepsSection({ project }: { project: Project }) {
   return (
     <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
       <p>
-        Extend the analysis to cancelled and pending orders, to see how
-        much demand never became a sale.
+        Finish the clustering, choose K with Elbow and Silhouette, and
+        profile each segment.
       </p>
       <p>
-        Turn the top findings into a small dashboard so the numbers are
-        checkable without running SQL.
+        Publish the notebook and segment sizes here once they are checked.
       </p>
     </div>
   );
@@ -315,22 +312,22 @@ export default async function ProjectPage({ params }: PageProps) {
     notFound();
   }
 
-  const isOlist = project.slug === "olist-ecommerce-sql-analysis";
+  const isOlist = false;
   const card = modelCard(project);
 
   const outline: { href: string; label: string }[] = [
     { href: "#context", label: "Context" },
     { href: "#problem", label: "Problem" },
-    { href: "#approach", label: "Method" },
     { href: "#data", label: "Data" },
+    { href: "#approach", label: "Method" },
   ];
   if (isOlist) {
     outline.push({ href: "#dataset", label: "Dataset & schema" });
     outline.push({ href: "#queries", label: "SQL queries" });
   }
   outline.push(
-    { href: "#trade-offs", label: "Failures" },
     { href: "#results", label: "Evaluation" },
+    { href: "#trade-offs", label: "Failures" },
     { href: "#limitations", label: "Limitations" },
     { href: "#next-steps", label: "Next steps" },
     { href: "#learnings", label: "What I learned" }
@@ -363,6 +360,32 @@ export default async function ProjectPage({ params }: PageProps) {
           <p className="text-base sm:text-lg text-on-surface-variant leading-relaxed max-w-3xl">
             {project.shortDescription}
           </p>
+          {project.liveDemoUrl || project.githubUrl ? (
+            <div className="mt-6 flex flex-wrap gap-3">
+              {project.liveDemoUrl ? (
+                <a
+                  href={project.liveDemoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-on-surface px-6 py-3 text-sm font-semibold text-surface transition-colors hover:bg-primary hover:text-white"
+                >
+                  Live demo
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              ) : null}
+              {project.githubUrl ? (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-outline px-6 py-3 text-sm font-medium text-on-surface transition-colors hover:border-primary hover:text-primary"
+                >
+                  <GithubIcon className="h-4 w-4" />
+                  Code on GitHub
+                </a>
+              ) : null}
+            </div>
+          ) : null}
         </div>
 
         {project.thumbnailPath ? (
@@ -420,16 +443,16 @@ export default async function ProjectPage({ params }: PageProps) {
               </p>
             </section>
 
+            <section id="data" className="scroll-mt-24">
+              <CaseHeading title="Data" index="02" />
+              <DataSection project={project} />
+            </section>
+
             <section id="approach" className="scroll-mt-24">
               <CaseHeading title="Method" index="03" />
               <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
                 {project.approach}
               </p>
-            </section>
-
-            <section id="data" className="scroll-mt-24">
-              <CaseHeading title="Data" index="02" />
-              <DataSection project={project} />
             </section>
 
             {isOlist && (
@@ -528,16 +551,11 @@ LIMIT 10;`}</code>
               </section>
             )}
 
-            <section id="trade-offs" className="scroll-mt-24">
-              <CaseHeading title="Failures & trade-offs" index="05" />
-              <TradeOffs project={project} />
-            </section>
-
             <section id="results" className="scroll-mt-24">
               <CaseHeading title="Evaluation" index="04" />
               <p className="text-sm text-on-surface-variant leading-relaxed mb-6">
                 {project.slug === "customer-churn-prediction"
-                  ? "Final model on the untouched test set, threshold 0.35."
+                  ? "Final model on the held-out test set, threshold 0.35 chosen on the same set."
                   : "Key metrics from this project."}
               </p>
               <dl className="border-t border-outline-variant/30">
@@ -567,6 +585,11 @@ LIMIT 10;`}</code>
                   <ThresholdSlider />
                 </div>
               ) : null}
+            </section>
+
+            <section id="trade-offs" className="scroll-mt-24">
+              <CaseHeading title="Failures & trade-offs" index="05" />
+              <TradeOffs project={project} />
             </section>
 
             <section id="limitations" className="scroll-mt-24">
