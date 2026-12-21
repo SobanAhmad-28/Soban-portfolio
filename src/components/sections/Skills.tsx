@@ -21,7 +21,33 @@ import {
   Cpu,
 } from "lucide-react";
 import SectionWrapper from "@/components/layout/SectionWrapper";
+import { Marquee } from "@/components/ui/marquee";
 import { GithubIcon } from "@/components/ui/Icons";
+
+// One scrolling ribbon of the tools actually used in the projects —
+// pause on hover. This replaces any static chip grid; the accordion below
+// keeps the Hands-on / Learning detail.
+const MARQUEE_TOOLS: {
+  name: string;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  { name: "Python", icon: Code2 },
+  { name: "Scikit-learn", icon: Brain },
+  { name: "Pandas", icon: Table2 },
+  { name: "NumPy", icon: Sigma },
+  { name: "SQL", icon: Database },
+  { name: "MySQL", icon: Database },
+  { name: "Jupyter Notebook", icon: NotebookPen },
+  { name: "Google Colab", icon: FlaskConical },
+  { name: "Matplotlib", icon: BarChart3 },
+  { name: "Seaborn", icon: LineChart },
+  { name: "Git", icon: GitBranch },
+  { name: "GitHub", icon: GithubIcon },
+  { name: "FastAPI", icon: Zap },
+  { name: "OpenAI", icon: Sparkles },
+  { name: "Gradient Boosting", icon: TrendingUp },
+  { name: "Machine Learning", icon: Cpu },
+];
 
 type Level = "Hands-on" | "Learning";
 
@@ -129,11 +155,7 @@ function SkillBar({ name, level, percent }: SkillItem) {
             level === "Hands-on" ? "text-primary" : "text-on-surface-variant"
           }`}
         >
-          {showPercent
-            ? `${percent}%`
-            : level === "Hands-on"
-              ? "● Hands-on"
-              : "○ Learning"}
+          {showPercent ? `${percent}%` : level === "Hands-on" ? "● Hands-on" : "○ Learning"}
         </span>
       </div>
       {showPercent ? (
@@ -147,34 +169,6 @@ function SkillBar({ name, level, percent }: SkillItem) {
     </div>
   );
 }
-
-const EVIDENCE_ROWS: { title: string; proof: string; level: Level }[] = [
-  {
-    title: "Supervised Learning",
-    proof: "Proof: Credit Wise 95.79% · Churn demo live",
-    level: "Hands-on",
-  },
-  {
-    title: "Unsupervised Learning",
-    proof: "Proof: SmartCart clustering in progress",
-    level: "Hands-on",
-  },
-  {
-    title: "Deep Learning · PyTorch",
-    proof: "Theory done — ANN, CNN, NLP, RNN, LSTM; implementation next",
-    level: "Learning",
-  },
-  {
-    title: "Git & GitHub",
-    proof: "Proof: both project repos are public",
-    level: "Hands-on",
-  },
-  {
-    title: "English Communication",
-    proof: "Learning, practising daily",
-    level: "Learning",
-  },
-];
 
 export default function Skills() {
   const [openId, setOpenId] = useState<string | null>(groups[0].id);
@@ -190,40 +184,21 @@ export default function Skills() {
           What I can <span className="font-serif-accent font-normal">actually</span> do.
         </h2>
         <p className="text-sm text-on-surface-variant mb-8">
-          Every skill with its proof — where I used it.
+          Everything here I have used in a project or am learning now.
         </p>
 
-        <p className="mb-8 font-mono text-xs uppercase leading-[2] tracking-[0.14em] text-on-surface-variant">
-          <span className="font-medium text-on-surface">Python</span> · SQL ·
-          Scikit-learn · Pandas · NumPy · PyTorch · Power BI · Git · GitHub
-        </p>
-
-        <div className="mb-12">
-          {EVIDENCE_ROWS.map((row, i) => (
-            <div
-              key={row.title}
-              className="grid grid-cols-[40px_1fr_auto] items-center gap-3 border-b border-outline-variant py-5 sm:grid-cols-[52px_1fr_auto] sm:gap-4"
-            >
-              <span className="font-mono text-xs text-on-surface-variant">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span>
-                <span className="block text-lg font-medium tracking-tight text-on-surface sm:text-xl">
-                  {row.title}
-                </span>
-                <span className="mt-0.5 block text-[13px] text-on-surface-variant">
-                  {row.proof}
-                </span>
-              </span>
+        <div className="mb-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+          <Marquee pauseOnHover repeat={4} className="[--duration:52s] md:[--duration:36s]">
+            {MARQUEE_TOOLS.map((tool) => (
               <span
-                className={`font-mono text-[11px] uppercase tracking-[0.14em] ${
-                  row.level === "Hands-on" ? "text-primary" : "text-on-surface-variant"
-                }`}
+                key={tool.name}
+                className="flex items-center gap-2 px-4 py-2 border border-outline-variant/40 rounded-full text-sm text-on-surface-variant whitespace-nowrap"
               >
-                {row.level === "Hands-on" ? "● Hands-on" : "○ Learning"}
+                <tool.icon className="h-4 w-4 text-primary" />
+                {tool.name}
               </span>
-            </div>
-          ))}
+            ))}
+          </Marquee>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
