@@ -38,9 +38,10 @@ export default function About() {
   return (
     <SectionWrapper id="about">
       <div className="max-w-[65ch]">
-        <BlurText
+                <p className="font-mono text-xs tracking-widest text-primary mb-3">02 — About</p>
+<BlurText
           tag="h2"
-          text="About"
+          text="Learning by building, in public."
           className="font-display text-3xl sm:text-4xl font-bold text-on-surface mb-6"
         />
         <div className="space-y-4 text-on-surface-variant leading-relaxed text-sm sm:text-base mb-10">

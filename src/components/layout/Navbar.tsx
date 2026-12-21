@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 import { Menu, X, ArrowDown } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 import { cn } from "@/lib/utils";
 import { personalInfo } from "@/data/personal";
 
@@ -196,6 +197,7 @@ export default function Navbar() {
               </a>
             ) : null}
           </div>
+          <ThemeToggle />
           {personalInfo.resumeFileName ? (
             <a
               href={`/${personalInfo.resumeFileName}`}

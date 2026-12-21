@@ -7,19 +7,36 @@
    Display is Archivo (grotesque, UI UX Pro Max #44 Minimalist Portfolio),
    body Manrope, labels IBM Plex Mono (Developer Mono). */
 :root {
-  --surface: #0a0a0a;
-  --surface-container-lowest: #121212;
-  --surface-container-low: #1a1a1a;
-  --surface-container: #222222;
-  --on-surface: #f4f4f0;
-  --on-surface-variant: #a1a1aa;
-  --outline: #525252;
-  --outline-variant: #262626;
-  --outline-strong: #737373;
-  --primary: #bfff00;
-  --primary-container: #1e2a00;
-  --primary-light: #141a00;
-  --accent-hover: #d9ff66;
+  --surface: #111110;
+  --surface-container-lowest: #1a1a18;
+  --surface-container-low: #22221f;
+  --surface-container: #2b2b27;
+  --on-surface: #f5f2ec;
+  --on-surface-variant: #b8b3a8;
+  --outline: #55524a;
+  --outline-variant: #2a2a28;
+  --outline-strong: #7a766c;
+  --primary: #ff4d3d;
+  --primary-container: #3a1712;
+  --primary-light: #2a120e;
+  --accent-hover: #ff6f61;
+}
+
+
+[data-theme="light"] {
+  --surface: #faf8f4;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f3efe7;
+  --surface-container: #ece7dc;
+  --on-surface: #161513;
+  --on-surface-variant: #5c574d;
+  --outline: #a39c8e;
+  --outline-variant: #e6e1d8;
+  --outline-strong: #7a7466;
+  --primary: #e83a2a;
+  --primary-container: #ffe3de;
+  --primary-light: #fff0ed;
+  --accent-hover: #ff4d3d;
 }
 
 @theme inline {
@@ -182,7 +199,7 @@ body {
   }
   /* The one accent that survives print: lime button fills, exact colour. */
   .bg-primary {
-    background: #bfff00 !important;
+    background: #ff4d3d !important;
     print-color-adjust: exact;
   }
   a[href^="http"]::after {

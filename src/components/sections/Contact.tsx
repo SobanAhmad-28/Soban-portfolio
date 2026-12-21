@@ -138,9 +138,10 @@ export default function Contact() {
   return (
     <SectionWrapper id="contact" className="pb-24">
       <div className="mb-10">
-        <BlurText
+                <p className="font-mono text-xs tracking-widest text-primary mb-3">06 — Contact</p>
+<BlurText
           tag="h2"
-          text="Get in touch"
+          text="Start with one mail."
           className="font-display text-3xl sm:text-4xl font-bold text-on-surface"
         />
       </div>

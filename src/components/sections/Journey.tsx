@@ -13,9 +13,10 @@ export default function Journey() {
   return (
     <SectionWrapper id="experience">
       <div className="max-w-3xl">
-        <BlurText
+                <p className="font-mono text-xs tracking-widest text-primary mb-3">04 — Experience</p>
+<BlurText
           tag="h2"
-          text="Experience"
+          text="From first dataset to a live demo."
           className="font-display text-3xl sm:text-4xl font-bold text-on-surface mb-2"
         />
         <p className="text-sm text-on-surface-variant mb-4">

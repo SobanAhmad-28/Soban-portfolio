@@ -164,9 +164,10 @@ export default function Projects() {
   return (
     // The section id lives on the SectionWrapper in page.tsx now.
     <div>
-      <BlurText
+            <p className="font-mono text-xs tracking-widest text-primary mb-3">01 — Portfolio</p>
+<BlurText
         tag="h2"
-        text="Selected work"
+        text="Models that hold up on unseen data."
         className="font-display text-3xl sm:text-4xl font-bold text-on-surface mb-2"
       />
       <p className="text-sm text-on-surface-variant mb-10">
@@ -178,9 +179,9 @@ export default function Projects() {
           <RevealCell className="md:col-span-2">
             <MagicCard
               className="rounded-xl h-full"
-              gradientColor="rgba(191, 255, 0, 0.10)"
-              gradientFrom="#bfff00"
-              gradientTo="#d9ff66"
+              gradientColor="rgba(255, 77, 61, 0.10)"
+              gradientFrom="#ff4d3d"
+              gradientTo="#ff8a7a"
               gradientSize={220}
             >
               <article className="p-5 sm:p-6">
@@ -251,9 +252,9 @@ export default function Projects() {
           <RevealCell>
             <MagicCard
               className="rounded-xl h-full"
-              gradientColor="rgba(191, 255, 0, 0.10)"
-              gradientFrom="#bfff00"
-              gradientTo="#d9ff66"
+              gradientColor="rgba(255, 77, 61, 0.10)"
+              gradientFrom="#ff4d3d"
+              gradientTo="#ff8a7a"
               gradientSize={220}
             >
               <article className="group p-5 sm:p-6">
@@ -311,9 +312,9 @@ export default function Projects() {
           <RevealCell>
             <MagicCard
               className="rounded-xl h-full"
-              gradientColor="rgba(191, 255, 0, 0.10)"
-              gradientFrom="#bfff00"
-              gradientTo="#d9ff66"
+              gradientColor="rgba(255, 77, 61, 0.10)"
+              gradientFrom="#ff4d3d"
+              gradientTo="#ff8a7a"
               gradientSize={220}
             >
               <article className="group p-5 sm:p-6">

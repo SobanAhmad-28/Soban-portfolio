@@ -18,7 +18,7 @@ export default function CursorSpotlight() {
   const y = useMotionValue(-600);
   const springX = useSpring(x, { stiffness: 120, damping: 18, mass: 0.4 });
   const springY = useSpring(y, { stiffness: 120, damping: 18, mass: 0.4 });
-  const background = useMotionTemplate`radial-gradient(480px circle at ${springX}px ${springY}px, rgba(191, 255, 0, 0.08), transparent 70%)`;
+  const background = useMotionTemplate`radial-gradient(480px circle at ${springX}px ${springY}px, rgba(255, 77, 61, 0.08), transparent 70%)`;
 
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)").matches;

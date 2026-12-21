@@ -103,8 +103,15 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${archivo.variable} ${manrope.variable} ${ibmPlexMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('soban-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

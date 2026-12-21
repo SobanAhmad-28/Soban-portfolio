@@ -38,7 +38,7 @@ export default function DotName() {
           50% { opacity: 0.25; }
         }
         .dot-lime { animation: dot-twinkle 2.6s ease-in-out infinite; }
-        .group:hover .dot-lime { filter: drop-shadow(0 0 6px rgba(191,255,0,0.9)); }
+        .group:hover .dot-lime { filter: drop-shadow(0 0 6px rgba(255,77,61,0.9)); }
         @media (prefers-reduced-motion: reduce) {
           .dot-lime { animation: none; }
         }
@@ -58,14 +58,14 @@ export default function DotName() {
                 cx={cx}
                 cy={cy}
                 r={8}
-                fill={lime ? "#bfff00" : "#f4f4f0"}
+                fill={lime ? "#ff4d3d" : "#f4f4f0"}
                 className={lime ? "dot-lime" : undefined}
                 style={lime ? { animationDelay: `${((x * 7 + y * 13) % 26) / 10}s` } : undefined}
               />
             );
           })
         )}
-        <rect x={COLS * cell + 4} y={6 * cell + 2} width={18} height={18} fill="#bfff00" />
+        <rect x={COLS * cell + 4} y={6 * cell + 2} width={18} height={18} fill="#ff4d3d" />
       </svg>
     </div>
   );

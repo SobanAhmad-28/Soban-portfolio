@@ -30,9 +30,10 @@ export default function Education() {
   return (
     <SectionWrapper id="education">
       <div className="max-w-4xl">
-        <BlurText
+                <p className="font-mono text-xs tracking-widest text-primary mb-3">05 — Education</p>
+<BlurText
           tag="h2"
-          text="Education"
+          text="College degree, batch-built skills."
           className="font-display text-3xl sm:text-4xl font-bold text-on-surface mb-10"
         />
 
