@@ -34,7 +34,7 @@ export default function Hero() {
   const contactButton = (
     <a
       href="#contact"
-      className="flex min-h-12 items-center gap-2 rounded-full bg-on-surface px-7 py-3.5 text-[15px] font-semibold text-surface transition-opacity duration-200 hover:opacity-90 active:scale-[0.98]"
+      className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-on-surface px-7 py-3.5 sm:flex-none text-[15px] font-semibold text-surface transition-opacity duration-200 hover:opacity-90 active:scale-[0.98]"
     >
       <span>Contact</span>
       <ArrowRight className="h-4 w-4" />
@@ -44,6 +44,10 @@ export default function Hero() {
   return (
     <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-[minmax(0,1fr)_340px] md:gap-16">
       <div className="min-w-0">
+        <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-outline-variant px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-on-surface-variant">
+          <span className="h-[7px] w-[7px] rounded-full bg-primary" aria-hidden="true" />
+          Open to ML internships
+        </span>
         <p className="mb-6 flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-on-surface-variant">
           <span className="inline-block h-2 w-2 shrink-0 bg-primary" aria-hidden="true" />
           Machine Learning · Data Science · Bhopal
@@ -74,9 +78,12 @@ export default function Hero() {
           B.Tech CSE student at{" "}
           <span className="font-medium text-on-surface">Bhabha University, Bhopal</span>,
           currently a Machine Learning Intern at{" "}
-          <span className="font-medium text-on-surface">SaiKet</span>. I like the
-          unglamorous half of machine learning — cleaning messy data — and the part
-          where a model has to hold up on cases it has never seen.
+          <span className="font-medium text-on-surface">SaiKet</span>.
+          <span className="hidden sm:inline">
+            {" "}
+            I like the unglamorous half of machine learning — cleaning messy data —
+            and the part where a model has to hold up on cases it has never seen.
+          </span>
         </p>
 
         <p className="mt-6 flex items-start gap-3 text-sm text-on-surface-variant sm:items-center">
@@ -98,7 +105,7 @@ export default function Hero() {
               href={`/${personalInfo.resumeFileName}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-12 items-center gap-2 rounded-full border border-outline px-6 py-3.5 text-[15px] font-medium text-on-surface transition-[border-color,color] duration-200 hover:border-primary hover:text-primary active:scale-[0.98]"
+              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-outline px-6 py-3.5 sm:flex-none text-[15px] font-medium text-on-surface transition-[border-color,color] duration-200 hover:border-primary hover:text-primary active:scale-[0.98]"
             >
               <span>Resume</span>
               <ArrowDown className="h-4 w-4" />
@@ -158,7 +165,7 @@ export default function Hero() {
             priority
             fetchPriority="high"
             sizes="(max-width: 768px) 340px, 340px"
-            className="h-[420px] w-full rounded-[18px] border border-outline-variant object-cover object-top sm:h-[440px]"
+            className="h-[330px] w-full rounded-[18px] border border-outline-variant object-cover object-top sm:h-[440px]"
           />
           <div className="mt-3.5 flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.1em] text-on-surface-variant">
             <span>Bhopal, India</span>

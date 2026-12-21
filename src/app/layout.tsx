@@ -5,7 +5,6 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/ui/SmoothScroll";
-import Preloader from "@/components/ui/preloader";
 import CursorSpotlight from "@/components/ui/cursor-spotlight";
 import { personalInfo } from "@/data/personal";
 import "./globals.css";
@@ -49,7 +48,7 @@ export const metadata: Metadata = {
     template: "%s | Soban Ahmad",
   },
   description:
-    "Soban Ahmad — B.Tech CSE student in Bhopal and ML Intern at SaiKet. Loan approval, churn prediction and SQL e-commerce projects with measured results.",
+    "Soban Ahmad — B.Tech CSE student in Bhopal and ML Intern at SaiKet. Customer churn prediction with a live demo, loan approval model and clustering project, with measured results.",
   keywords: [
     "portfolio",
     "computer science",
@@ -128,7 +127,6 @@ export default function RootLayout({
         />
         <div className="grain-overlay" aria-hidden="true" />
         <CursorSpotlight />
-        <Preloader />
         <SmoothScroll />
         <a
           href="#home"
