@@ -3,25 +3,25 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { MapPin, GraduationCap, Mail, ArrowDown } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { personalInfo } from "@/data/personal";
-import SplitText from "@/components/ui/split-text";
-import GlowFrame from "@/components/ui/glow-frame";
 import TextRotate from "@/components/ui/text-rotate";
 import { Magnetic } from "@/components/ui/magnetic";
 
-// Standalone hero: photo on the left, intro on the right. The projects
-// used to sit directly beside the photo in a sticky two-column index and
-// read as unorganised, so the hero now stands on its own and Selected
-// work is a full-width section below it. No card, no badge pill.
-// The name reveal (React Bits SplitText) waits for the preloader to lift,
-// so there is no hard cut; reduced motion renders the name statically.
+// Hero v6 (approved preview): two-line name with a serif-italic second
+// line, proof strip with Soban's real numbers, clean photo frame with
+// caption. Text is his own; only the style changed.
 const ROLES = ["Machine Learning Intern", "CS Student", "Data Science Learner"];
+
+const PROOF = [
+  { big: "77.64", suffix: "%", label: "Churn model accuracy" },
+  { big: "95.79", suffix: "%", label: "Loan model accuracy" },
+  { big: "01", suffix: ".", label: "ML internship" },
+  { big: "2029", suffix: "", label: "B.Tech CSE, expected" },
+];
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
-  const [heroReady, setHeroReady] = useState(false);
   const [finePointer, setFinePointer] = useState(false);
 
   useEffect(() => {
@@ -29,143 +29,147 @@ export default function Hero() {
       window.matchMedia("(pointer: fine)").matches &&
         !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     );
-
-    let alreadyShown = false;
-    try {
-      alreadyShown = sessionStorage.getItem("soban-preloader-shown") === "1";
-    } catch {
-      alreadyShown = false;
-    }
-    if (alreadyShown) {
-      setHeroReady(true);
-      return;
-    }
-    const onDone = () => setHeroReady(true);
-    window.addEventListener("preloader-done", onDone);
-    const fallback = setTimeout(() => setHeroReady(true), 3500);
-    return () => {
-      window.removeEventListener("preloader-done", onDone);
-      clearTimeout(fallback);
-    };
   }, []);
 
   const contactButton = (
     <a
       href="#contact"
-      className="bg-on-surface text-surface hover:opacity-90 transition-opacity duration-200 px-5 sm:px-6 py-3 min-h-12 rounded-full text-sm font-semibold flex items-center gap-2 active:scale-[0.98]"
+      className="flex min-h-12 items-center gap-2 rounded-full bg-on-surface px-7 py-3.5 text-[15px] font-semibold text-surface transition-opacity duration-200 hover:opacity-90 active:scale-[0.98]"
     >
-      <Mail className="h-4 w-4" />
       <span>Contact</span>
+      <ArrowRight className="h-4 w-4" />
     </a>
   );
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[1fr_300px] gap-8 md:gap-14 items-start">
+    <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-[minmax(0,1fr)_340px] md:gap-16">
+      <div className="min-w-0">
+        <p className="mb-6 flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-on-surface-variant">
+          <span className="inline-block h-2 w-2 shrink-0 bg-primary" aria-hidden="true" />
+          Machine Learning · Data Science · Bhopal
+        </p>
+
+        <h1 className="font-display text-[clamp(3.5rem,11vw,6.5rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-on-surface">
+          Soban
+          <br />
+          <span className="font-serif-accent font-normal tracking-[-0.02em]">Ahmad</span>
+          <span className="text-primary">.</span>
+        </h1>
+
+        <p className="mt-7 flex flex-wrap items-baseline gap-x-2.5 text-xl text-on-surface-variant sm:text-2xl">
+          <span>Currently —</span>
+          {reduceMotion ? (
+            <span className="font-semibold text-primary">Machine Learning Intern</span>
+          ) : (
+            <TextRotate
+              texts={ROLES}
+              rotationInterval={3500}
+              mainClassName="font-semibold text-primary whitespace-nowrap"
+              animatePresenceMode="popLayout"
+            />
+          )}
+        </p>
+
+        <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-on-surface-variant sm:text-lg">
+          B.Tech CSE student at{" "}
+          <span className="font-medium text-on-surface">Bhabha University, Bhopal</span>,
+          currently a Machine Learning Intern at{" "}
+          <span className="font-medium text-on-surface">SaiKet</span>. I like the
+          unglamorous half of machine learning — cleaning messy data — and the part
+          where a model has to hold up on cases it has never seen.
+        </p>
+
+        <p className="mt-6 flex items-start gap-3 text-sm text-on-surface-variant sm:items-center">
+          <span className="relative mt-1.5 flex h-2 w-2 shrink-0 sm:mt-0">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:animate-none" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+          </span>
+          <span>
+            <span className="font-medium text-on-surface">Now</span> — churn model final
+            with a live demo; deep learning theory done, implementation next with
+            PyTorch.
+          </span>
+        </p>
+
+        <div className="mt-9 flex flex-wrap items-center gap-3.5">
+          {finePointer ? <Magnetic>{contactButton}</Magnetic> : contactButton}
+          {personalInfo.resumeFileName ? (
+            <a
+              href={`/${personalInfo.resumeFileName}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-12 items-center gap-2 rounded-full border border-outline px-6 py-3.5 text-[15px] font-medium text-on-surface transition-[border-color,color] duration-200 hover:border-primary hover:text-primary active:scale-[0.98]"
+            >
+              <span>Resume</span>
+              <ArrowDown className="h-4 w-4" />
+            </a>
+          ) : null}
+          <span className="ml-1 flex items-center gap-5 font-mono text-xs uppercase tracking-[0.08em]">
+            {personalInfo.githubUrl ? (
+              <a
+                href={personalInfo.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-1 py-2 text-on-surface-variant transition-colors hover:text-primary"
+              >
+                GitHub
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            ) : null}
+            {personalInfo.linkedinUrl ? (
+              <a
+                href={personalInfo.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-1 py-2 text-on-surface-variant transition-colors hover:text-primary"
+              >
+                LinkedIn
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            ) : null}
+          </span>
+        </div>
+
+        <div className="mt-12 grid grid-cols-2 border-y border-outline-variant lg:grid-cols-4">
+          {PROOF.map((item, i) => (
+            <div
+              key={item.label}
+              className={`px-5 py-5 ${i > 0 ? "border-l border-outline-variant" : ""} ${
+                i === 2 ? "max-lg:border-l-0 max-lg:border-t max-lg:border-outline-variant" : ""
+              } ${i === 3 ? "max-lg:border-t max-lg:border-outline-variant" : ""}`}
+            >
+              <p className="font-display text-3xl font-semibold tracking-tight text-on-surface">
+                {item.big}
+                <span className="text-primary">{item.suffix}</span>
+              </p>
+              <p className="mt-1 text-[13px] text-on-surface-variant">{item.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {personalInfo.avatarPath ? (
-        <GlowFrame className="md:order-2 max-w-[240px] sm:max-w-[300px] mx-auto md:mx-0 md:ml-auto w-full">
+        <div className="mx-auto w-full max-w-[340px] md:mx-0">
           <Image
             src={personalInfo.avatarPath}
             alt={`${personalInfo.firstName} ${personalInfo.lastName}`}
-            width={600}
-            height={900}
+            width={680}
+            height={880}
             priority
             fetchPriority="high"
-            sizes="(max-width: 768px) 240px, 300px"
-            className="w-full h-[300px] sm:h-[380px] object-cover object-top"
+            sizes="(max-width: 768px) 340px, 340px"
+            className="h-[420px] w-full rounded-[18px] border border-outline-variant object-cover object-top sm:h-[440px]"
           />
-        </GlowFrame>
+          <div className="mt-3.5 flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.1em] text-on-surface-variant">
+            <span>Bhopal, India</span>
+            <span className="font-medium text-primary">● Open to ML internships</span>
+          </div>
+          <div className="mt-5 border-t border-outline-variant pt-4 text-sm leading-relaxed text-on-surface-variant">
+            <p className="font-medium text-on-surface">{personalInfo.degree}</p>
+            <p>Bhabha University · Expected 2029</p>
+          </div>
+        </div>
       ) : null}
-
-      <div>
-      <p className="font-mono text-xs tracking-[0.2em] text-on-surface-variant mb-4 flex items-center gap-2.5"><span className="inline-block h-2 w-2 bg-primary" aria-hidden="true" />MACHINE LEARNING · DATA SCIENCE · BHOPAL</p>
-      <h1 className="font-display text-[clamp(3rem,10vw,6rem)] font-semibold tracking-[-0.03em] text-on-surface leading-[1.0] mb-6">
-        Soban Ahmad<span className="text-primary">.</span>
-      </h1>
-
-      <p className="mb-6 flex flex-wrap items-baseline gap-x-2.5 text-xl sm:text-2xl text-on-surface-variant">
-        <span>Currently —</span>
-        {reduceMotion ? (
-          <span className="font-semibold text-primary">Machine Learning Intern</span>
-        ) : (
-          <TextRotate
-            texts={ROLES}
-            rotationInterval={3500}
-            mainClassName="font-semibold text-primary whitespace-nowrap"
-            animatePresenceMode="popLayout"
-          />
-        )}
-      </p>
-
-      <p className="text-lg text-on-surface-variant leading-relaxed mb-4 max-w-[46ch]">
-        B.Tech CSE student at Bhabha University, Bhopal, currently a Machine
-        Learning Intern at SaiKet.
-      </p>
-
-      <p className="text-base text-on-surface-variant leading-relaxed mb-6 max-w-[46ch]">
-        I like the unglamorous half of machine learning — cleaning messy data
-        — and the part where a model has to hold up on cases it has never seen.
-      </p>
-
-      <p className="font-mono text-xs text-primary mb-8">
-        Now — churn model final with a live demo; deep learning theory done (ANN, CNN, NLP, RNN, LSTM), implementation next with PyTorch.
-      </p>
-
-      <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-8">
-        {finePointer ? (
-          <Magnetic>{contactButton}</Magnetic>
-        ) : (
-          contactButton
-        )}
-        {personalInfo.resumeFileName ? (
-          <a
-            href={`/${personalInfo.resumeFileName}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border border-outline-variant hover:border-primary text-on-surface hover:text-primary px-3.5 sm:px-5 py-2.5 min-h-11 rounded-lg text-sm font-medium transition-[border-color,color] duration-200 flex items-center gap-2 active:scale-[0.98]"
-          >
-            <span>Resume</span>
-            <ArrowDown className="h-4 w-4" />
-          </a>
-        ) : null}
-        {personalInfo.githubUrl ? (
-          <a
-            href={personalInfo.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2.5 min-h-11 min-w-11 inline-flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors rounded-lg border border-outline-variant hover:border-primary"
-            title="GitHub Profile"
-          >
-            <GithubIcon className="h-4 w-4" />
-          </a>
-        ) : null}
-        {personalInfo.linkedinUrl ? (
-          <a
-            href={personalInfo.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2.5 min-h-11 min-w-11 inline-flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors rounded-lg border border-outline-variant hover:border-primary"
-            title="LinkedIn Profile"
-          >
-            <LinkedinIcon className="h-4 w-4" />
-          </a>
-        ) : null}
-      </div>
-
-      <div className="space-y-2 text-sm text-on-surface-variant border-t border-outline-variant/30 pt-5">
-        <p className="flex items-center gap-2">
-          <MapPin className="h-4 w-4 text-primary shrink-0" />
-          {personalInfo.location}
-        </p>
-        <p className="flex items-center gap-2">
-          <GraduationCap className="h-4 w-4 text-primary shrink-0" />
-          <span>
-            {personalInfo.degree}{" "}
-            <span className="whitespace-nowrap">(Expected 2029)</span>
-          </span>
-        </p>
-        <p className="text-primary">Open to ML internships</p>
-      </div>
-      </div>
     </div>
   );
 }
