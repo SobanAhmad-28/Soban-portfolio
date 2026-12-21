@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { projects, type Project } from "@/data/projects";
-import { ArrowLeft, ExternalLink, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ExternalLink, Table, CheckCircle2 } from "lucide-react";
 import { GithubIcon } from "@/components/ui/Icons";
 import LetterSwapForward from "@/components/ui/letter-swap";
 import NumberTicker from "@/components/ui/NumberTicker";
@@ -60,15 +60,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-function CaseHeading({ title }: { title: string }) {
+function CaseHeading({ title, index }: { title: string; index?: string }) {
   return (
-    <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+    <h2 className="mb-4 flex items-baseline gap-3 font-display text-2xl font-semibold tracking-tight text-on-surface">
+      {index ? (
+        <span className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-primary">
+          {index} ·
+        </span>
+      ) : null}
       {title}
     </h2>
   );
 }
 
-// Splits a finding like "95.79%" into a number plus the
+// Splits a finding like "95.79%" or "987,765.37" into a number plus the
 // text around it, so the number can tick up when scrolled into view.
 function parseMetric(value: string) {
   const match = value.match(/^~?\s*([\d,]+(?:\.\d+)?)(.*)$/);
@@ -110,16 +115,16 @@ function modelCard(project: Project) {
   if (project.slug === "customer-churn-prediction") {
     return [
       { label: "Dataset", value: "Telco customers, 7,043 rows" },
-      { label: "Model", value: "Tuned Logistic Regression (final)" },
-      { label: "Headline result", value: "77.64% accuracy, 71.39% churn recall at threshold 0.35" },
-      { label: "Status", value: "Final model ready — live Streamlit demo" },
+      { label: "Model", value: "Tuned Logistic Regression, threshold 0.35" },
+      { label: "Headline result", value: "77.64% accuracy · 71.39% churn recall · ROC-AUC 0.8449" },
+      { label: "Status", value: "Completed — live demo" },
     ];
   }
   return [
-    { label: "Dataset", value: "Customer income, spending and purchase behaviour" },
-    { label: "Model", value: "K-Means clustering — choosing K with Elbow Method and Silhouette Score" },
-    { label: "Headline result", value: "None yet — currently building" },
-    { label: "Status", value: "In progress" },
+    { label: "Dataset", value: "Brazilian Olist e-commerce" },
+    { label: "Model", value: "SQL analysis in MySQL Workbench" },
+    { label: "Headline result", value: "Health & Beauty leading category, 1,233,131.72" },
+    { label: "Status", value: "Completed" },
   ];
 }
 
@@ -145,16 +150,14 @@ function TradeOffs({ project }: { project: Project }) {
     return (
       <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
         <p>
-          Four models were compared with cross-validation and tuned with
-          GridSearchCV. The tuned Logistic Regression was picked as the final
-          model for its accuracy, precision and clean interpretability, even
-          though Gradient Boosting had a marginally higher ROC-AUC.
+          Several models were compared on the same untouched test set.
+          Tuned Logistic Regression was kept as the final model, and the
+          decision threshold was lowered from 0.50 to 0.35 so more leavers
+          are caught — recall was ranked above accuracy.
         </p>
         <p>
-          The operating threshold is 0.35 instead of the default 0.50,
-          because missing a customer who is about to churn costs more than a
-          false alarm. That lifts churn recall to 71.39% at the price of
-          lower precision — a deliberate trade-off, reported as it is.
+          The trade-off is visible in the numbers: precision 56.21% against
+          churn recall 71.39%. That is deliberate, not a mistake.
         </p>
       </div>
     );
@@ -162,16 +165,15 @@ function TradeOffs({ project }: { project: Project }) {
   return (
     <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
       <p>
-        The main decision in this project is choosing K: too few clusters
-        merge different customers together, too many split them into groups
-        too small to act on. That is why K is being chosen with the Elbow
-        Method and checked with Silhouette Score instead of being picked by
-        eye.
+        The analysis is descriptive: it answers what happened in the data —
+        which months peaked, which categories led, which sellers
+        concentrated — not what will happen next. No forecast or
+        recommendation model was built on top of it.
       </p>
       <p>
-        This project is in progress, so there are no measured results yet —
-        no clusters, segments or scores are claimed here until the model is
-        built and evaluated.
+        Every figure here comes only from delivered orders. Cancelled and
+        pending orders were excluded on purpose, so the sales numbers describe
+        confirmed transactions, not intent.
       </p>
     </div>
   );
@@ -193,10 +195,8 @@ function DataSection({ project }: { project: Project }) {
     return (
       <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
         <p>
-          The Telco customer dataset — 7,043 rows, 26.54% churn — split
-          80/20 stratified, with preprocessing inside a leak-free
-          ColumnTransformer pipeline and final scores measured once on the
-          untouched test set.
+          The Telco customer dataset — 7,043 rows — worked through in
+          notebooks 00–06, from EDA and cleaning to training and evaluation.
         </p>
       </div>
     );
@@ -204,9 +204,9 @@ function DataSection({ project }: { project: Project }) {
   return (
     <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
       <p>
-        Customer data grouped by income, spending and purchase behaviour.
-        The dataset details and final segment definitions will be documented
-        here once the project is built.
+        The Brazilian Olist e-commerce database: 112,650 order items across
+        five tables — orders, order items, products, sellers and reviews.
+        Only delivered orders were counted.
       </p>
     </div>
   );
@@ -236,15 +236,13 @@ function LimitationsSection({ project }: { project: Project }) {
     return (
       <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
         <p>
-          The dataset is observational, so the churn drivers are
-          associations, not proof of causation, and performance may vary on
-          new customers or other providers.
+          Old data from one company. Customers who leave without warning
+          signs are missed, and a single snapshot cannot show change over
+          time.
         </p>
         <p>
-          At the 0.35 threshold, precision is 56.21% — catching more
-          churners means more false alarms. Retention campaign costs and
-          customer lifetime value were not in the dataset, so the threshold
-          is a modelling choice, not a measured business optimum.
+          Real use would need rechecking on fresh data and costing the
+          threshold trade-off before acting on a prediction.
         </p>
       </div>
     );
@@ -252,13 +250,14 @@ function LimitationsSection({ project }: { project: Project }) {
   return (
     <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
       <p>
-        In progress: no clusters, metrics or segments have been produced
-        yet, so nothing on this page is a measured result.
+        The analysis is descriptive: it shows what happened, not what will
+        happen next. No forecast or recommendation model was built on top
+        of it.
       </p>
       <p>
-        K-Means groups customers by distance, so feature scaling and the
-        choice of K will shape the segments. Both need checking before any
-        segment is treated as real.
+        Only delivered orders were counted; cancelled and pending orders
+        were excluded, so the sales figures describe confirmed transactions,
+        not intent.
       </p>
     </div>
   );
@@ -284,13 +283,11 @@ function NextStepsSection({ project }: { project: Project }) {
     return (
       <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
         <p>
-          Try the live Streamlit demo, or read the full notebook and report
-          in the GitHub repository.
+          Add a cost-based threshold check: what a false alarm costs
+          against what a saved customer is worth.
         </p>
         <p>
-          A natural extension is testing the threshold against real
-          retention costs, so the recall–precision trade-off can be priced
-          instead of assumed.
+          Recheck the model on fresher data before trusting it further.
         </p>
       </div>
     );
@@ -298,12 +295,12 @@ function NextStepsSection({ project }: { project: Project }) {
   return (
     <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
       <p>
-        Finish building the clustering pipeline: choose K with the Elbow
-        Method and Silhouette Score, then interpret the customer segments.
+        Extend the analysis to cancelled and pending orders, to see how
+        much demand never became a sale.
       </p>
       <p>
-        Publish the code and the measured results here once the project is
-        complete.
+        Turn the top findings into a small dashboard so the numbers are
+        checkable without running SQL.
       </p>
     </div>
   );
@@ -317,29 +314,25 @@ export default async function ProjectPage({ params }: PageProps) {
     notFound();
   }
 
+  const isOlist = project.slug === "olist-ecommerce-sql-analysis";
   const card = modelCard(project);
 
   const outline: { href: string; label: string }[] = [
     { href: "#context", label: "Context" },
     { href: "#problem", label: "Problem" },
-    { href: "#approach", label: "Approach" },
+    { href: "#approach", label: "Method" },
     { href: "#data", label: "Data" },
   ];
+  if (isOlist) {
+    outline.push({ href: "#dataset", label: "Dataset & schema" });
+    outline.push({ href: "#queries", label: "SQL queries" });
+  }
   outline.push(
-    { href: "#trade-offs", label: "Trade-offs" },
-    {
-      href: "#results",
-      label: project.keyFindings?.length ? "Measured result" : "Results",
-    },
+    { href: "#trade-offs", label: "Failures" },
+    { href: "#results", label: "Evaluation" },
     { href: "#limitations", label: "Limitations" },
     { href: "#next-steps", label: "Next steps" },
-    {
-      href: "#learnings",
-      label:
-        project.status === "in-progress"
-          ? "What I am building"
-          : "What I learned",
-    }
+    { href: "#learnings", label: "What I learned" }
   );
   if (project.githubUrl) {
     outline.push({ href: "#repository", label: "Repository" });
@@ -420,41 +413,131 @@ export default async function ProjectPage({ params }: PageProps) {
             </section>
 
             <section id="problem" className="scroll-mt-24">
-              <CaseHeading title="Problem" />
+              <CaseHeading title="Problem" index="01" />
               <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
                 {project.problem}
               </p>
             </section>
 
             <section id="approach" className="scroll-mt-24">
-              <CaseHeading title="Approach" />
+              <CaseHeading title="Method" index="03" />
               <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
                 {project.approach}
               </p>
             </section>
 
             <section id="data" className="scroll-mt-24">
-              <CaseHeading title="Data" />
+              <CaseHeading title="Data" index="02" />
               <DataSection project={project} />
             </section>
 
+            {isOlist && (
+              <section id="dataset" className="scroll-mt-24">
+                <CaseHeading title="Dataset & schema" />
+                <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed mb-6">
+                  Five core tables from the Brazilian Olist database, joined on
+                  order, product, seller and review keys.
+                </p>
+                <div className="border border-outline-variant/40 overflow-hidden">
+                  <div className="px-4 py-2.5 border-b border-outline-variant/30 flex items-center gap-2 font-mono text-xs text-on-surface">
+                    <Table className="h-4 w-4 text-primary" />
+                    Relational tables analysed
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse font-mono text-xs">
+                      <thead>
+                        <tr className="border-b border-outline-variant/30 text-on-surface-variant">
+                          <th className="py-2.5 px-4 font-medium">Table</th>
+                          <th className="py-2.5 px-4 font-medium">Key identifiers</th>
+                          <th className="py-2.5 px-4 font-medium">What it answers</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-outline-variant/20 text-on-surface-variant">
+                        <tr>
+                          <td className="py-2.5 px-4 font-medium text-primary">orders</td>
+                          <td className="py-2.5 px-4">order_id, customer_id</td>
+                          <td className="py-2.5 px-4">Delivered-order filtering and timestamps</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 px-4 font-medium text-primary">order_items</td>
+                          <td className="py-2.5 px-4">order_id, product_id, seller_id</td>
+                          <td className="py-2.5 px-4">Item prices, freight values, line metrics</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 px-4 font-medium text-primary">products</td>
+                          <td className="py-2.5 px-4">product_id</td>
+                          <td className="py-2.5 px-4">Category classification and rankings</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 px-4 font-medium text-primary">sellers</td>
+                          <td className="py-2.5 px-4">seller_id, seller_city, seller_state</td>
+                          <td className="py-2.5 px-4">Seller revenue and concentration</td>
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 px-4 font-medium text-primary">order_reviews</td>
+                          <td className="py-2.5 px-4">review_id, order_id</td>
+                          <td className="py-2.5 px-4">Review scores, 1–5</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {isOlist && (
+              <section id="queries" className="scroll-mt-24">
+                <CaseHeading title="SQL queries" />
+                <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed mb-6">
+                  Monthly sales were counted only from delivered orders, using
+                  joins across orders, items, products, sellers and reviews,
+                  grouped by month and ranked by revenue.
+                </p>
+                <div className="bg-surface-container-low border border-outline-variant/40 overflow-hidden">
+                  <div className="px-4 py-2 border-b border-outline-variant/30 font-mono text-xs text-on-surface-variant">
+                    monthly_sales_and_categories.sql — MySQL · MySQL Workbench
+                  </div>
+                  <pre className="p-4 font-mono text-xs leading-relaxed overflow-x-auto text-on-surface-variant">
+                    <code>{`-- 1. Monthly delivered-order product sales
+SELECT
+    DATE_FORMAT(o.order_delivered_customer_date, '%Y-%m') AS sales_month,
+    ROUND(SUM(oi.price), 2) AS total_product_sales,
+    COUNT(DISTINCT o.order_id) AS total_delivered_orders
+FROM orders o
+JOIN order_items oi ON o.order_id = oi.order_id
+WHERE o.order_status = 'delivered'
+  AND o.order_delivered_customer_date IS NOT NULL
+GROUP BY sales_month
+ORDER BY total_product_sales DESC;
+
+-- 2. Top product categories by revenue
+SELECT
+    p.product_category_name,
+    ROUND(SUM(oi.price), 2) AS total_category_sales,
+    COUNT(oi.order_item_id) AS items_sold
+FROM order_items oi
+JOIN products p ON oi.product_id = p.product_id
+JOIN orders o ON oi.order_id = o.order_id
+WHERE o.order_status = 'delivered'
+GROUP BY p.product_category_name
+ORDER BY total_category_sales DESC
+LIMIT 10;`}</code>
+                  </pre>
+                </div>
+              </section>
+            )}
+
             <section id="trade-offs" className="scroll-mt-24">
-              <CaseHeading title="Trade-offs" />
+              <CaseHeading title="Failures & trade-offs" index="05" />
               <TradeOffs project={project} />
             </section>
 
             <section id="results" className="scroll-mt-24">
-              <CaseHeading
-                title={
-                  project.keyFindings?.length ? "Measured result" : "Results"
-                }
-              />
+              <CaseHeading title="Evaluation" index="04" />
               <p className="text-sm text-on-surface-variant leading-relaxed mb-6">
                 {project.slug === "customer-churn-prediction"
-                  ? "Final model — tuned Logistic Regression at the selected 0.35 operating threshold, measured on the untouched test set."
-                  : project.keyFindings?.length
-                    ? "Key metrics from this project."
-                    : "No results yet — this project is currently being built. Metrics will be added only after the model is built and evaluated."}
+                  ? "Final model on the untouched test set, threshold 0.35."
+                  : "Key metrics from this project."}
               </p>
               <dl className="border-t border-outline-variant/30">
                 {(project.keyFindings ?? []).map((finding) => (
@@ -481,7 +564,7 @@ export default async function ProjectPage({ params }: PageProps) {
             </section>
 
             <section id="limitations" className="scroll-mt-24">
-              <CaseHeading title="Limitations" />
+              <CaseHeading title="Limitations" index="06" />
               <LimitationsSection project={project} />
             </section>
 
@@ -492,13 +575,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
             {project.keyLearnings.length > 0 && (
               <section id="learnings" className="scroll-mt-24">
-                <CaseHeading
-                  title={
-                    project.status === "in-progress"
-                      ? "What I am building"
-                      : "What I learned"
-                  }
-                />
+                <CaseHeading title="What I learned" />
                 <ul className="space-y-3">
                   {project.keyLearnings.map((learning, idx) => (
                     <li key={idx} className="flex items-start gap-3">
@@ -519,29 +596,16 @@ export default async function ProjectPage({ params }: PageProps) {
                   Code and documentation are maintained in the project&apos;s
                   public GitHub repository.
                 </p>
-                <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-primary text-surface hover:bg-accent-hover px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
-                  >
-                    <GithubIcon className="h-4 w-4" />
-                    <span>View on GitHub</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                  {project.liveDemoUrl ? (
-                    <a
-                      href={project.liveDemoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 border border-primary/60 text-primary hover:bg-primary/10 px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
-                    >
-                      <span>Live demo</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  ) : null}
-                </div>
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-primary text-surface hover:bg-accent-hover px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
+                >
+                  <GithubIcon className="h-4 w-4" />
+                  <span>View on GitHub</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
               </section>
             )}
           </div>
@@ -565,7 +629,7 @@ export default async function ProjectPage({ params }: PageProps) {
               <p className="font-mono text-xs text-on-surface-variant leading-relaxed border-t border-outline-variant/30 mt-8 pt-5">
                 {project.githubUrl
                   ? "Project code and findings documented in the GitHub repository."
-                  : "Project in progress; code will be published on GitHub once it is built."}
+                  : "Project in progress; code will be published on GitHub when it is built."}
               </p>
             </div>
           </aside>

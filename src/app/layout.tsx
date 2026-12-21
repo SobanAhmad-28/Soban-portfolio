@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import CursorSpotlight from "@/components/ui/cursor-spotlight";
+import MobileCta from "@/components/ui/MobileCta";
 import { personalInfo } from "@/data/personal";
 import "./globals.css";
 
@@ -137,6 +138,7 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <MobileCta />
         <Analytics />
         <SpeedInsights />
       </body>
