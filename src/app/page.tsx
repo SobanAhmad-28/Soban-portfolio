@@ -4,6 +4,7 @@ import Skills from "@/components/sections/Skills";
 import Projects from "@/components/sections/Projects";
 import Journey from "@/components/sections/Journey";
 import Education from "@/components/sections/Education";
+import Notes from "@/components/sections/Notes";
 import Contact from "@/components/sections/Contact";
 import SectionWrapper from "@/components/layout/SectionWrapper";
 
@@ -28,6 +29,7 @@ export default function HomePage() {
       <Skills />
       <Journey />
       <Education />
+      <Notes />
       <Contact />
     </>
   );

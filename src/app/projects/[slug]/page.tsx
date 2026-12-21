@@ -7,6 +7,7 @@ import { ArrowLeft, ExternalLink, Table, CheckCircle2 } from "lucide-react";
 import { GithubIcon } from "@/components/ui/Icons";
 import LetterSwapForward from "@/components/ui/letter-swap";
 import NumberTicker from "@/components/ui/NumberTicker";
+import ThresholdSlider from "@/components/ui/ThresholdSlider";
 
 interface PageProps {
   params: Promise<{ slug: string }>;

@@ -139,7 +139,7 @@ export default function Contact() {
       <div className="mb-10">
         <p className="mb-3 flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-primary">
           <span className="inline-block h-2 w-2 bg-primary" aria-hidden="true" />
-          06 — Contact
+          07 — Contact
         </p>
         <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-on-surface sm:text-5xl">
           Start with <span className="font-serif-accent font-normal">one</span> mail.
