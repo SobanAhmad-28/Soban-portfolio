@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { personalInfo } from "@/data/personal";
 import SectionWrapper from "@/components/layout/SectionWrapper";
-import BlurText from "@/components/ui/blur-text";
 import GlowFrame from "@/components/ui/glow-frame";
 
 const stats = [
@@ -38,12 +37,13 @@ export default function About() {
   return (
     <SectionWrapper id="about">
       <div className="max-w-[65ch]">
-                <p className="font-mono text-xs tracking-widest text-primary mb-3">02 — About</p>
-<BlurText
-          tag="h2"
-          text="Learning by building, in public."
-          className="font-display text-3xl sm:text-4xl font-bold text-on-surface mb-6"
-        />
+        <p className="mb-3 flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-primary">
+          <span className="inline-block h-2 w-2 bg-primary" aria-hidden="true" />
+          02 — About
+        </p>
+        <h2 className="mb-6 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-on-surface sm:text-5xl">
+          Learning by <span className="font-serif-accent font-normal">building</span>, in public.
+        </h2>
         <div className="space-y-4 text-on-surface-variant leading-relaxed text-sm sm:text-base mb-10">
           {personalInfo.bio.map((paragraph, i) => (
             <p key={i}>{highlight(paragraph)}</p>
@@ -61,18 +61,18 @@ export default function About() {
           />
         </GlowFrame>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-4 border-t border-outline-variant/30 pt-6">
-          {stats.map((stat) => (
-            <div key={stat.label} className="flex sm:block items-baseline gap-3">
-              <div className="font-display text-3xl sm:text-4xl font-bold text-primary shrink-0 w-12 sm:w-auto">
+        <div className="grid grid-cols-3 border-y border-outline-variant">
+          {stats.map((stat, i) => (
+            <div
+              key={stat.label}
+              className={`px-4 py-6 sm:px-6 ${i > 0 ? "border-l border-outline-variant" : ""}`}
+            >
+              <div className="font-display text-4xl font-semibold tracking-tight text-on-surface sm:text-5xl">
                 {stat.value}
+                <span className="text-primary">.</span>
               </div>
-              <div className="min-w-0">
-                <div className="text-sm font-semibold text-on-surface mt-1">
-                  {stat.label}
-                </div>
-                <div className="text-xs text-on-surface-variant mt-0.5">{stat.sub}</div>
-              </div>
+              <div className="mt-2 text-sm font-medium text-on-surface">{stat.label}</div>
+              <div className="mt-0.5 text-xs text-on-surface-variant">{stat.sub}</div>
             </div>
           ))}
         </div>

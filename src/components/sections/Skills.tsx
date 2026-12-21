@@ -21,7 +21,6 @@ import {
   Cpu,
 } from "lucide-react";
 import SectionWrapper from "@/components/layout/SectionWrapper";
-import BlurText from "@/components/ui/blur-text";
 import { Marquee } from "@/components/ui/marquee";
 import { GithubIcon } from "@/components/ui/Icons";
 
@@ -148,25 +147,25 @@ const groups: SkillGroup[] = [
 function SkillBar({ name, level, percent }: SkillItem) {
   const showPercent = typeof percent === "number";
   return (
-    <div className="mb-5">
-      <div className="flex items-center justify-between mb-1.5">
-        <span className="text-sm font-medium text-on-surface">{name}</span>
-        <span className="text-xs text-primary">
-          {showPercent ? `${percent}%` : level}
+    <div className="border-b border-outline-variant/60 py-3.5 last:border-b-0">
+      <div className="flex items-center justify-between gap-4">
+        <span className="text-[15px] font-medium text-on-surface">{name}</span>
+        <span
+          className={`shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] ${
+            level === "Hands-on" ? "text-primary" : "text-on-surface-variant"
+          }`}
+        >
+          {showPercent ? `${percent}%` : level === "Hands-on" ? "● Hands-on" : "○ Learning"}
         </span>
       </div>
-      <div className="h-1.5 bg-surface-container rounded-full overflow-hidden">
-        <div
-          className="h-full bg-primary rounded-full skill-bar-fill"
-          style={{
-            width: showPercent
-              ? `${percent}%`
-              : level === "Hands-on"
-                ? "100%"
-                : "60%",
-          }}
-        />
-      </div>
+      {showPercent ? (
+        <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-surface-container">
+          <div
+            className="skill-bar-fill h-full rounded-full bg-primary"
+            style={{ width: `${percent}%` }}
+          />
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -177,12 +176,13 @@ export default function Skills() {
   return (
     <SectionWrapper id="skills">
       <div className="max-w-4xl">
-                <p className="font-mono text-xs tracking-widest text-primary mb-3">03 — Skills</p>
-<BlurText
-          tag="h2"
-          text="What I can actually do."
-          className="font-display text-3xl sm:text-4xl font-bold text-on-surface mb-2"
-        />
+        <p className="mb-3 flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-primary">
+          <span className="inline-block h-2 w-2 bg-primary" aria-hidden="true" />
+          03 — Skills
+        </p>
+        <h2 className="mb-2 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-on-surface sm:text-5xl">
+          What I can <span className="font-serif-accent font-normal">actually</span> do.
+        </h2>
         <p className="text-sm text-on-surface-variant mb-8">
           Everything here I have used in a project or am learning now.
         </p>
@@ -202,20 +202,23 @@ export default function Skills() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
-        {groups.map((group) => {
+        {groups.map((group, groupIndex) => {
           const isOpen = openId === group.id;
           const Icon = group.icon;
           return (
-            <div key={group.id} className="mb-2">
+            <div key={group.id} className="border-b border-outline-variant">
               <button
                 type="button"
                 onClick={() => setOpenId(isOpen ? null : group.id)}
                 aria-expanded={isOpen}
-                className="w-full flex items-center gap-3 py-4 text-left group transition-transform duration-[160ms] active:scale-[0.99]"
+                className="w-full flex items-center gap-4 py-5 text-left group transition-transform duration-[160ms] active:scale-[0.99]"
               >
-                <Icon className="w-6 h-6 text-primary shrink-0" />
+                <span className="font-mono text-xs text-on-surface-variant shrink-0">
+                  {String(groupIndex + 1).padStart(2, "0")}
+                </span>
+                <Icon className="w-5 h-5 text-primary shrink-0" />
                 <span className="flex-1 min-w-0">
-                  <span className="block text-base font-semibold text-on-surface group-hover:text-primary transition-colors">
+                  <span className="block text-lg font-medium tracking-tight text-on-surface group-hover:text-primary transition-colors">
                     {group.title}
                   </span>
                   <span className="block text-xs text-on-surface-variant mt-0.5">{group.subtitle}</span>
@@ -236,7 +239,7 @@ export default function Skills() {
                 }`}
               >
                 <div className="overflow-hidden min-h-0">
-                  <div className="pl-9 pr-1 pb-4">
+                  <div className="pl-10 pr-1 pb-3">
                     {group.skills.map((skill) => (
                       <SkillBar
                         key={skill.name}

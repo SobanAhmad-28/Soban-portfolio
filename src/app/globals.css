@@ -20,6 +20,7 @@
   --primary-container: #3a1712;
   --primary-light: #2a120e;
   --accent-hover: #ff6f61;
+  --dot-grid: #262622;
 }
 
 
@@ -37,6 +38,7 @@
   --primary-container: #ffe3de;
   --primary-light: #fff0ed;
   --accent-hover: #ff4d3d;
+  --dot-grid: #e3ddd0;
 }
 
 @theme inline {
@@ -89,6 +91,8 @@ body {
 
 body {
   background-color: var(--surface);
+  background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+  background-size: 26px 26px;
   color: var(--on-surface);
   font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   line-height: 1.6;
