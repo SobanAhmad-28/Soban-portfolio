@@ -15,11 +15,14 @@ export default function SmoothScroll() {
     const loop = (time: number) => {
       lenis.raf(time);
       raf = requestAnimationFrame(loop);
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     };
     raf = requestAnimationFrame(loop);
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     return () => {
       cancelAnimationFrame(raf);
       lenis.destroy();
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
     };
   }, []);
 

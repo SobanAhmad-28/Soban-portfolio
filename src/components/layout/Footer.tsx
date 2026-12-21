@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUp, FileText, Mail } from "lucide-react";
 import { personalInfo } from "@/data/personal";
@@ -103,13 +105,19 @@ export default function Footer() {
           </div>
 
           {/* Back to top: a real button, not plain text */}
-          <Link
-            href="/#home"
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              const lenis = (window as unknown as { __lenis?: { scrollTo: (t: number, o?: object) => void } }).__lenis;
+              if (lenis) lenis.scrollTo(0, { duration: 1.4 });
+              else window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
             className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg border border-primary text-primary hover:bg-primary hover:text-surface transition-[background-color,color,transform] duration-[160ms] active:scale-95 text-xs font-medium self-center md:self-auto shrink-0 whitespace-nowrap"
           >
             <ArrowUp className="h-4 w-4" aria-hidden="true" />
             <span>Back to top</span>
-          </Link>
+          </a>
         </div>
       </div>
     </footer>
