@@ -113,9 +113,9 @@ export const projects: Project[] = [
   },
   {
     slug: "customer-churn-prediction",
-    title: "Customer Churn Prediction — Saiket ML Internship",
+    title: "Customer Churn Prediction — SaiKet ML Internship",
     shortDescription:
-      "Customer churn prediction on the Telco dataset (7,043 rows) during my Machine Learning Internship at Saiket, 30 Nov-30 Dec 2026. Final model: tuned Logistic Regression with a live Streamlit demo.",
+      "Customer churn prediction on the Telco dataset (7,043 rows) during my Machine Learning Internship at SaiKet, 30 Nov-30 Dec 2026. Final model: tuned Logistic Regression with a live Streamlit demo.",
     thumbnailPath: "/project-churn.jpg",
     tags: ["Python", "Pandas", "Scikit-learn", "Logistic Regression", "Streamlit"],
     githubUrl: "https://github.com/SobanAhmad-28/Customer-Churn-Prediction",
@@ -123,7 +123,7 @@ export const projects: Project[] = [
     featured: true,
     category: "Machine learning & classification",
     overview:
-      "My internship project at Saiket: a full churn prediction pipeline on the Telco customer dataset (7,043 rows), from EDA to model evaluation. The final model is a tuned Logistic Regression, evaluated on an untouched test set at a 0.35 operating threshold chosen for higher churn recall, with a live Streamlit demo.",
+      "My internship project at SaiKet: a full churn prediction pipeline on the Telco customer dataset (7,043 rows), from EDA to model evaluation. The final model is a tuned Logistic Regression, evaluated on an untouched test set at a 0.35 operating threshold chosen for higher churn recall, with a live Streamlit demo.",
     problem:
       "Predicting which telecom customers are likely to churn, so retention efforts can focus on the customers most at risk.",
     approach:

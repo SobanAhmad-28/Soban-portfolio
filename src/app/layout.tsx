@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     template: "%s | Soban Ahmad",
   },
   description:
-    "Soban Ahmad — B.Tech CSE student in Bhopal and ML Intern at Saiket. Loan approval, churn prediction and SQL e-commerce projects with measured results.",
+    "Soban Ahmad — B.Tech CSE student in Bhopal and ML Intern at SaiKet. Loan approval, churn prediction and SQL e-commerce projects with measured results.",
   keywords: [
     "portfolio",
     "computer science",

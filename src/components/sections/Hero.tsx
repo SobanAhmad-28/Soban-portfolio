@@ -98,7 +98,7 @@ export default function Hero() {
 
       <p className="text-lg text-on-surface-variant leading-relaxed mb-4 max-w-[46ch]">
         B.Tech CSE student at Bhabha University, Bhopal, currently a Machine
-        Learning Intern at Saiket.
+        Learning Intern at SaiKet.
       </p>
 
       <p className="text-base text-on-surface-variant leading-relaxed mb-6 max-w-[46ch]">
