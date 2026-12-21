@@ -107,7 +107,7 @@ export default function Hero() {
       </p>
 
       <p className="font-mono text-xs text-primary mb-8">
-        Now — churn model final with a live demo; neural networks and perceptron done, deep learning with PyTorch in progress.
+        Now — churn model final with a live demo; deep learning theory done (ANN, CNN, NLP, RNN, LSTM), implementation next with PyTorch.
       </p>
 
       <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-8">
