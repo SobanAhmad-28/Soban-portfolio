@@ -27,7 +27,7 @@ function isLime(x: number, y: number) {
 }
 
 export default function DotName() {
-  const cell = 24;
+  const cell = 26;
   const w = COLS * cell + 40;
   const h = 7 * cell;
   return (
@@ -57,8 +57,8 @@ export default function DotName() {
                 key={`${x}-${y}`}
                 cx={cx}
                 cy={cy}
-                r={8}
-                fill={lime ? "#ff4d3d" : "#f4f4f0"}
+                r={10}
+                fill={lime ? "#ff4d3d" : ((x + y) % 7 === 0 ? "#8a2a20" : "#f5f2ec")}
                 className={lime ? "dot-lime" : undefined}
                 style={lime ? { animationDelay: `${((x * 7 + y * 13) % 26) / 10}s` } : undefined}
               />

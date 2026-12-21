@@ -78,29 +78,22 @@ export default function Hero() {
 
       <div>
       <p className="font-mono text-xs tracking-[0.2em] text-on-surface-variant mb-4 flex items-center gap-2.5"><span className="inline-block h-2 w-2 bg-primary" aria-hidden="true" />MACHINE LEARNING · DATA SCIENCE · BHOPAL</p>
-      {reduceMotion ? (
-        <h1 className="font-display text-[clamp(2.75rem,12vw,3.75rem)] font-bold tracking-tight text-on-surface leading-[1.05] mb-4">
-          Soban Ahmad
-        </h1>
-      ) : heroReady ? (
-        <SplitText
-          text="Soban Ahmad"
-          tag="h1"
-          className="font-display text-[clamp(2.75rem,12vw,3.75rem)] font-bold tracking-tight text-on-surface leading-[1.05] mb-4"
-          splitType="words, chars"
-          trigger="load"
-          delay={15}
-          duration={0.7}
-          ease="power3.out"
-        />
-      ) : (
-        <h1
-          aria-hidden="true"
-          className="font-display text-[clamp(2.75rem,12vw,3.75rem)] font-bold tracking-tight leading-[1.05] mb-4 invisible"
-        >
-          Soban Ahmad
-        </h1>
-      )}
+      <h1 className="font-display text-[clamp(2.9rem,9vw,5.5rem)] font-semibold tracking-[-0.03em] text-on-surface leading-[1.0] mb-5">
+        Learn{" "}
+        {reduceMotion ? (
+          <span className="text-primary">machine learning</span>
+        ) : (
+          <TextRotate
+            texts={["machine learning", "data science", "deep learning"]}
+            rotationInterval={3000}
+            mainClassName="text-primary"
+            animatePresenceMode="popLayout"
+          />
+        )}
+        <br />
+        by building it<span className="text-primary">.</span>
+      </h1>
+      <p className="font-display text-xl font-semibold text-on-surface mb-4">Soban Ahmad</p>
 
       <p className="mb-4 flex flex-wrap items-center gap-2">
         <span className="font-mono text-xs text-on-surface-variant">
