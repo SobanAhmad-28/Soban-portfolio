@@ -3,6 +3,7 @@ import { ArrowUp, FileText, Mail } from "lucide-react";
 import { personalInfo } from "@/data/personal";
 import CurrentYear from "@/components/layout/CurrentYear";
 import CopyEmailButton from "@/components/ui/CopyEmailButton";
+import DotName from "@/components/ui/DotName";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 
 export default function Footer() {
@@ -15,10 +16,7 @@ export default function Footer() {
           from the Contact heading above ("Let's discuss internships...") so the
           page does not end with two "let's talk" messages stacked together. */}
       <div className="w-full max-w-[1120px] mx-auto px-4 sm:px-6 pt-14 md:pt-20 pb-12 md:pb-16">
-        <p className="font-display font-extrabold tracking-tight leading-[0.9] text-[clamp(3rem,12vw,7.5rem)] select-none">
-          <span className="block text-on-surface">SOBAN</span>
-          <span className="block text-primary">AHMAD</span>
-        </p>
+        <DotName />
         {/* Identity line: one line on desktop, wraps cleanly on phones.
             Availability lives here now, so the bottom-bar meta line below
             no longer repeats it. */}
