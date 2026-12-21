@@ -47,7 +47,7 @@ export default function Footer() {
           {/* Copyright */}
           <div className="text-xs text-on-surface-variant text-center md:text-left space-y-1.5">
             <p>
-              © <CurrentYear /> {personalInfo.firstName} {personalInfo.lastName}. Typeset in Archivo &amp; Manrope.
+              © <CurrentYear /> {personalInfo.firstName} {personalInfo.lastName}. Typeset in Geist &amp; Instrument Serif.
             </p>
             <p>
               {personalInfo.location} · Last updated Dec 2026

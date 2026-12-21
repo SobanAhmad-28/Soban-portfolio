@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Manrope, IBM_Plex_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Navbar from "@/components/layout/Navbar";
@@ -10,25 +10,33 @@ import CursorSpotlight from "@/components/ui/cursor-spotlight";
 import { personalInfo } from "@/data/personal";
 import "./globals.css";
 
-const archivo = Archivo({
+const archivo = Geist({
   variable: "--font-archivo",
   subsets: ["latin"],
   display: "swap",
-  weight: ["700", "800"],
+  weight: ["500", "600", "700"],
 });
 
-const manrope = Manrope({
+const manrope = Geist({
   variable: "--font-manrope",
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500", "600", "700"],
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const ibmPlexMono = Geist_Mono({
   variable: "--font-ibm-plex-mono",
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -102,7 +110,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${manrope.variable} ${ibmPlexMono.variable} h-full antialiased`}
+      className={`${archivo.variable} ${manrope.variable} ${ibmPlexMono.variable} ${instrumentSerif.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
