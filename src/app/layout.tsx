@@ -32,7 +32,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://soban-portfolio-seven.vercel.app"),
+  metadataBase: new URL("https://soban-ahmad.is-a.dev"),
   alternates: {
     canonical: "/",
   },
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${personalInfo.firstName} ${personalInfo.lastName} — Portfolio`,
     description: personalInfo.tagline,
-    url: "https://soban-portfolio-seven.vercel.app",
+    url: "https://soban-ahmad.is-a.dev",
     siteName: `${personalInfo.firstName} ${personalInfo.lastName} Portfolio`,
     type: "website",
   },
@@ -76,9 +76,9 @@ export const metadata: Metadata = {
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  "@id": "https://soban-portfolio-seven.vercel.app/#person",
+  "@id": "https://soban-ahmad.is-a.dev/#person",
   name: `${personalInfo.firstName} ${personalInfo.lastName}`,
-  url: "https://soban-portfolio-seven.vercel.app/",
+  url: "https://soban-ahmad.is-a.dev/",
   jobTitle: "Machine Learning Intern",
   description: personalInfo.tagline,
   address: {

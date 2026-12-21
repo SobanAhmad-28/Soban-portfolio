@@ -1,4 +1,4 @@
 User-Agent: *
 Allow: /
 
-Sitemap: https://soban-portfolio-seven.vercel.app/sitemap.xml
+Sitemap: https://soban-ahmad.is-a.dev/sitemap.xml

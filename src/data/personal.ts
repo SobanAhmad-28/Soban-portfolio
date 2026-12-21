@@ -27,7 +27,7 @@ export const personalInfo: PersonalInfo = {
   // TODO: Replace with your real last name
   lastName: "Ahmad",
 
-  tagline: "Computer Science Engineering Student, AI/ML Enthusiast, Data Science Learner",
+  tagline: "ML Intern @ SaiKet · B.Tech CSE (AI/ML) · Open to ML internships",
 
   bio: [
     // TODO: Replace with your own paragraphs
