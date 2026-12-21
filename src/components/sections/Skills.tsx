@@ -149,9 +149,9 @@ function SkillBar({ name, level, percent }: SkillItem) {
   return (
     <div className="border-b border-outline-variant/60 py-3.5 last:border-b-0">
       <div className="flex items-center justify-between gap-4">
-        <span className="text-[19px] font-medium text-on-surface">{name}</span>
+        <span className="text-[15px] font-medium text-on-surface">{name}</span>
         <span
-          className={`shrink-0 font-mono text-xs uppercase tracking-[0.14em] ${
+          className={`shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] ${
             level === "Hands-on" ? "text-primary" : "text-on-surface-variant"
           }`}
         >
@@ -192,9 +192,9 @@ export default function Skills() {
             {MARQUEE_TOOLS.map((tool) => (
               <span
                 key={tool.name}
-                className="flex items-center gap-2 px-4 py-2 border border-outline-variant/40 rounded-full text-base text-on-surface-variant whitespace-nowrap"
+                className="flex items-center gap-2.5 px-6 py-3.5 border border-outline-variant/40 rounded-full text-lg text-on-surface-variant whitespace-nowrap"
               >
-                <tool.icon className="h-5 w-5 text-primary" />
+                <tool.icon className="h-6 w-6 text-primary" />
                 {tool.name}
               </span>
             ))}
@@ -216,12 +216,12 @@ export default function Skills() {
                 <span className="font-mono text-xs text-on-surface-variant shrink-0">
                   {String(groupIndex + 1).padStart(2, "0")}
                 </span>
-                <Icon className="w-6 h-6 text-primary shrink-0" />
+                <Icon className="w-5 h-5 text-primary shrink-0" />
                 <span className="flex-1 min-w-0">
-                  <span className="block text-2xl font-medium tracking-tight text-on-surface group-hover:text-primary transition-colors">
+                  <span className="block text-lg font-medium tracking-tight text-on-surface group-hover:text-primary transition-colors">
                     {group.title}
                   </span>
-                  <span className="block text-sm text-on-surface-variant mt-0.5">{group.subtitle}</span>
+                  <span className="block text-xs text-on-surface-variant mt-0.5">{group.subtitle}</span>
                 </span>
                 <ChevronDown
                   className={`w-5 h-5 text-primary shrink-0 transition-transform duration-200 ${
