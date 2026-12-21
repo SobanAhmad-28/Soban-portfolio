@@ -385,6 +385,22 @@ export default function Contact() {
           </AnimatePresence>
         </div>
       </div>
+      <div className="mt-14 border-t border-outline-variant/40">
+        <p className="font-mono text-xs tracking-[0.2em] text-on-surface-variant mt-8 mb-2">STRAIGHT ANSWERS</p>
+        {[
+          ["Are you available for an ML internship?", "Yes. My SaiKet internship ends 30 December 2026, and I am looking for the next ML internship after that."],
+          ["Remote or on-site?", "Remote and hybrid work well. On-site in India is possible for a genuinely good role, decided case by case."],
+          ["How fast do you reply?", "I reply myself, usually the same day. Mail is the fastest way to reach me."],
+        ].map(([q, a]) => (
+          <details key={q} className="border-b border-outline-variant/40 py-4 group">
+            <summary className="cursor-pointer list-none flex items-center justify-between gap-4 text-base font-medium text-on-surface">
+              {q}
+              <span className="text-primary text-xl leading-none group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+            </summary>
+            <p className="mt-2 text-sm text-on-surface-variant leading-relaxed max-w-[62ch]">{a}</p>
+          </details>
+        ))}
+      </div>
     </SectionWrapper>
   );
 }
