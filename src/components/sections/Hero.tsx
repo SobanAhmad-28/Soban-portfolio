@@ -78,41 +78,22 @@ export default function Hero() {
 
       <div>
       <p className="font-mono text-xs tracking-[0.2em] text-on-surface-variant mb-4 flex items-center gap-2.5"><span className="inline-block h-2 w-2 bg-primary" aria-hidden="true" />MACHINE LEARNING · DATA SCIENCE · BHOPAL</p>
-      <h1 className="font-display text-[clamp(2.9rem,9vw,5.5rem)] font-semibold tracking-[-0.03em] text-on-surface leading-[1.0] mb-5">
-        Learn{" "}
+      <h1 className="font-display text-[clamp(3rem,10vw,6rem)] font-semibold tracking-[-0.03em] text-on-surface leading-[1.0] mb-6">
+        Soban Ahmad<span className="text-primary">.</span>
+      </h1>
+
+      <p className="mb-6 flex flex-wrap items-baseline gap-x-2.5 text-xl sm:text-2xl text-on-surface-variant">
+        <span>Currently —</span>
         {reduceMotion ? (
-          <span className="text-primary">machine learning</span>
+          <span className="font-semibold text-primary">Machine Learning Intern</span>
         ) : (
           <TextRotate
-            texts={["machine learning", "data science", "deep learning"]}
-            rotationInterval={3000}
-            mainClassName="text-primary"
+            texts={ROLES}
+            rotationInterval={3500}
+            mainClassName="font-semibold text-primary whitespace-nowrap"
             animatePresenceMode="popLayout"
           />
         )}
-        <br />
-        by building it<span className="text-primary">.</span>
-      </h1>
-      <p className="font-display text-xl font-semibold text-on-surface mb-4">Soban Ahmad</p>
-
-      <p className="mb-4 flex flex-wrap items-center gap-2">
-        <span className="font-mono text-xs text-on-surface-variant">
-          Currently
-        </span>
-        <span className="inline-flex items-center border border-primary/40 bg-primary-light rounded-full px-3 py-1.5 min-h-8">
-          {reduceMotion ? (
-            <span className="font-mono text-xs text-primary">
-              Machine Learning Intern
-            </span>
-          ) : (
-            <TextRotate
-              texts={ROLES}
-              rotationInterval={3500}
-              mainClassName="font-mono text-xs text-primary"
-              animatePresenceMode="popLayout"
-            />
-          )}
-        </span>
       </p>
 
       <p className="text-lg text-on-surface-variant leading-relaxed mb-4 max-w-[46ch]">
