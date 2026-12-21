@@ -562,6 +562,11 @@ LIMIT 10;`}</code>
                   </div>
                 ))}
               </dl>
+              {project.slug === "customer-churn-prediction" ? (
+                <div className="mt-8">
+                  <ThresholdSlider />
+                </div>
+              ) : null}
             </section>
 
             <section id="limitations" className="scroll-mt-24">
