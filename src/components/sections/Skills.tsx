@@ -118,8 +118,8 @@ const groups: SkillGroup[] = [
   },
 ];
 
-function SkillBar({ name, level }: SkillItem) {
-  const showPercent = false;
+function SkillBar({ name, level, percent }: SkillItem) {
+  const showPercent = typeof percent === "number";
   return (
     <div className="border-b border-outline-variant/60 py-3.5 last:border-b-0">
       <div className="flex items-center justify-between gap-4">
@@ -129,9 +129,21 @@ function SkillBar({ name, level }: SkillItem) {
             level === "Hands-on" ? "text-primary" : "text-on-surface-variant"
           }`}
         >
-          {level === "Hands-on" ? "● Hands-on" : "○ Learning"}
+          {showPercent
+            ? `${percent}%`
+            : level === "Hands-on"
+              ? "● Hands-on"
+              : "○ Learning"}
         </span>
       </div>
+      {showPercent ? (
+        <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-surface-container">
+          <div
+            className="skill-bar-fill h-full rounded-full bg-primary"
+            style={{ width: `${percent}%` }}
+          />
+        </div>
+      ) : null}
     </div>
   );
 }
