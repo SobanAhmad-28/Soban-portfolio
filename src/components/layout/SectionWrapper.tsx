@@ -17,7 +17,7 @@ export default function SectionWrapper({
     <section
       id={id}
       className={cn(
-        "py-16 md:py-24",
+        "py-20 md:py-32",
         hasBorder && "border-b border-outline-variant/30",
         className
       )}

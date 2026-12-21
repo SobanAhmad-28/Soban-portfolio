@@ -4,7 +4,6 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { personalInfo } from "@/data/personal";
 import SectionWrapper from "@/components/layout/SectionWrapper";
-import BlurText from "@/components/ui/blur-text";
 import {
   Copy,
   Check,
@@ -18,7 +17,7 @@ import {
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 
 const inputClass =
-  "w-full min-h-[44px] px-0 py-2.5 border-0 border-b border-outline-variant bg-transparent focus:border-primary focus:ring-0 transition-[border-color] text-sm text-on-surface font-sans placeholder:text-on-surface-variant";
+  "w-full min-h-[48px] rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-3 text-[15px] text-on-surface font-sans placeholder:text-on-surface-variant transition-[border-color] focus:border-primary focus:outline-none focus:ring-0";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -138,12 +137,13 @@ export default function Contact() {
   return (
     <SectionWrapper id="contact" className="pb-24">
       <div className="mb-10">
-                <p className="font-mono text-xs tracking-widest text-primary mb-3">06 — Contact</p>
-<BlurText
-          tag="h2"
-          text="Start with one mail."
-          className="font-display text-3xl sm:text-4xl font-bold text-on-surface"
-        />
+        <p className="mb-3 flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-primary">
+          <span className="inline-block h-2 w-2 bg-primary" aria-hidden="true" />
+          06 — Contact
+        </p>
+        <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-on-surface sm:text-5xl">
+          Start with <span className="font-serif-accent font-normal">one</span> mail.
+        </h2>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -309,7 +309,7 @@ export default function Contact() {
             <form onSubmit={handleFormSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="contact-name" className="block font-mono text-xs text-on-surface-variant mb-1">
+                  <label htmlFor="contact-name" className="mb-2 block font-mono text-[11px] uppercase tracking-[0.14em] text-on-surface-variant">
                     Your name <span className="text-primary">*</span>
                   </label>
                   <input
@@ -325,7 +325,7 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label htmlFor="contact-email" className="block font-mono text-xs text-on-surface-variant mb-1">
+                  <label htmlFor="contact-email" className="mb-2 block font-mono text-[11px] uppercase tracking-[0.14em] text-on-surface-variant">
                     Your email <span className="text-primary">*</span>
                   </label>
                   <input
@@ -342,7 +342,7 @@ export default function Contact() {
               </div>
 
               <div>
-                <label htmlFor="contact-body" className="block font-mono text-xs text-on-surface-variant mb-1">
+                <label htmlFor="contact-body" className="mb-2 block font-mono text-[11px] uppercase tracking-[0.14em] text-on-surface-variant">
                   Message <span className="text-primary">*</span>
                 </label>
                 <textarea
@@ -364,7 +364,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-on-surface hover:bg-primary text-surface rounded-lg text-xs font-medium transition-[background-color,transform] active:scale-[0.98] disabled:opacity-60"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-on-surface px-7 py-3 min-h-[48px] text-sm font-semibold text-surface transition-[background-color,color,transform] hover:bg-primary hover:text-white active:scale-[0.98] disabled:opacity-60"
                 >
                   {status === "loading" ? (
                     <>

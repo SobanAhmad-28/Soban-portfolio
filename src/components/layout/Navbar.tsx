@@ -120,8 +120,8 @@ export default function Navbar() {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-300",
         isScrolled
-          ? "border-b border-outline-variant/60 bg-surface/85 shadow-sm backdrop-blur-xl backdrop-saturate-150"
-          : "border-b border-transparent bg-transparent"
+          ? "border-b border-outline-variant bg-surface/85 backdrop-blur-xl backdrop-saturate-150"
+          : "border-b border-outline-variant/50 bg-transparent"
       )}
     >
       <div
@@ -142,7 +142,7 @@ export default function Navbar() {
           Soban Ahmad<span className="text-primary">.</span>
         </Link>
 
-        <nav className="hidden md:flex items-center" aria-label="Primary">
+        <nav className="group/nav hidden md:flex items-center" aria-label="Primary">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
             return (
@@ -151,7 +151,7 @@ export default function Navbar() {
                 href={link.href}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
-                  "relative px-2 lg:px-2.5 py-2 text-[11px] lg:text-[12px] font-semibold uppercase tracking-[0.12em] lg:tracking-[0.14em] transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70",
+                  "relative px-2 lg:px-2.5 py-2 text-[11px] lg:text-[12px] font-semibold uppercase tracking-[0.12em] lg:tracking-[0.14em] transition-[color,opacity] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 group-hover/nav:opacity-50 hover:!opacity-100",
                   isActive
                     ? "text-primary"
                     : "text-on-surface-variant hover:text-on-surface"
@@ -203,7 +203,7 @@ export default function Navbar() {
               href={`/${personalInfo.resumeFileName}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-primary text-surface hover:bg-accent-hover min-h-10 lg:min-h-11 px-3 lg:px-4 py-2 rounded-lg text-[12px] lg:text-[13px] font-bold uppercase tracking-[0.08em] transition-[background-color,transform] duration-[160ms] active:scale-[0.98] flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70"
+              className="min-h-10 lg:min-h-11 rounded-full border border-outline-variant px-4 lg:px-5 py-2 text-[12px] lg:text-[13px] font-semibold uppercase tracking-[0.1em] text-on-surface transition-[border-color,color,transform] duration-[160ms] hover:border-primary hover:text-primary active:scale-[0.98] flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70"
             >
               <span>Resume</span>
               <ArrowDown className="h-3.5 w-3.5 lg:h-4 lg:w-4" />
