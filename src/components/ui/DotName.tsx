@@ -38,7 +38,12 @@ export default function DotName() {
           50% { opacity: 0.25; }
         }
         .dot-lime { animation: dot-twinkle 2.6s ease-in-out infinite; }
-        .group:hover .dot-lime { filter: drop-shadow(0 0 6px rgba(255,77,61,0.9)); }
+        .dot-main { fill: #f5f2ec; transition: filter .25s ease; }
+        .dot-grid { fill: #3a3a36; }
+        [data-theme="light"] .dot-main { fill: #161513; }
+        [data-theme="light"] .dot-grid { fill: #d8d2c4; }
+        .group:hover .dot-lime { filter: brightness(1.35) drop-shadow(0 0 8px rgba(255,77,61,0.95)); }
+        .group:hover .dot-main { filter: brightness(1.25) drop-shadow(0 0 5px rgba(255,77,61,0.45)); }
         @media (prefers-reduced-motion: reduce) {
           .dot-lime { animation: none; }
         }
@@ -49,7 +54,7 @@ export default function DotName() {
             const cx = x * cell + cell / 2;
             const cy = y * cell + cell / 2;
             if (v !== "1") {
-              return <circle key={`${x}-${y}`} cx={cx} cy={cy} r={3} fill="#2a2a2a" />;
+              return <circle key={`${x}-${y}`} cx={cx} cy={cy} r={4} className="dot-grid" />;
             }
             const lime = isLime(x, y);
             return (
@@ -58,8 +63,7 @@ export default function DotName() {
                 cx={cx}
                 cy={cy}
                 r={10}
-                fill={lime ? "#ff4d3d" : ((x + y) % 7 === 0 ? "#8a2a20" : "#f5f2ec")}
-                className={lime ? "dot-lime" : undefined}
+                fill={lime ? "#ff4d3d" : undefined} className={lime ? "dot-lime" : "dot-main"}
                 style={lime ? { animationDelay: `${((x * 7 + y * 13) % 26) / 10}s` } : undefined}
               />
             );
