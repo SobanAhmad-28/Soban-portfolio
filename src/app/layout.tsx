@@ -5,7 +5,6 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/ui/SmoothScroll";
-import DotGrid from "@/components/ui/DotGrid";
 import MobileCta from "@/components/ui/MobileCta";
 import { personalInfo } from "@/data/personal";
 import "./globals.css";
@@ -132,8 +131,6 @@ export default function RootLayout({
             __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <div className="grain-overlay" aria-hidden="true" />
-        <DotGrid />
         <SmoothScroll />
         <a
           href="#home"

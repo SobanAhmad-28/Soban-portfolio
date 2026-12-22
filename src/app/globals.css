@@ -7,12 +7,12 @@
    Display is Archivo (grotesque, UI UX Pro Max #44 Minimalist Portfolio),
    body Manrope, labels IBM Plex Mono (Developer Mono). */
 :root {
-  --surface: #111110;
-  --surface-container-lowest: #1a1a18;
-  --surface-container-low: #22221f;
+  --surface: #111111;
+  --surface-container-lowest: #181818;
+  --surface-container-low: #222221;
   --surface-container: #2b2b27;
-  --on-surface: #f5f2ec;
-  --on-surface-variant: #b8b3a8;
+  --on-surface: #edeae2;
+  --on-surface-variant: #a9a7a1;
   --outline: #55524a;
   --outline-variant: #2a2a28;
   --outline-strong: #7a766c;
@@ -25,14 +25,14 @@
 
 
 [data-theme="light"] {
-  --surface: #faf8f4;
+  --surface: #fcfcfa;
   --surface-container-lowest: #ffffff;
-  --surface-container-low: #f3efe7;
+  --surface-container-low: #f1f1ee;
   --surface-container: #ece7dc;
-  --on-surface: #161513;
-  --on-surface-variant: #5c574d;
+  --on-surface: #171820;
+  --on-surface-variant: #4a4b55;
   --outline: #a39c8e;
-  --outline-variant: #e6e1d8;
+  --outline-variant: #e8e8e3;
   --outline-strong: #7a7466;
   --primary: #c62f1f;
   --primary-container: #ffe3de;
