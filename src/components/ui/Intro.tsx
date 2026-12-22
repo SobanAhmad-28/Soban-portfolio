@@ -5,7 +5,7 @@ import { FONT, NAME } from "@/components/ui/dotFont";
 
 // Starting effect researched from TrenTorch: full-screen flat overlay,
 // dot-matrix name assembles dot by dot, holds, dissolves, counter
-// 000 -> 100, then fades out. Once per session, click to skip.
+// 000 -> 100, then fades out. Every load, click to skip.
 export default function Intro() {
   const [show, setShow] = useState(false);
   const [count, setCount] = useState(0);
@@ -14,8 +14,6 @@ export default function Intro() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (sessionStorage.getItem("soban-intro-shown")) return;
-    sessionStorage.setItem("soban-intro-shown", "1");
     setShow(true);
     startRef.current = performance.now();
     let raf = 0;
