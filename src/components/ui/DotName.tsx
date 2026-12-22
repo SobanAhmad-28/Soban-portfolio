@@ -151,7 +151,7 @@ export default function DotName() {
                 cx={cx}
                 cy={cy}
                 r={4}
-                className="dot-letter" data-dot={`${x}-${y}`}
+                className={revealed ? "dot-letter" : undefined} data-dot={`${x}-${y}`}
                 style={{
                   animationDelay: `${(((x * 31 + y * 17) % 240) / 100).toFixed(2)}s`,
                   transform: revealed ? undefined : "scale(0)",
