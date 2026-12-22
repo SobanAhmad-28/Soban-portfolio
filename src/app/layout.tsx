@@ -8,7 +8,6 @@ import SmoothScroll from "@/components/ui/SmoothScroll";
 import MobileCta from "@/components/ui/MobileCta";
 import { personalInfo } from "@/data/personal";
 import "./globals.css";
-import Intro from "@/components/ui/Intro";
 
 const archivo = Geist({
   variable: "--font-archivo",
@@ -120,7 +119,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <Intro />
         <script
           dangerouslySetInnerHTML={{
             __html:
