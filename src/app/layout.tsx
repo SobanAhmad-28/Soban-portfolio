@@ -5,7 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/ui/SmoothScroll";
-import CursorSpotlight from "@/components/ui/cursor-spotlight";
+import DotGrid from "@/components/ui/DotGrid";
 import MobileCta from "@/components/ui/MobileCta";
 import { personalInfo } from "@/data/personal";
 import "./globals.css";
@@ -127,7 +127,7 @@ export default function RootLayout({
           }}
         />
         <div className="grain-overlay" aria-hidden="true" />
-        <CursorSpotlight />
+        <DotGrid />
         <SmoothScroll />
         <a
           href="#home"

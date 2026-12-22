@@ -91,11 +91,15 @@ body {
 
 body {
   background-color: var(--surface);
-  background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
-  background-size: 26px 26px;
   color: var(--on-surface);
   font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   line-height: 1.6;
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
 }
 
 .font-editorial {
