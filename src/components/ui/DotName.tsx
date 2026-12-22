@@ -42,11 +42,13 @@ export default function DotName() {
       if (next > 0.03) {
         alive = true;
         heatRef.current.set(key, next);
+        el.style.animation = "none";
         el.style.fill = `rgb(${237 + (232 - 237) * next},${234 + (71 - 234) * next},${226 + (60 - 226) * next})`;
         el.setAttribute("r", String(4 + 1.4 * next));
       } else {
         heatRef.current.delete(key);
         el.style.fill = "";
+        el.style.animation = "";
         el.setAttribute("r", "4");
       }
     });
