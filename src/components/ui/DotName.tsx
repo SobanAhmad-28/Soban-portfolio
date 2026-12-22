@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef } from "react";
+
 // Footer dot-matrix name, researched from TrenTorch footer style:
 // 7-row grid filling container width, big letter dots over faint grid
 // dots, each dot pulses ink -> red -> ink on a 4s staggered cycle,
@@ -25,6 +27,52 @@ const ROWS = Array.from({ length: 7 }, (_, r) =>
 const COLS = ROWS[0].length;
 
 export default function DotName() {
+  const svgRef = useRef<SVGSVGElement>(null);
+  const heatRef = useRef(new Map<string, number>());
+  const rafRef = useRef(0);
+
+  const paint = () => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    let alive = false;
+    heatRef.current.forEach((heat, key) => {
+      const el = svg.querySelector<SVGCircleElement>(`[data-dot="${key}"]`);
+      if (!el) return;
+      const next = heat * 0.92;
+      if (next > 0.03) {
+        alive = true;
+        heatRef.current.set(key, next);
+        el.style.fill = `rgb(${237 + (232 - 237) * next},${234 + (71 - 234) * next},${226 + (60 - 226) * next})`;
+        el.setAttribute("r", String(4 + 1.4 * next));
+      } else {
+        heatRef.current.delete(key);
+        el.style.fill = "";
+        el.setAttribute("r", "4");
+      }
+    });
+    if (alive) rafRef.current = requestAnimationFrame(paint);
+  };
+
+  const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const rect = svg.getBoundingClientRect();
+    const gx = ((e.clientX - rect.left) / rect.width) * (COLS + 1);
+    const gy = ((e.clientY - rect.top) / rect.height) * 7;
+    ROWS.forEach((row, y) =>
+      row.split("").forEach((v, x) => {
+        if (v !== "1") return;
+        const d = Math.hypot(x + 0.5 - gx, y + 0.5 - gy);
+        if (d < 1.35) {
+          const heat = Math.min(1, (1.35 - d) / 1.0);
+          const key = `${x}-${y}`;
+          heatRef.current.set(key, Math.max(heatRef.current.get(key) ?? 0, heat));
+        }
+      })
+    );
+    cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(paint);
+  };
   const cell = 10;
   const w = (COLS + 1) * cell;
   const h = 7 * cell;
@@ -58,6 +106,8 @@ export default function DotName() {
         }
       `}</style>
       <svg
+        ref={svgRef}
+        onPointerMove={onMove}
         viewBox={`0 0 ${w} ${h}`}
         className="dot-name h-auto w-full"
         aria-hidden="true"
@@ -83,7 +133,7 @@ export default function DotName() {
                 cx={cx}
                 cy={cy}
                 r={4}
-                className="dot-letter"
+                className="dot-letter" data-dot={`${x}-${y}`}
                 style={{
                   animationDelay: `${(((x * 31 + y * 17) % 240) / 100).toFixed(2)}s`,
                 }}
