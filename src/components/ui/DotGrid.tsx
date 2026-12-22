@@ -25,6 +25,7 @@ export default function DotGrid() {
     let base = "#262622";
     let raf = 0;
     const mouse = { x: -9999, y: -9999 };
+    const ripples: { x: number; y: number; start: number }[] = [];
     const smooth = { x: -9999, y: -9999 };
 
     const readBase = () => {
@@ -53,17 +54,32 @@ export default function DotGrid() {
         for (let y = SPACING / 2; y < height; y += SPACING) {
           const dx = x - smooth.x;
           const dy = y - smooth.y;
-          const dist = Math.hypot(dx, dy);
+          const dist = Math.hypot(dx, dy) || 1;
           const t = Math.max(0, 1 - dist / RADIUS);
           const ease = t * t * (3 - 2 * t);
-          const r = 1 + ease * 2.2;
-          if (ease > 0.02) {
-            ctx.fillStyle = `rgba(255, 77, 61, ${0.25 + ease * 0.75})`;
+          // dots lean away from the cursor, like a soft magnetic field
+          const push = ease * 7;
+          let px = x + (dx / dist) * push;
+          let py = y + (dy / dist) * push;
+          let rippleGlow = 0;
+          const now = performance.now();
+          for (const ripple of ripples) {
+            const age = (now - ripple.start) / 900;
+            if (age > 1) continue;
+            const ring = age * 340;
+            const rd = Math.hypot(x - ripple.x, y - ripple.y);
+            const band = Math.max(0, 1 - Math.abs(rd - ring) / 46);
+            rippleGlow = Math.max(rippleGlow, band * (1 - age));
+          }
+          const glow = Math.max(ease, rippleGlow);
+          const r = 1 + glow * 2.6;
+          if (glow > 0.02) {
+            ctx.fillStyle = `rgba(255, 77, 61, ${0.25 + glow * 0.75})`;
           } else {
             ctx.fillStyle = base;
           }
           ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.arc(px, py, r, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -72,6 +88,8 @@ export default function DotGrid() {
     const loop = () => {
       smooth.x += (mouse.x - smooth.x) * 0.12;
       smooth.y += (mouse.y - smooth.y) * 0.12;
+      const now = performance.now();
+      while (ripples.length && now - ripples[0].start > 950) ripples.shift();
       draw();
       raf = requestAnimationFrame(loop);
     };
@@ -83,6 +101,10 @@ export default function DotGrid() {
         smooth.x = e.clientX;
         smooth.y = e.clientY;
       }
+    };
+    const click = (e: PointerEvent) => {
+      ripples.push({ x: e.clientX, y: e.clientY, start: performance.now() });
+      if (ripples.length > 5) ripples.shift();
     };
     const leave = () => {
       mouse.x = -9999;
@@ -102,6 +124,7 @@ export default function DotGrid() {
 
     if (!reduced && fine) {
       window.addEventListener("pointermove", move, { passive: true });
+      window.addEventListener("pointerdown", click, { passive: true });
       document.documentElement.addEventListener("pointerleave", leave);
       raf = requestAnimationFrame(loop);
     }
@@ -110,6 +133,7 @@ export default function DotGrid() {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerdown", click);
       document.documentElement.removeEventListener("pointerleave", leave);
       themeObserver.disconnect();
     };
