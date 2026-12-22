@@ -258,14 +258,27 @@ footer {
 
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(14px);
+  clip-path: inset(0 0 100% 0);
+  transition: opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+h2.reveal {
+  opacity: 1;
+  transform: translateY(38px) rotate(0.6deg);
+  clip-path: inset(0 0 100% 0);
+}
+article.reveal, details.reveal, li.reveal {
+  transform: translateY(6px);
+  clip-path: inset(0 0 0 0);
+  transition-duration: 0.42s, 0.42s, 0.42s;
 }
 .reveal-in {
   opacity: 1;
   transform: none;
+  clip-path: inset(0 0 0 0);
 }
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal { opacity: 1; transform: none; clip-path: none; transition: none; }
 }
