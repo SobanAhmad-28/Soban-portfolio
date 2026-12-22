@@ -188,6 +188,19 @@ export default function TerrainDots() {
       <span className="font-serif-accent absolute right-[16%] top-[30%] hidden text-[13px] text-on-surface-variant opacity-50 lg:block">
         ŷ = σ(w·x + b)
       </span>
+      {[12.5, 37.5, 62.5, 87.5].map((x) => (
+        <span key={x} className="absolute top-0 h-full w-px bg-on-surface opacity-[0.06]" style={{ left: `${x}%` }} />
+      ))}
+      {[33, 66].map((y) => (
+        <span key={y} className="absolute left-0 h-px w-full bg-on-surface opacity-[0.04]" style={{ top: `${y}%` }} />
+      ))}
+      <span className="font-serif-accent absolute left-[62%] top-[34%] hidden text-[13px] text-on-surface-variant opacity-60 lg:block">
+        ∂L/∂θ
+      </span>
+      <span className="absolute bottom-[16%] left-[46%] hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-primary opacity-80 lg:flex">
+        <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" />
+        θ* · min L
+      </span>
       <span className="font-serif-accent absolute bottom-[10%] left-[5%] hidden items-center gap-2 text-sm text-on-surface-variant opacity-60 lg:flex">
         <span className="inline-block h-1 w-1 bg-primary" />
         L(θ) = −Σ y log ŷ

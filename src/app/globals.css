@@ -84,6 +84,13 @@ html {
   scroll-padding-top: 5rem;
 }
 
+@media (min-width: 64rem) {
+  html { font-size: 93.75%; }
+}
+@media (min-width: 80rem) {
+  html { font-size: 90%; }
+}
+
 html,
 body {
   overflow-x: clip;
