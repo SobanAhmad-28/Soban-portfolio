@@ -62,7 +62,7 @@ export default function NeuralFlow() {
       pointer.s += (pointer.target - pointer.s) * 0.1;
       const pos = nodes.map((n) => {
         const f = field(n.x, n.y);
-        const push = n.layer === layers.length - 1 ? 0 : 14 * f.w;
+        const push = 0;
         return { x: n.x + (f.dx / f.d) * push, y: n.y + (f.dy / f.d) * push, w: f.w };
       });
       let lit = -1;
@@ -104,8 +104,8 @@ export default function NeuralFlow() {
         const x = w * 0.02 + t * w * 0.1;
         const y = h * (0.18 + ((i * 53) % 64) / 100);
         const f = field(x, y);
-        const rx = x + (f.dx / f.d) * 34 * f.w;
-        const ry = y + (f.dy / f.d) * 34 * f.w;
+        const rx = x;
+        const ry = y;
         ctx.fillStyle =
           f.w > 0.05
             ? `rgba(255,77,61,${0.3 + f.w * 0.7})`
