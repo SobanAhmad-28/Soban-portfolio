@@ -5,6 +5,8 @@ import Projects from "@/components/sections/Projects";
 import Journey from "@/components/sections/Journey";
 import Education from "@/components/sections/Education";
 import Notes from "@/components/sections/Notes";
+import Playground from "@/components/sections/Playground";
+import LearningJourney from "@/components/sections/LearningJourney";
 import Contact from "@/components/sections/Contact";
 import SectionWrapper from "@/components/layout/SectionWrapper";
 
@@ -25,9 +27,11 @@ export default function HomePage() {
       <SectionWrapper id="projects">
         <Projects />
       </SectionWrapper>
+      <Playground />
       <About />
       <Skills />
       <Journey />
+      <LearningJourney />
       <Education />
       <Notes />
       <Contact />

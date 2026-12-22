@@ -49,7 +49,7 @@ const MARQUEE_TOOLS: {
   { name: "Machine Learning", icon: Cpu },
 ];
 
-type Level = "Hands-on" | "Learning";
+type Level = "Hands-on" | "Learning" | "Not Started";
 
 interface SkillItem {
   name: string;
@@ -139,7 +139,7 @@ const groups: SkillGroup[] = [
       { name: "NumPy", level: "Hands-on" },
       { name: "Matplotlib", level: "Hands-on" },
       { name: "Seaborn", level: "Hands-on" },
-      { name: "Power BI", level: "Hands-on" },
+      { name: "Power BI", level: "Not Started" },
     ],
   },
 ];
