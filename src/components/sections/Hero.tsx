@@ -45,23 +45,16 @@ export default function Hero() {
     <div className="relative">
       <div className="relative grid grid-cols-1 items-start gap-12 md:grid-cols-[minmax(0,1fr)_340px] md:gap-16">
       <div className="min-w-0">
-        <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-outline-variant px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-on-surface-variant">
-          <span className="h-[7px] w-[7px] rounded-full bg-primary" aria-hidden="true" />
-          Open to ML internships
-        </span>
         <p className="mb-6 flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-on-surface-variant">
           <span className="inline-block h-2 w-2 shrink-0 bg-primary" aria-hidden="true" />
           Open to ML internships · Bhopal, India
         </p>
 
         <div className="relative">
-          <span aria-hidden="true" className="font-hand absolute -top-9 right-2 hidden -rotate-3 text-[26px] text-primary lg:block">
-            models, measured honestly →
-          </span>
-          <h1 className="font-display text-[clamp(3.2rem,9vw,5.6rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-on-surface">
+          <h1 className="font-display text-[clamp(3.5rem,7vw,5.5rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-on-surface">
             Soban
             <br />
-            <span className="font-serif-accent font-normal">Ahmad</span>
+            <span className="text-primary">Ahmad</span>
             <span className="text-primary">.</span>
           </h1>
         </div>
@@ -164,10 +157,6 @@ export default function Hero() {
           <div className="mt-3.5 flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.1em] text-on-surface-variant">
             <span>Bhopal, India</span>
             <span className="font-medium text-primary">● Open to ML internships</span>
-          </div>
-          <div className="mt-5 border-t border-outline-variant pt-4 text-sm leading-relaxed text-on-surface-variant">
-            <p className="font-medium text-on-surface">{personalInfo.degree}</p>
-            <p>Bhabha University · Expected 2029</p>
           </div>
         </div>
       ) : null}

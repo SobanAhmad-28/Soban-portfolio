@@ -23,10 +23,10 @@ export default function TerrainDots() {
     const pointer = { x: -9999, y: -9999, sx: -9999, sy: -9999, strength: 0, target: 0 };
 
     const layers = [
-      { base: 0.52, amp: 0.16, f: 1.15, alpha: 0.2, phase: 0.6 },
-      { base: 0.66, amp: 0.13, f: 1.5, alpha: 0.3, phase: 2.4 },
-      { base: 0.79, amp: 0.1, f: 1.9, alpha: 0.4, phase: 4.1 },
-      { base: 0.9, amp: 0.07, f: 2.3, alpha: 0.55, phase: 1.2 },
+      { base: 0.52, amp: 0.3, f: 1.15, alpha: 0.2, phase: 0.6 },
+      { base: 0.66, amp: 0.24, f: 1.5, alpha: 0.3, phase: 2.4 },
+      { base: 0.79, amp: 0.18, f: 1.9, alpha: 0.4, phase: 4.1 },
+      { base: 0.9, amp: 0.12, f: 2.3, alpha: 0.55, phase: 1.2 },
     ];
 
     const crestY = (layer: (typeof layers)[number], u: number) =>
@@ -178,7 +178,7 @@ export default function TerrainDots() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none relative mt-10 h-[160px] overflow-hidden border-b border-outline-variant sm:h-[200px] lg:h-[232px]"
+      className="pointer-events-none relative left-1/2 mt-10 h-[180px] w-screen -translate-x-1/2 overflow-hidden border-b border-outline-variant lg:h-[260px]"
     >
       <canvas ref={ref} className="h-full w-full" />
       <span className="absolute right-[8%] top-[6%] hidden items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-on-surface-variant opacity-60 lg:flex">

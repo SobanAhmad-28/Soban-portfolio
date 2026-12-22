@@ -42,7 +42,7 @@ export default function About() {
           02 — About
         </p>
         <h2 className="mb-6 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-on-surface sm:text-5xl">
-          Learning by <span className="font-serif-accent font-normal">building</span>, in public.
+          Built, checked, <span className="font-serif-accent font-normal">shared</span>.
         </h2>
         <div className="space-y-4 text-on-surface-variant leading-relaxed text-sm sm:text-base mb-10">
           {personalInfo.bio.map((paragraph, i) => (

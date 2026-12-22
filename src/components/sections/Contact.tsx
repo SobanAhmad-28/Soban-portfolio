@@ -142,7 +142,7 @@ export default function Contact() {
           07 — Contact
         </p>
         <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-on-surface sm:text-5xl">
-          Start with <span className="font-serif-accent font-normal">one</span> mail.
+          One mail is <span className="font-serif-accent font-normal">enough</span>.
         </h2>
       </div>
 
@@ -386,7 +386,7 @@ export default function Contact() {
         </div>
       </div>
       <div className="mt-14 border-t border-outline-variant/40">
-        <p className="font-mono text-xs tracking-[0.2em] text-on-surface-variant mt-8 mb-2">STRAIGHT ANSWERS</p>
+        <p className="font-mono text-xs tracking-[0.2em] text-on-surface-variant mt-8 mb-2">COMMON QUESTIONS</p>
         {[
           ["Are you available for an ML internship?", "Yes. My SaiKet internship ends 30 December 2026, and I am looking for the next ML internship after that."],
           ["Remote or on-site?", "Remote and hybrid work well. On-site in India is possible for a genuinely good role, decided case by case."],
