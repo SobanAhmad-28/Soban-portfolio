@@ -10,18 +10,21 @@ const NOTES = [
     title: "Why I lowered the churn threshold to 0.35",
     body: "Accuracy looked better at 0.50. Recall did not. Missing a leaver costs more than a false alarm, so the threshold moved — and precision paid for it, openly.",
     href: "/projects/customer-churn-prediction",
+    tag: "Evaluation · Classification",
   },
   {
     date: "Dec 2026",
     title: "Clustering without labels: SmartCart, honestly",
     body: "No accuracy to report when there is no answer key. Elbow and silhouette will decide the segment count, and the page will say so until the numbers exist.",
     href: "/projects/smartcart-clustering-system",
+    tag: "Unsupervised · Clustering",
   },
   {
     date: "Dec 2026",
     title: "Deep learning theory done, implementation next",
     body: "ANN, CNN, NLP, RNN, LSTM — studied. Hands-on PyTorch implementation is the next step, and the portfolio says Learning until it is done.",
     href: "/#skills",
+    tag: "Deep learning · Theory",
   },
 ];
 
@@ -36,7 +39,7 @@ export default function Notes() {
         Notes from <span className="font-serif-accent font-normal">building</span>.
       </h2>
       <p className="mb-8 text-sm text-on-surface-variant">
-        Short, dated, from real work — no filler.
+        Field notes — not publications. Short, dated, from real work.
       </p>
       <div>
         {NOTES.map((note) => (
@@ -47,6 +50,7 @@ export default function Notes() {
             <summary className="grid cursor-pointer list-none grid-cols-1 gap-2 sm:grid-cols-[130px_1fr_auto] sm:gap-7 [&::-webkit-details-marker]:hidden">
             <span className="pt-1 font-mono text-xs uppercase tracking-[0.1em] text-on-surface-variant">
               {note.date}
+              <span className="mt-2 block w-fit rounded-full border border-outline-variant px-2 py-0.5 text-[10px] normal-case tracking-normal">{note.tag}</span>
             </span>
             <span>
               <span className="block text-xl font-medium tracking-tight text-on-surface transition-colors group-hover:text-primary sm:text-[22px]">

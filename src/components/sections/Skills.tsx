@@ -49,7 +49,7 @@ const MARQUEE_TOOLS: {
   { name: "Machine Learning", icon: Cpu },
 ];
 
-type Level = "Hands-on" | "Learning" | "Not Started";
+type Level = "Hands-on" | "Learning" | "Planned" | "Not Started";
 
 interface SkillItem {
   name: string;
@@ -91,7 +91,7 @@ const groups: SkillGroup[] = [
         name: "Deep Learning (Neural Networks, Perceptron, Multi-layered Networks)",
         level: "Learning",
       },
-      { name: "PyTorch", level: "Learning" },
+      { name: "PyTorch (implementation)", level: "Planned" },
     ],
   },
   {
@@ -113,7 +113,7 @@ const groups: SkillGroup[] = [
       { name: "MySQL", level: "Hands-on" },
       { name: "Jupyter Notebook", level: "Hands-on" },
       { name: "Google Colab", level: "Hands-on" },
-      { name: "FastAPI & REST APIs", level: "Learning" },
+      { name: "FastAPI & REST APIs", level: "Planned" },
       { name: "Numpy & Pandas", level: "Hands-on" },
       { name: "OpenAI", level: "Learning" },
     ],
