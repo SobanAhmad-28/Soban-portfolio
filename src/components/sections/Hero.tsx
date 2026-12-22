@@ -14,10 +14,9 @@ import { Magnetic } from "@/components/ui/magnetic";
 const ROLES = ["Machine Learning Intern", "CS Student", "Data Science Learner"];
 
 const PROOF = [
-  { big: "77.64", suffix: "%", label: "Churn model accuracy" },
-  { big: "95.79", suffix: "%", label: "Loan model accuracy" },
-  { big: "01", suffix: ".", label: "ML internship" },
-  { big: "2029", suffix: "", label: "B.Tech CSE, expected" },
+  { big: "77.64", suffix: "%", label: "Churn accuracy · 71.39% of leavers caught, live demo" },
+  { big: "95.79", suffix: "%", label: "Loan accuracy · 190 hold-out cases" },
+  { big: "01", suffix: ".", label: "ML internship · SaiKet, Nov–Dec 2026" },
 ];
 
 export default function Hero() {
@@ -50,32 +49,27 @@ export default function Hero() {
         </span>
         <p className="mb-6 flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-on-surface-variant">
           <span className="inline-block h-2 w-2 shrink-0 bg-primary" aria-hidden="true" />
-          Machine Learning · Data Science · Bhopal
+          Open to ML internships · Bhopal, India
         </p>
 
-        <h1 className="font-display text-[clamp(3.5rem,11vw,6.5rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-on-surface">
-          Soban
-          <br />
-          <span className="font-serif-accent font-normal tracking-[-0.02em]">Ahmad</span>
-          <span className="text-primary">.</span>
-        </h1>
+        <div className="relative">
+          <span aria-hidden="true" className="font-hand absolute -top-9 right-2 hidden -rotate-3 text-[26px] text-primary lg:block">
+            models, measured honestly →
+          </span>
+          <h1 className="font-display text-[clamp(3.2rem,9vw,5.6rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-on-surface">
+            Machine learning,
+            <br />
+            built and{" "}
+            <span className="font-serif-accent font-normal text-primary">measured.</span>
+          </h1>
+        </div>
 
-        <p className="mt-7 flex flex-wrap items-baseline gap-x-2.5 text-xl text-on-surface-variant sm:text-2xl">
-          <span>Currently —</span>
-          {reduceMotion ? (
-            <span className="font-semibold text-primary">Machine Learning Intern</span>
-          ) : (
-            <TextRotate
-              texts={ROLES}
-              rotationInterval={3500}
-              mainClassName="font-semibold text-primary whitespace-nowrap"
-              animatePresenceMode="popLayout"
-            />
-          )}
+        <p className="mt-7 text-xl text-on-surface-variant sm:text-2xl">
+          Currently — <span className="font-semibold text-primary">Machine Learning Intern</span>
         </p>
 
         <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-on-surface-variant sm:text-lg">
-          B.Tech CSE student at{" "}
+          I&apos;m Soban Ahmad, a B.Tech CSE student at{" "}
           <span className="font-medium text-on-surface">Bhabha University, Bhopal</span>,
           currently a Machine Learning Intern at{" "}
           <span className="font-medium text-on-surface">SaiKet</span>.
@@ -137,13 +131,11 @@ export default function Hero() {
           </span>
         </div>
 
-        <div className="mt-12 grid grid-cols-2 border-y border-outline-variant lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 border-y border-outline-variant sm:grid-cols-3">
           {PROOF.map((item, i) => (
             <div
               key={item.label}
-              className={`px-5 py-5 ${i > 0 ? "border-l border-outline-variant" : ""} ${
-                i === 2 ? "max-lg:border-l-0 max-lg:border-t max-lg:border-outline-variant" : ""
-              } ${i === 3 ? "max-lg:border-t max-lg:border-outline-variant" : ""}`}
+              className={`px-5 py-5 ${i > 0 ? "border-t border-outline-variant sm:border-l sm:border-t-0" : ""}`}
             >
               <p className="font-display text-3xl font-semibold tracking-tight text-on-surface">
                 {item.big}

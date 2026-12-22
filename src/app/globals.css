@@ -247,4 +247,5 @@ footer {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--outline);
 }
+.font-hand { font-family: var(--font-caveat), cursive; }
 .font-serif-accent { font-family: var(--font-instrument-serif), Georgia, serif; font-style: italic; }

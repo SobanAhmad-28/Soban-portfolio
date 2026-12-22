@@ -129,6 +129,14 @@ function FeaturedChurn({ project }: { project: Project }) {
         <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.1em] text-on-surface-variant">
           Final model · Tuned Logistic Regression · @0.35
         </p>
+        <div className="mt-4 rounded-xl border border-outline-variant bg-surface p-4 font-mono text-[12.5px] leading-[1.9] text-on-surface-variant">
+          <span className="opacity-70"># final model, held-out test set</span>
+          <br />
+          threshold = <span className="font-semibold text-on-surface">0.35</span>{" "}
+          <span className="opacity-70"># chosen for recall</span>
+          <br />→ accuracy <span className="font-semibold text-on-surface">77.64%</span> ·
+          recall <span className="font-semibold text-on-surface">71.39%</span>
+        </div>
       </div>
     </article>
   );
@@ -214,7 +222,7 @@ export default function Projects() {
         01 — Portfolio
       </p>
       <h2 className="mb-2 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-on-surface sm:text-5xl">
-        Models with{" "}
+        Projects from{" "}
         <span className="font-serif-accent font-normal">measured</span> results.
       </h2>
       <p className="mb-10 text-sm text-on-surface-variant">
