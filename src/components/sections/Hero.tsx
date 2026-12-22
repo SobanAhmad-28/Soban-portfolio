@@ -7,7 +7,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { personalInfo } from "@/data/personal";
 import TextRotate from "@/components/ui/text-rotate";
 import { Magnetic } from "@/components/ui/magnetic";
-import TerrainDots from "@/components/ui/TerrainDots";
+import NeuralFlow from "@/components/ui/NeuralFlow";
 
 // Hero v6 (approved preview): two-line name with a serif-italic second
 // line, proof strip with Soban's real numbers, clean photo frame with
@@ -161,7 +161,7 @@ export default function Hero() {
         </div>
       ) : null}
       </div>
-      <TerrainDots />
+      <NeuralFlow />
     </div>
   );
 }
