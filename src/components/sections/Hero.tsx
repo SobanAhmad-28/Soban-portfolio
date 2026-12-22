@@ -43,7 +43,6 @@ export default function Hero() {
 
   return (
     <div className="relative">
-      <TerrainDots />
       <div className="relative grid grid-cols-1 items-start gap-12 md:grid-cols-[minmax(0,1fr)_340px] md:gap-16">
       <div className="min-w-0">
         <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-outline-variant px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-on-surface-variant">
@@ -173,6 +172,7 @@ export default function Hero() {
         </div>
       ) : null}
       </div>
+      <TerrainDots />
     </div>
   );
 }

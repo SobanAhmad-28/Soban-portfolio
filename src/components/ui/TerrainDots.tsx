@@ -23,10 +23,10 @@ export default function TerrainDots() {
     const pointer = { x: -9999, y: -9999, sx: -9999, sy: -9999, strength: 0, target: 0 };
 
     const layers = [
-      { base: 0.38, amp: 0.2, f: 1.15, alpha: 0.16, phase: 0.6 },
-      { base: 0.55, amp: 0.15, f: 1.5, alpha: 0.26, phase: 2.4 },
-      { base: 0.7, amp: 0.12, f: 1.9, alpha: 0.36, phase: 4.1 },
-      { base: 0.84, amp: 0.09, f: 2.3, alpha: 0.48, phase: 1.2 },
+      { base: 0.52, amp: 0.16, f: 1.15, alpha: 0.2, phase: 0.6 },
+      { base: 0.66, amp: 0.13, f: 1.5, alpha: 0.3, phase: 2.4 },
+      { base: 0.79, amp: 0.1, f: 1.9, alpha: 0.4, phase: 4.1 },
+      { base: 0.9, amp: 0.07, f: 2.3, alpha: 0.55, phase: 1.2 },
     ];
 
     const crestY = (layer: (typeof layers)[number], u: number) =>
@@ -51,7 +51,7 @@ export default function TerrainDots() {
       ctx.clearRect(0, 0, w, h);
       const dark = document.documentElement.dataset.theme !== "light";
       const ink = dark ? "245,242,236" : "23,24,28";
-      const colStep = w < 640 ? 10.5 : 8;
+      const colStep = w < 640 ? 9 : 7;
       const frontX = w * (0.5 + 0.55 * Math.sin((2 * Math.PI * time) / 110000));
 
       for (const layer of layers) {
@@ -59,9 +59,9 @@ export default function TerrainDots() {
           const top = crestY(layer, x / w);
           const crestTint =
             0.55 * Math.exp(-Math.pow((x - frontX) / 260, 2));
-          for (let y = top; y < h; y += 7) {
+          for (let y = top; y < h; y += 5.5) {
             const depth = y - top;
-            const bottomFade = Math.min(1, (h - y) / 45);
+            const bottomFade = 0.12 + 0.88 * Math.min(1, (h - y) / 28);
             let alpha = layer.alpha * Math.exp(-depth / 70) * bottomFade;
             if (alpha < 0.015) continue;
             let px = x;
@@ -73,7 +73,7 @@ export default function TerrainDots() {
               const dy = y - pointer.sy;
               const d = Math.hypot(dx, dy);
               if (d < 125 && d > 0.1) {
-                const push = 26 * Math.sin((Math.PI * d) / 125) * pointer.strength;
+                const push = 34 * Math.sin((Math.PI * d) / 125) * pointer.strength;
                 px += (dx / d) * push;
                 py += (dy / d) * push;
                 redMix = Math.max(
@@ -178,7 +178,7 @@ export default function TerrainDots() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-[300px] overflow-hidden"
+      className="pointer-events-none relative mt-10 h-[160px] overflow-hidden border-b border-outline-variant sm:h-[200px] lg:h-[232px]"
     >
       <canvas ref={ref} className="h-full w-full" />
       <span className="absolute right-[8%] top-[6%] hidden items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-on-surface-variant opacity-60 lg:flex">
