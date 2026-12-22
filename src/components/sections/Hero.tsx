@@ -7,6 +7,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { personalInfo } from "@/data/personal";
 import TextRotate from "@/components/ui/text-rotate";
 import { Magnetic } from "@/components/ui/magnetic";
+import TerrainDots from "@/components/ui/TerrainDots";
 
 // Hero v6 (approved preview): two-line name with a serif-italic second
 // line, proof strip with Soban's real numbers, clean photo frame with
@@ -41,7 +42,9 @@ export default function Hero() {
   );
 
   return (
-    <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-[minmax(0,1fr)_340px] md:gap-16">
+    <div className="relative">
+      <TerrainDots />
+      <div className="relative grid grid-cols-1 items-start gap-12 md:grid-cols-[minmax(0,1fr)_340px] md:gap-16">
       <div className="min-w-0">
         <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-outline-variant px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-on-surface-variant">
           <span className="h-[7px] w-[7px] rounded-full bg-primary" aria-hidden="true" />
@@ -57,10 +60,10 @@ export default function Hero() {
             models, measured honestly →
           </span>
           <h1 className="font-display text-[clamp(3.2rem,9vw,5.6rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-on-surface">
-            Machine learning,
+            Soban
             <br />
-            built and{" "}
-            <span className="font-serif-accent font-normal text-primary">measured.</span>
+            <span className="font-serif-accent font-normal">Ahmad</span>
+            <span className="text-primary">.</span>
           </h1>
         </div>
 
@@ -169,6 +172,7 @@ export default function Hero() {
           </div>
         </div>
       ) : null}
+      </div>
     </div>
   );
 }
