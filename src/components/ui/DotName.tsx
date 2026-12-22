@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Footer dot-matrix name, researched from TrenTorch footer style:
 // 7-row grid filling container width, big letter dots over faint grid
@@ -28,6 +28,22 @@ const COLS = ROWS[0].length;
 
 export default function DotName() {
   const svgRef = useRef<SVGSVGElement>(null);
+  const [revealed, setRevealed] = useState(false);
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setRevealed(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.35 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
   const heatRef = useRef(new Map<string, number>());
   const rafRef = useRef(0);
 
@@ -138,6 +154,8 @@ export default function DotName() {
                 className="dot-letter" data-dot={`${x}-${y}`}
                 style={{
                   animationDelay: `${(((x * 31 + y * 17) % 240) / 100).toFixed(2)}s`,
+                  transform: revealed ? undefined : "scale(0)",
+                  transition: `transform 450ms cubic-bezier(0.23,1,0.32,1) ${(((x * 31 + y * 17) % 100) * 9)}ms`,
                 }}
               />
             );
