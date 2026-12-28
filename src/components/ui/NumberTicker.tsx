@@ -44,11 +44,38 @@ export default function NumberTicker({
     return `${prefix}${formatted}${suffix}`;
   });
 
+  const startedRef = useRef(false);
+
   useEffect(() => {
-    if (inView) {
+    const start = () => {
+      if (startedRef.current) return;
+      startedRef.current = true;
       motionValue.set(value);
+      // Safety net: if the spring stalls (throttled tab, missed frames),
+      // settle exactly on the final value instead of staying near 0.
+      window.setTimeout(() => spring.jump(value), 2500);
+    };
+
+    if (inView) {
+      start();
+      return;
     }
-  }, [inView, value, motionValue]);
+
+    // useInView only fires while the element intersects the viewport, so a
+    // fast scroll or anchor jump past the metric would leave it stuck at 0.
+    // Also start when the element has already been scrolled past.
+    const checkPassed = () => {
+      const el = ref.current;
+      if (!el) return;
+      if (el.getBoundingClientRect().top < window.innerHeight - 40) {
+        start();
+        window.removeEventListener("scroll", checkPassed);
+      }
+    };
+    checkPassed();
+    window.addEventListener("scroll", checkPassed, { passive: true });
+    return () => window.removeEventListener("scroll", checkPassed);
+  }, [inView, value, motionValue, spring]);
 
   if (reduceMotion) {
     const formatted = grouped
