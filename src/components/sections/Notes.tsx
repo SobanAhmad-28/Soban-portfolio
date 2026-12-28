@@ -15,7 +15,7 @@ const NOTES = [
   {
     date: "Dec 2026",
     title: "Clustering without labels: SmartCart, honestly",
-    body: "No accuracy to report when there is no answer key. Elbow and silhouette will decide the segment count, and the page will say so until the numbers exist.",
+    body: "No accuracy to report when there is no answer key. Elbow and silhouette chose K = 4 segments, with a silhouette score of 0.3984 — measured, not guessed.",
     href: "/projects/smartcart-clustering-system",
     tag: "Unsupervised · Clustering",
   },

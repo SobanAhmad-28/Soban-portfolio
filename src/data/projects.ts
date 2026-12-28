@@ -33,28 +33,51 @@ export const projects: Project[] = [
     slug: "smartcart-clustering-system",
     title: "SmartCart Clustering System",
     shortDescription:
-      "Customer segmentation project using unsupervised learning — grouping customers by income, spending and purchase behaviour to identify distinct customer segments. Building with K-Means clustering, choosing K with Elbow Method and Silhouette Score.",
-    thumbnailPath: null, // in progress — no result image yet
-    tags: ["Python", "Pandas", "Scikit-learn", "K-Means", "Clustering"],
-    githubUrl: "",
+      "Customer segmentation with K-Means clustering: 2,236 customers grouped into 4 segments by income, spending and purchase behaviour, with a silhouette score of 0.3984.",
+    thumbnailPath: "/project-smartcart-clusters.png",
+    tags: ["Python", "Pandas", "Scikit-learn", "K-Means", "Clustering", "PCA", "Streamlit"],
+    githubUrl: "https://github.com/SobanAhmad-28/SmartCart-Clustering-System",
     liveDemoUrl: "",
     featured: true,
     category: "Unsupervised learning & clustering",
     overview:
-      "Customer segmentation project using unsupervised learning — grouping customers by income, spending and purchase behaviour to identify distinct customer segments. Building with K-Means clustering, choosing K with Elbow Method and Silhouette Score. This project is currently being built, so there are no results to report yet.",
+      "An unsupervised learning project that groups retail customers into segments based on income, spending, purchase behaviour and household details, so offers can be planned for each group instead of treating every customer the same. The final model is a K-Means pipeline (StandardScaler + PCA + K-Means) with 4 segments, and a Streamlit app in the repository assigns a new customer to a segment.",
     problem:
       "Customers do not all behave the same way. The aim of this project is to group customers by income, spending and purchase behaviour so distinct customer segments can be identified and understood separately.",
     approach:
-      "Building with K-Means clustering in Python with Pandas and Scikit-learn. The number of clusters, K, is being chosen with the Elbow Method and checked with Silhouette Score instead of being picked by eye.",
+      "Engineered features such as Age, Customer Tenure, Total Spending and Total Children, one-hot encoded education and living pattern into 18 features, scaled them with StandardScaler and reduced them to 3 principal components with PCA. K was chosen with the Elbow Method and checked with Silhouette Score instead of being picked by eye, and K-Means was compared against Agglomerative Clustering.",
     keyLearnings: [
       "Grouping customers by income, spending and purchase behaviour with K-Means clustering",
-      "Choosing the number of clusters, K, with the Elbow Method",
-      "Checking cluster quality with Silhouette Score",
-      "Interpreting each customer segment once the clusters are built",
+      "Choosing the number of clusters, K, with the Elbow Method and checking it with Silhouette Score",
+      "Comparing K-Means against Agglomerative Clustering, and keeping K-Means because it can assign new customers",
+      "Profiling each segment in simple business terms, including which group responds to campaigns most",
+      "Saving scaler, PCA and K-Means as one pipeline so the Streamlit app uses exactly what training used",
     ],
-    screenshots: [],
-    completedDate: "In progress",
-    status: "in-progress",
+    keyFindings: [
+      {
+        label: "Silhouette Score",
+        value: "0.3984",
+        context: "K-Means, K = 4, on 2,236 customers",
+      },
+      {
+        label: "Agglomerative Silhouette",
+        value: "0.3793",
+        context: "Ward linkage, K = 4 — comparison model",
+      },
+      {
+        label: "Customer Segments",
+        value: "4",
+        context: "Budget Partner 821 · Premium Partner 621 · Premium Solo 351 · Budget Solo 443",
+      },
+      {
+        label: "PCA Variance Retained",
+        value: "44.95%",
+        context: "3 principal components from 18 features",
+      },
+    ],
+    screenshots: ["/project-smartcart-clusters.png"],
+    completedDate: "Completed",
+    status: "completed",
   },
   {
     slug: "credit-wise-loan-approval",

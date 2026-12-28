@@ -5,7 +5,7 @@ import GlowFrame from "@/components/ui/glow-frame";
 
 const stats = [
   { value: "01", label: "Internship", sub: "ML Intern at SaiKet" },
-  { value: "03", label: "Projects", sub: "2 completed · 1 in progress" },
+  { value: "03", label: "Projects", sub: "3 completed" },
   { value: "08", label: "Skills in practice", sub: "Python, ML & SQL stack" },
 ];
 

@@ -156,10 +156,13 @@ const CARD_META: Record<
     ],
   },
   "smartcart-clustering-system": {
-    tag: "In progress",
-    big: "Building",
-    bigSuffix: ".",
-    metric: ["No numbers yet — honestly", "K-Means · Elbow · Silhouette"],
+    tag: "Clustering",
+    big: "0.3984",
+    bigSuffix: "",
+    metric: [
+      "Silhouette Score · K = 4 segments",
+      "2,236 customers modelled · K-Means",
+    ],
   },
 };
 
@@ -184,7 +187,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
         {project.slug === "credit-wise-loan-approval"
           ? "Tuned Random Forest classifier predicting loan approval."
-          : "Customer segmentation with K-Means on 2,240 customers."}
+          : "Customer segmentation with K-Means on 2,236 customers."}
       </p>
       {meta ? (
         <div className="mt-auto pt-6">
@@ -226,7 +229,7 @@ export default function Projects() {
         <span className="font-serif-accent font-normal">measured</span> results.
       </h2>
       <p className="mb-10 text-sm text-on-surface-variant">
-        Three projects — two completed, one in progress. Internship work first.
+        Three projects — all completed, with measured results. Internship work first.
       </p>
 
       {featured ? (

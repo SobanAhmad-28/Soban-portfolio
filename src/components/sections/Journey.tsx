@@ -72,7 +72,7 @@ export default function Journey() {
           </span>
           <span>
             <span className="font-medium text-on-surface">Now</span> — Deep Learning
-            implementation + SmartCart Clustering
+            implementation
           </span>
         </div>
 

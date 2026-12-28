@@ -122,10 +122,10 @@ function modelCard(project: Project) {
     ];
   }
   return [
-    { label: "Dataset", value: "SmartCart customers, 2,240 rows" },
-    { label: "Model", value: "K-Means clustering, K by Elbow + Silhouette" },
-    { label: "Headline result", value: "No numbers yet — honestly" },
-    { label: "Status", value: "In progress" },
+    { label: "Dataset", value: "SmartCart customers, 2,240 rows (2,236 after outlier removal)" },
+    { label: "Model", value: "StandardScaler + PCA (3) + K-Means, K = 4" },
+    { label: "Headline result", value: "Silhouette score 0.3984 · 4 customer segments" },
+    { label: "Status", value: "Completed" },
   ];
 }
 
@@ -166,13 +166,16 @@ function TradeOffs({ project }: { project: Project }) {
     <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
       <p>
         There is no answer key in clustering, so there is no accuracy to
-        report. The open decision is K — how many segments — and it will be
-        chosen with the Elbow Method and checked with Silhouette Score, not
-        picked by eye.
+        report. K was chosen from the Elbow curve bending around K = 4 and
+        checked with Silhouette Score: 0.3716 at K = 2 and 0.3676 at K = 3,
+        improving to 0.3984 at K = 4. Larger K values gave only a small
+        further gain (up to 0.4085 at K = 9) with segments that are harder
+        to explain, so K = 4 was kept.
       </p>
       <p>
-        Until the clusters are built and checked, this page reports no
-        segment sizes and no scores.
+        Agglomerative Clustering scored lower (0.3793) and cannot assign a
+        new customer to a segment, which the Streamlit app needs. K-Means
+        was kept as the final model for both reasons.
       </p>
     </div>
   );
@@ -203,9 +206,15 @@ function DataSection({ project }: { project: Project }) {
   return (
     <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
       <p>
-        SmartCart customer records — 2,240 customers grouped by income,
-        spending and purchase behaviour. The project is being built now, so
-        the data section will grow with the analysis.
+        SmartCart customer records — 2,240 customers and 22 columns,
+        including income, education, marital status, children at home,
+        recency of last purchase, spending on six product categories,
+        purchase counts by channel, complaints and campaign response.
+      </p>
+      <p>
+        Missing Income values were filled with the median income. After
+        removing outliers (Age below 90 and Income below 600,000), 2,236
+        customers remained for modelling, with 18 features after encoding.
       </p>
     </div>
   );
@@ -249,14 +258,17 @@ function LimitationsSection({ project }: { project: Project }) {
   return (
     <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
       <p>
-        Clusters describe groups in this dataset; they are not predictions
-        about individual customers.
+        PCA with 3 components retains only 44.95% of the variance, so the
+        clusters are based on a simplified view of the customers. The
+        segments are exploratory groupings, not proven customer types, and
+        should be validated with real campaign results before business use.
       </p>
       <p>
-        Segment names and sizes will only be reported after the clusters are
-        built and checked — nothing here is estimated in advance, and the
-        segments describe confirmed behaviour in the data,
-        not intent.
+        The data is old — customer joining dates end in June 2014 — and Age
+        was calculated with 2026 as the reference year, so ages are
+        approximate. Living pattern (Alone / Partner) also strongly
+        influences the segments, which may not be the most useful split for
+        every marketing decision.
       </p>
     </div>
   );
@@ -294,11 +306,12 @@ function NextStepsSection({ project }: { project: Project }) {
   return (
     <div className="space-y-4 text-sm sm:text-base text-on-surface-variant leading-relaxed">
       <p>
-        Finish the clustering, choose K with Elbow and Silhouette, and
-        profile each segment.
+        Try clustering on the full scaled feature set without PCA and
+        compare segment quality against the current silhouette score.
       </p>
       <p>
-        Publish the notebook and segment sizes here once they are checked.
+        Deploy the Streamlit segment finder publicly with a project-named
+        address, and test segment-based campaigns on fresher data.
       </p>
     </div>
   );
@@ -397,7 +410,11 @@ export default async function ProjectPage({ params }: PageProps) {
               height={1280}
               loading="lazy"
               sizes="(max-width: 768px) 100vw, 1072px"
-              className="w-full h-64 sm:h-80 object-cover"
+              className={
+                project.slug === "smartcart-clustering-system"
+                  ? "w-full h-64 sm:h-80 object-contain bg-white"
+                  : "w-full h-64 sm:h-80 object-cover"
+              }
             />
           </div>
         ) : null}
@@ -556,7 +573,9 @@ LIMIT 10;`}</code>
               <p className="text-sm text-on-surface-variant leading-relaxed mb-6">
                 {project.slug === "customer-churn-prediction"
                   ? "Final model on the held-out test set, threshold 0.35 chosen on the same set."
-                  : "Key metrics from this project."}
+                  : project.slug === "smartcart-clustering-system"
+                    ? "No accuracy in clustering — quality is checked with Silhouette Score, and each segment is profiled below."
+                    : "Key metrics from this project."}
               </p>
               <dl className="border-t border-outline-variant/30">
                 {(project.keyFindings ?? []).map((finding) => (
@@ -583,6 +602,44 @@ LIMIT 10;`}</code>
               {project.slug === "customer-churn-prediction" ? (
                 <div className="mt-8">
                   <ThresholdSlider />
+                </div>
+              ) : null}
+              {project.slug === "smartcart-clustering-system" ? (
+                <div className="mt-8 overflow-x-auto border border-outline-variant/40">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="border-b border-outline-variant/30 font-mono text-on-surface-variant">
+                        <th className="py-2.5 px-4 font-medium">Segment</th>
+                        <th className="py-2.5 px-4 font-medium">Customers</th>
+                        <th className="py-2.5 px-4 font-medium">Avg income</th>
+                        <th className="py-2.5 px-4 font-medium">Avg spending</th>
+                        <th className="py-2.5 px-4 font-medium">Avg age</th>
+                        <th className="py-2.5 px-4 font-medium">Avg children</th>
+                        <th className="py-2.5 px-4 font-medium">Campaign response</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-outline-variant/20 text-on-surface-variant">
+                      {[
+                        ["Budget Partner Shoppers", "821", "37,396", "166", "55.4", "1.27", "7%"],
+                        ["Premium Partner Shoppers", "621", "71,023", "1,168", "59.4", "0.58", "16%"],
+                        ["Premium Solo Shoppers", "351", "70,825", "1,193", "58.9", "0.46", "32%"],
+                        ["Budget Solo Shoppers", "443", "37,245", "169", "55.7", "1.27", "14%"],
+                      ].map((row) => (
+                        <tr key={row[0]}>
+                          <td className="py-2.5 px-4 font-medium text-on-surface">{row[0]}</td>
+                          {row.slice(1).map((cell, i) => (
+                            <td key={i} className="py-2.5 px-4 font-mono">{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p className="px-4 py-3 text-xs leading-relaxed text-on-surface-variant">
+                    Premium Solo Shoppers respond to campaigns the most (32%),
+                    so they are the strongest group for targeted offers. Budget
+                    Partner Shoppers are the largest segment but respond the
+                    least (7%), so price-focused offers fit them better.
+                  </p>
                 </div>
               ) : null}
             </section>
