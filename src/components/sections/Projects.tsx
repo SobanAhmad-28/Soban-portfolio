@@ -147,6 +147,15 @@ const CARD_META: Record<
   string,
   { tag: string; big: string; bigSuffix: string; metric: string[] }
 > = {
+  "nyc-airbnb-room-type-classification": {
+    tag: "Classification",
+    big: "0.7625",
+    bigSuffix: "",
+    metric: [
+      "Macro F1 · held-out test set",
+      "Accuracy 86.35% · Dummy baseline F1 0.228",
+    ],
+  },
   "credit-wise-loan-approval": {
     tag: "Classification",
     big: "95.79",
@@ -188,7 +197,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
         {project.slug === "credit-wise-loan-approval"
           ? "Tuned Random Forest classifier predicting loan approval."
-          : "Customer segmentation with K-Means on 2,236 customers."}
+          : project.slug === "nyc-airbnb-room-type-classification"
+            ? "Optuna-tuned Random Forest predicting room type on 48,895 NYC listings."
+            : "Customer segmentation with K-Means on 2,236 customers."}
       </p>
       {meta ? (
         <div className="mt-auto pt-6">
