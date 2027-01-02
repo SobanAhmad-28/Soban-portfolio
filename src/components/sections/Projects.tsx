@@ -13,6 +13,7 @@ import { GithubIcon } from "@/components/ui/Icons";
 // Every number is Soban's checked result; nothing is rounded up.
 const ORDER = [
   "customer-churn-prediction",
+  "nyc-airbnb-room-type-classification",
   "credit-wise-loan-approval",
   "smartcart-clustering-system",
 ];
@@ -229,7 +230,7 @@ export default function Projects() {
         <span className="font-serif-accent font-normal">measured</span> results.
       </h2>
       <p className="mb-10 text-sm text-on-surface-variant">
-        Three projects — all completed, with measured results. Internship work first.
+        Four projects — all completed, with measured results. Internship work first.
       </p>
 
       {featured ? (

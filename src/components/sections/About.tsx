@@ -3,7 +3,7 @@ import SectionWrapper from "@/components/layout/SectionWrapper";
 
 const stats = [
   { value: "01", label: "Internship", sub: "ML Intern at SaiKet Systems, Nov–Dec 2026" },
-  { value: "03", label: "Projects", sub: "3 completed" },
+  { value: "04", label: "Projects", sub: "4 completed" },
   { value: "08", label: "Skills in practice", sub: "Python, ML & SQL stack" },
 ];
 
