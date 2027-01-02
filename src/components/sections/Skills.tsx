@@ -17,7 +17,6 @@ import {
   LineChart,
   GitBranch,
   Zap,
-  Sparkles,
   Cpu,
 } from "lucide-react";
 import SectionWrapper from "@/components/layout/SectionWrapper";
@@ -43,8 +42,7 @@ const MARQUEE_TOOLS: {
   { name: "Seaborn", icon: LineChart },
   { name: "Git", icon: GitBranch },
   { name: "GitHub", icon: GithubIcon },
-  { name: "FastAPI", icon: Zap },
-  { name: "OpenAI", icon: Sparkles },
+  { name: "Streamlit", icon: Zap },
   { name: "Gradient Boosting", icon: TrendingUp },
   { name: "Machine Learning", icon: Cpu },
 ];
@@ -115,7 +113,7 @@ const groups: SkillGroup[] = [
       { name: "Google Colab", level: "Hands-on" },
       { name: "FastAPI & REST APIs", level: "Planned" },
       { name: "Numpy & Pandas", level: "Hands-on" },
-      { name: "OpenAI", level: "Learning" },
+      { name: "OpenAI", level: "Planned" },
     ],
   },
   {
@@ -155,7 +153,7 @@ function SkillBar({ name, level, percent }: SkillItem) {
             level === "Hands-on" ? "text-primary" : "text-on-surface-variant"
           }`}
         >
-          {showPercent ? `${percent}%` : level === "Hands-on" ? "● Hands-on" : "○ Learning"}
+          {showPercent ? `${percent}%` : level === "Hands-on" ? "● Hands-on" : `○ ${level}`}
         </span>
       </div>
       {showPercent ? (

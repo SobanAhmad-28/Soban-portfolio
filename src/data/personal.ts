@@ -27,13 +27,13 @@ export const personalInfo: PersonalInfo = {
   // TODO: Replace with your real last name
   lastName: "Ahmad",
 
-  tagline: "ML Intern @ SaiKet · B.Tech CSE (AI/ML) · Open to ML internships",
+  tagline: "Ex-ML Intern @ SaiKet Systems · B.Tech CSE (AI/ML) · Open to ML internships",
 
   bio: [
     // TODO: Replace with your own paragraphs
     "I am a B.Tech CSE student in Bhopal. Most of my ML learning happens outside college, in the Apna College Prime AI/ML batch I joined in November 2025. I like both halves of the work: cleaning messy data and building the model.",
-    "I have completed decision tree, random forest, ensemble methods, gradient boosting and unsupervised learning — clustering (K-Means, Hierarchical, DBSCAN), PCA and anomaly detection. In deep learning I have finished Part-1: neural networks, the perceptron and multi-layered networks, including building a neuron in code, and I am continuing with PyTorch. I work with Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, SQL and Power BI, and I am currently a Machine Learning Intern at SaiKet.",
-    "Right now I am looking for my next ML internship after SaiKet ends on 30 December. The projects above are the proof of where I am: real datasets, real numbers, and the mistakes left in where they happened.",
+    "I have completed decision tree, random forest, ensemble methods, gradient boosting and unsupervised learning — clustering (K-Means, Hierarchical, DBSCAN), PCA and anomaly detection. In deep learning I have finished Part-1: neural networks, the perceptron and multi-layered networks, including building a neuron in code, and I am continuing with PyTorch. I work with Python, Pandas, NumPy, scikit-learn, Matplotlib, Seaborn and SQL. I completed a Machine Learning internship at SaiKet Systems (Nov–Dec 2026), where I built a customer churn model with a live demo.",
+    "Right now I am looking for my next ML internship. The projects above are the proof of where I am: real datasets, real numbers, and the mistakes left in where they happened.",
   ],
 
   // TODO: Replace with your real email

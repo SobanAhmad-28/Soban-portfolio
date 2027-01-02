@@ -1,10 +1,8 @@
-import Image from "next/image";
 import { personalInfo } from "@/data/personal";
 import SectionWrapper from "@/components/layout/SectionWrapper";
-import GlowFrame from "@/components/ui/glow-frame";
 
 const stats = [
-  { value: "01", label: "Internship", sub: "ML Intern at SaiKet" },
+  { value: "01", label: "Internship", sub: "ML Intern at SaiKet Systems, Nov–Dec 2026" },
   { value: "03", label: "Projects", sub: "3 completed" },
   { value: "08", label: "Skills in practice", sub: "Python, ML & SQL stack" },
 ];
@@ -50,16 +48,6 @@ export default function About() {
           ))}
         </div>
 
-        <GlowFrame className="mb-10">
-          <Image
-            src="/soban-office.jpg"
-            alt="Soban Ahmad working at a desk in an office"
-            width={1200}
-            height={1600}
-            sizes="(max-width: 768px) 100vw, 680px"
-            className="w-full h-[320px] sm:h-[420px] object-cover object-[center_30%]"
-          />
-        </GlowFrame>
 
         <div className="grid grid-cols-3 border-y border-outline-variant">
           {stats.map((stat, i) => (

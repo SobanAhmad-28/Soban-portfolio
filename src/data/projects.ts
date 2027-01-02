@@ -80,6 +80,56 @@ export const projects: Project[] = [
     status: "completed",
   },
   {
+    slug: "nyc-airbnb-room-type-classification",
+    title: "NYC Airbnb Room Type Classification",
+    shortDescription:
+      "Multiclass classification on 48,895 NYC Airbnb listings: Random Forest tuned with Optuna reaches 0.8635 test accuracy and 0.7625 macro F1, with a live Streamlit demo.",
+    thumbnailPath: null,
+    tags: ["Python", "Scikit-learn", "Random Forest", "Optuna", "XGBoost", "Streamlit"],
+    githubUrl: "https://github.com/SobanAhmad-28/NYC-Airbnb-Room-Type-Classification",
+    liveDemoUrl: "https://nyc-airbnb-room-type-classifier.streamlit.app/",
+    featured: true,
+    category: "Machine learning & classification",
+    overview:
+      "A multiclass classification project predicting the room type of a New York City Airbnb listing — Entire home/apt, Private room or Shared room — from price, location, availability and review activity. Framed as a data-quality check: when the predicted room type strongly disagrees with the listed one, the listing may be mislabelled. The final model is a Random Forest tuned with Optuna, with a live Streamlit demo.",
+    problem:
+      "Predicting the room type of an existing NYC Airbnb listing from its attributes, so possibly mislabelled listings can be flagged. The target is imbalanced: Shared room is only 2.4% of the 48,895 listings, so macro F1 and per-class recall matter more than accuracy alone.",
+    approach:
+      "Dropped leakage columns such as the listing name, which often states the room type, and kept all preprocessing inside a scikit-learn pipeline. Compared Logistic Regression, Decision Tree, Random Forest and Gradient Boosting with cross-validation, tuned the Random Forest with Optuna (20 trials, macro F1 objective), and checked an XGBoost challenger. Feature engineering and in-pipeline outlier capping improved the deployment model to 0.7662 macro F1.",
+    keyLearnings: [
+      "Hyperparameter tuning with Optuna and a macro F1 objective for an imbalanced multiclass target",
+      "Identifying and removing leakage features before training",
+      "Evaluating per-class precision and recall instead of trusting accuracy on imbalanced data",
+      "Comparing a tuned Random Forest against an XGBoost challenger and keeping the better model",
+      "Deploying the model as a live Streamlit app with a model card and unit tests",
+    ],
+    keyFindings: [
+      {
+        label: "Test Accuracy",
+        value: "0.8635",
+        context: "Optuna-tuned Random Forest, held-out test set",
+      },
+      {
+        label: "Test Macro F1",
+        value: "0.7625",
+        context: "Optuna-tuned Random Forest",
+      },
+      {
+        label: "Shared Room Recall",
+        value: "0.44",
+        context: "Precision 0.75 — the weakest class at 2.4% of data",
+      },
+      {
+        label: "Dummy Baseline Macro F1",
+        value: "0.228",
+        context: "Majority-class baseline for comparison",
+      },
+    ],
+    screenshots: [],
+    completedDate: "Completed",
+    status: "completed",
+  },
+  {
     slug: "credit-wise-loan-approval",
     title: "Credit Wise Loan Approval Prediction",
     shortDescription:

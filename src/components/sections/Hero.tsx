@@ -60,14 +60,14 @@ export default function Hero() {
         </div>
 
         <p className="mt-7 text-xl text-on-surface-variant sm:text-2xl">
-          Currently — <span className="font-semibold text-primary">Machine Learning Intern</span>
+          Ex-ML Intern @ <span className="font-semibold text-primary">SaiKet Systems</span>
         </p>
 
         <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-on-surface-variant sm:text-lg">
           I&apos;m Soban Ahmad, a B.Tech CSE student at{" "}
           <span className="font-medium text-on-surface">Bhabha University, Bhopal</span>,
-          currently a Machine Learning Intern at{" "}
-          <span className="font-medium text-on-surface">SaiKet</span>.
+          recently completed a Machine Learning internship at{" "}
+          <span className="font-medium text-on-surface">SaiKet Systems</span> (Nov–Dec 2026).
           <span className="hidden sm:inline">
             {" "}
             I like the unglamorous half of machine learning — cleaning messy data —

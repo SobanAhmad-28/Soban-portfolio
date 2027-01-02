@@ -11,7 +11,7 @@ const rows = [
     title: "Supervised + Unsupervised complete",
     detail:
       "Gradient boosting, K-Means, DBSCAN, PCA, anomaly detection. Deep Learning Part-1 done with PyTorch — still going.",
-    tools: "Scikit-learn · PyTorch · Power BI",
+    tools: "scikit-learn · PyTorch",
     big: "2",
     bigSuffix: "/2",
     bigNote: "ML tracks done",
@@ -90,17 +90,17 @@ export default function Journey() {
             <article className="grid grid-cols-1 gap-6 rounded-[18px] border border-outline-strong bg-surface-container-lowest p-6 sm:grid-cols-[1fr_auto] sm:p-7">
               <div>
                 <span className="inline-flex rounded-full border border-primary-container bg-primary-light px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-accent-hover">
-                  Internship · Nov — Dec 2026 · Remote
+                  Completed internship · Nov — Dec 2026 · Remote
                 </span>
                 <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-on-surface sm:text-[28px]">
-                  Machine Learning Intern — SaiKet
+                  Machine Learning Intern — SaiKet Systems
                 </h3>
                 <p className="mt-2 max-w-[56ch] text-sm leading-relaxed text-on-surface-variant sm:text-[15px]">
                   Customer Churn Prediction on the Telco dataset (7,043 rows). Tuned
                   Logistic Regression, shipped as a live Streamlit demo.
                 </p>
                 <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-on-surface-variant">
-                  Python · Scikit-learn · Streamlit
+                  Python · scikit-learn · Streamlit
                 </p>
                 <div className="mt-2 flex flex-wrap gap-x-6">
                   <a

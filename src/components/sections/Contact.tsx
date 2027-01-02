@@ -388,7 +388,7 @@ export default function Contact() {
       <div className="mt-14 border-t border-outline-variant/40">
         <p className="font-mono text-xs tracking-[0.2em] text-on-surface-variant mt-8 mb-2">COMMON QUESTIONS</p>
         {[
-          ["Are you available for an ML internship?", "Yes. My SaiKet internship ends 30 December 2026, and I am looking for the next ML internship after that."],
+          ["Are you available for an ML internship?", "Yes. I completed my SaiKet Systems internship in December 2026 and I am looking for my next ML internship."],
           ["Remote or on-site?", "Remote and hybrid work well. On-site in India is possible for a genuinely good role, decided case by case."],
           ["How fast do you reply?", "I reply myself, usually the same day. Mail is the fastest way to reach me."],
         ].map(([q, a]) => (
